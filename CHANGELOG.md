@@ -24,9 +24,12 @@ mobile/CHANGELOG.md.
 - Guide : page d'accueil direction réécrite (ADR 0047), urgence d'une demande décrite côté responsable et technicien, captures reprises.
 - Démonstration : scénario complété pour l'accueil direction (urgences des demandes, demandes de plus de 90 jours, intervention en attente de la production avec sa note).
 
+## [5.15.3] — 2026-11-28
+
 ### Corrigé
-- API : accepter une demande de plus de 200 caractères (issue d'un constat) ne renvoie plus 500. Sans titre fourni, celui de l'intervention est la description de la demande, coupée à 200 caractères sur une frontière de mot et finie par « … » ; un titre fourni de plus de 200 caractères est refusé (400). Vaut pour l'acceptation et `POST /interventions` (`request_id`, `request`). Un titre de plus de 200 caractères est refusé avec un message clair, aussi à la modification d'une intervention.
-- Mobile : la description d'une demande n'est plus envoyée comme titre à la création ni à l'acceptation d'une intervention (l'API le déduit) ; le titre saisi est limité à 200 caractères.
+- Accepter une demande dont la description dépasse 200 caractères (par exemple issue d'un constat) n'échoue plus en « Erreur base de données ». Sans titre saisi, le titre de l'intervention reprend la description, coupée à 200 caractères ; le texte complet reste sur la demande.
+- Un titre d'intervention de plus de 200 caractères est refusé avec un message clair, à la création comme à la modification.
+- Web et mobile : la description d'une demande n'est plus envoyée comme titre ; sur le mobile, le titre saisi à l'acceptation est facultatif et limité à 200 caractères.
 
 ## [5.15.2] — 2026-11-27
 
