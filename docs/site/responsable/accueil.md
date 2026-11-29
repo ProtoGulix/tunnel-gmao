@@ -12,22 +12,20 @@ utilisateurs du rôle, pas à une personne seule. Si votre accueil est différen
 l'administrateur de vous affecter la vue « Direction technique ».
 :::
 
-Si votre installation a au moins deux sites (équipements racines), une liste « Tous les
-sites » restreint tout l'écran à un site.
+## Les chiffres de l'en-tête
 
-## Le bilan en une ligne
+L'en-tête de la page résume les demandes à qualifier (statuts « nouvelle » et « en
+attente ») :
 
-Une ligne résume les demandes à qualifier (statuts « nouvelle » et « en attente ») :
+- **À qualifier** : leur nombre, avec la tendance du stock (en hausse, stable ou en
+  baisse) ;
+- **Plus de 90 j**, en rouge, quand il y en a ;
+- **Entrées** et **Sorties** (acceptées ou rejetées) sur les dernières semaines.
 
-- leur nombre ;
-- celles de plus de 90 jours, en rouge, quand il y en a ;
-- les entrées et les sorties (acceptées ou rejetées) sur les dernières semaines ;
-- la tendance du stock : en hausse, stable ou en baisse.
+Le bouton **Bilan détaillé** déplie sous l'en-tête le flux (stock, entrées, sorties, courbe
+par semaine) et l'âge du stock par tranches, de moins de 7 jours à plus de 90 jours.
 
-**Voir le bilan détaillé** déplie le flux (stock, entrées, sorties, courbe par semaine) et
-l'âge du stock par tranches, de moins de 7 jours à plus de 90 jours.
-
-![Bilan détaillé déplié : flux des demandes et âge du stock](/captures/web-direction-accueil-bilan.webp)
+![En-tête chiffré et bilan détaillé déplié : flux des demandes et âge du stock](/captures/web-direction-accueil-bilan.webp)
 
 La tendance est « stable » tant que le stock varie de moins de 3 demandes sur la période.
 Aucun chiffre n'est donné par personne.

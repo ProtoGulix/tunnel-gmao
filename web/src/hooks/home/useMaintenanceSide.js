@@ -10,7 +10,7 @@ import { fetchPreventiveSchedule } from '@/api/preventiveOccurrences';
 // Plafond de la liste : au-delà, le compte s'arrête là
 export const IDLE_LIMIT = 200;
 
-export function useMaintenanceSide({ siteId } = {}) {
+export function useMaintenanceSide() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
 
@@ -18,14 +18,14 @@ export function useMaintenanceSide({ siteId } = {}) {
     setError(null);
     try {
       const [idle, overdue] = await Promise.all([
-        fetchInterventions({ limit: IDLE_LIMIT, idle: true, equipementId: siteId || undefined, includeDescendants: siteId ? true : undefined }),
-        fetchPreventiveSchedule({ state: 'overdue', machine_id: siteId || undefined, include_descendants: siteId ? true : undefined }),
+        fetchInterventions({ limit: IDLE_LIMIT, idle: true }),
+        fetchPreventiveSchedule({ state: 'overdue' }),
       ]);
       setData({ idle: idle.length, overdue: overdue.length });
     } catch (err) {
       setError(err);
     }
-  }, [siteId]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 

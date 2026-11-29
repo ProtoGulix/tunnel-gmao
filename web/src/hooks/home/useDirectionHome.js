@@ -18,11 +18,11 @@ const SOURCE_LABELS = {
   maintenance: 'Côté maintenance',
 };
 
-export function useDirectionHome({ site }) {
-  const stats = useDemandeStats({ siteId: site });
-  const requests = useTechnicalDirectionRequests({ machineId: site || undefined, includeDescendants: site ? true : undefined });
-  const blocages = useBlocages({ siteId: site });
-  const maintenance = useMaintenanceSide({ siteId: site });
+export function useDirectionHome() {
+  const stats = useDemandeStats();
+  const requests = useTechnicalDirectionRequests();
+  const blocages = useBlocages();
+  const maintenance = useMaintenanceSide();
   const reload = useCallback(
     () => Promise.all([requests.reload(), blocages.reload(), maintenance.reload(), stats.reload()]),
     // Les reload sont stables (useCallback) ; la règle réclamerait les objets entiers

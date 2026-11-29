@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ageInDays, canTransition, groupToDecide, visibleItems, LIST_LIMIT, purchaseCauses, productionCause,
-  thresholdLabel, emptyBlockLabel, trendSentence, flowTotal, flowSeries, placeLabel, oldestBucket,
+  thresholdLabel, emptyBlockLabel, trendSentence, flowTotal, flowSeries, placeLabel, oldestBucket, headerStats,
 } from './decisionQueue.js';
 
 const NOW = new Date('2026-11-27T12:00:00Z').getTime();
@@ -100,4 +100,22 @@ test('libellé code – nom, tel que renvoyé par l\'API', () => {
   assert.equal(placeLabel({ code: 'VLT', name: 'Villettes' }), 'VLT – Villettes');
   assert.equal(placeLabel({ code: 'VLT', name: null }), 'VLT');
   assert.equal(placeLabel({ code: null, name: 'Villettes' }), 'Villettes');
+});
+
+test('en-tête : à qualifier, plus anciennes en rouge, entrées et sorties', () => {
+  const flow = [{ created: 3, accepted: 1, rejected: 1 }, { created: 2, accepted: 2 }];
+  const stats = { stock: 58, trend_direction: 'stable', flow, age_buckets: [{ from_days: 90, count: 50 }] };
+  assert.deepEqual(headerStats(stats), [
+    { label: 'À qualifier', value: 58, info: 'Stock stable' },
+    { label: 'Plus de 90 j', value: 50, color: 'red' },
+    { label: 'Entrées (2 sem.)', value: 5 },
+    { label: 'Sorties (2 sem.)', value: 4 },
+  ]);
+});
+
+test('en-tête : tranche ancienne vide masquée, pas de données sans chiffres', () => {
+  const stats = { stock: 3, trend_direction: null, flow: [], age_buckets: [{ from_days: 90, count: 0 }] };
+  assert.deepEqual(headerStats(stats).map((s) => s.label), ['À qualifier', 'Entrées (0 sem.)', 'Sorties (0 sem.)']);
+  assert.equal(headerStats(stats)[0].info, undefined);
+  assert.deepEqual(headerStats(null), []);
 });

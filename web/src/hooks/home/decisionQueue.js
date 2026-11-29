@@ -101,6 +101,22 @@ export function trendSentence(direction) {
   return sentences[direction] ?? null;
 }
 
+/**
+ * Chiffres du bilan pour l'en-tête de page (champ `stats` de PageHeader) : à qualifier et
+ * tendance, tranche la plus ancienne si non vide, entrées et sorties sur la période.
+ */
+export function headerStats(stats) {
+  if (!stats) return [];
+  const oldest = oldestBucket(stats.age_buckets);
+  const weeks = stats.flow?.length ?? 0;
+  return [
+    { label: 'À qualifier', value: stats.stock, info: trendSentence(stats.trend_direction) ?? undefined },
+    oldest?.count > 0 && { label: `Plus de ${oldest.from_days} j`, value: oldest.count, color: 'red' },
+    { label: `Entrées (${weeks} sem.)`, value: flowTotal(stats.flow, 'created') },
+    { label: `Sorties (${weeks} sem.)`, value: flowTotal(stats.flow, 'accepted', 'rejected') },
+  ].filter(Boolean);
+}
+
 /** Somme d'une ou plusieurs colonnes du flux hebdomadaire */
 export function flowTotal(flow, ...keys) {
   return (flow ?? []).reduce((sum, w) => sum + keys.reduce((s, k) => s + (w[k] ?? 0), 0), 0);

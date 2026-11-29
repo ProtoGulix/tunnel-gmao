@@ -83,3 +83,6 @@ Constats vérifiés le 2026-11-28 (code et base de dev, lecture seule) :
   obligatoire au passage en attente production, donnée « machine arrêtée », validation
   d'achats par la direction, date de livraison prévue (`supplier_order.expected_delivery_date`
   existe, non affichée).
+- Affiné le 2026-11-29 à la demande de l'utilisateur : les chiffres de la ligne de bilan passent
+  dans l'en-tête de page (`stats` de PageHeader), le bilan détaillé se déplie depuis un bouton de
+  l'en-tête ; le filtre par site est retiré de l'écran (les routes gardent `site_id`).

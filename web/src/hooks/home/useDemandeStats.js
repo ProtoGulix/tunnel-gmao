@@ -1,12 +1,12 @@
 /**
- * @fileoverview Bilan des demandes à qualifier, filtrable par site (ADR 0046).
+ * @fileoverview Bilan des demandes à qualifier (ADR 0046).
  * @module hooks/home/useDemandeStats
  */
 
 import { useState, useEffect, useCallback } from 'react';
 import { fetchDemandeStats } from '@/api/demandeStats';
 
-export function useDemandeStats({ siteId } = {}) {
+export function useDemandeStats() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -14,13 +14,13 @@ export function useDemandeStats({ siteId } = {}) {
   const load = useCallback(async () => {
     setError(null);
     try {
-      setData(await fetchDemandeStats({ siteId }));
+      setData(await fetchDemandeStats());
     } catch (err) {
       setError(err);
     } finally {
       setLoading(false);
     }
-  }, [siteId]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
