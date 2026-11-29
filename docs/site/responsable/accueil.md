@@ -42,7 +42,8 @@ La liste des demandes à qualifier, dans cet ordre :
 3. **Autres** : le reste.
 
 Chaque ligne donne la description (le titre ouvre la demande), le code, l'équipement et
-l'âge en jours. Les boutons dépendent de votre rôle et du statut de la demande :
+l'âge en jours. Une pastille signale une demande « En attente ». Les boutons dépendent de
+votre rôle et du statut de la demande :
 
 - **Accepter** ouvre le formulaire de création d'intervention, demande déjà choisie :
   date de prise en charge, technicien pilote, type et priorité (reprise de l'urgence de la
@@ -60,7 +61,8 @@ s'affiche en haut de l'écran et la ligne reste.
 ## À voir avec l'acheteur, à voir avec la production
 
 Deux cartes listent les interventions bloquées depuis au moins N jours, les urgentes
-d'abord, puis les plus anciennes. Un clic ouvre l'intervention.
+d'abord, puis les plus anciennes : cinq lignes, **Voir les N autres** déplie le reste. Un
+clic ouvre l'intervention.
 
 - **À voir avec l'acheteur** : interventions en attente de pièces. Des pastilles disent où
   en sont les demandes d'achat (à qualifier, sans référence fournisseur…).

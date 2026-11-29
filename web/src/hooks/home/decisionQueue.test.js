@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ageInDays, canTransition, groupToDecide, visibleOld, OLD_LIMIT, purchaseCauses, productionCause,
+  ageInDays, canTransition, groupToDecide, visibleItems, LIST_LIMIT, purchaseCauses, productionCause,
   thresholdLabel, emptyBlockLabel, trendSentence, flowTotal, flowSeries, placeLabel, oldestBucket,
 } from './decisionQueue.js';
 
@@ -53,9 +53,9 @@ test('tranche la plus ancienne : la dernière de l\'API', () => {
 });
 
 test('anciennes : tronquées à la limite, toutes une fois dépliées', () => {
-  const old = Array.from({ length: OLD_LIMIT + 3 }, (_, i) => req(String(i)));
-  assert.equal(visibleOld(old, false).length, OLD_LIMIT);
-  assert.equal(visibleOld(old, true).length, OLD_LIMIT + 3);
+  const old = Array.from({ length: LIST_LIMIT + 3 }, (_, i) => req(String(i)));
+  assert.equal(visibleItems(old, false).length, LIST_LIMIT);
+  assert.equal(visibleItems(old, true).length, LIST_LIMIT + 3);
 });
 
 test('causes d\'achat : un compteur par statut qui bloque, accord au pluriel, reçues écartées', () => {

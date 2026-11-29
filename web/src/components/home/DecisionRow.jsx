@@ -32,6 +32,7 @@ export default function DecisionRow({ request, onAccept, onHold, onReject }) {
               {request.description || request.code || 'Demande'}
             </Link>
             {request.priorite === 'urgent' && <Badge color="red" variant="soft">Urgente</Badge>}
+            {request.statut === 'en_attente' && <Badge color="gray" variant="soft">En attente</Badge>}
           </Flex>
           <Text as="div" size="1" color="gray">{meta}</Text>
         </div>

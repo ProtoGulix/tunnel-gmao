@@ -10,8 +10,8 @@ const DAY_MS = 86400000;
 /** Statuts d'une demande à trancher */
 export const TO_QUALIFY_STATUSES = ['nouvelle', 'en_attente'];
 
-/** Demandes anciennes affichées avant « Voir les N autres » */
-export const OLD_LIMIT = 5;
+/** Lignes affichées avant « Voir les N autres » (demandes anciennes, cartes de blocage) */
+export const LIST_LIMIT = 5;
 
 /** Âge en jours entiers depuis une date ISO (0 si absente ou future) */
 export function ageInDays(iso, now = Date.now()) {
@@ -47,9 +47,9 @@ export function groupToDecide(requests, buckets, now = Date.now()) {
   return groups;
 }
 
-/** Demandes anciennes visibles : tronquées à OLD_LIMIT sauf si dépliées */
-export function visibleOld(old, expanded) {
-  return expanded ? old : old.slice(0, OLD_LIMIT);
+/** Lignes visibles : tronquées à LIST_LIMIT sauf si dépliées */
+export function visibleItems(items, expanded) {
+  return expanded ? items : items.slice(0, LIST_LIMIT);
 }
 
 // Causes d'achat qui bloquent, par statut dérivé : [singulier, pluriel]. « reçue » ne bloque pas.

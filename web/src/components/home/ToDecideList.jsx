@@ -5,9 +5,10 @@
  */
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Button, Flex, Heading, Text } from '@radix-ui/themes';
+import { Flex, Heading, Text } from '@radix-ui/themes';
 import DecisionRow from '@/components/home/DecisionRow';
-import { groupToDecide, visibleOld, OLD_LIMIT } from '@/hooks/home/decisionQueue';
+import ShowMoreButton from '@/components/home/ShowMoreButton';
+import { groupToDecide, visibleItems, LIST_LIMIT } from '@/hooks/home/decisionQueue';
 
 function Group({ title, count, children }) {
   return (
@@ -23,7 +24,7 @@ export default function ToDecideList({ requests, buckets, actions }) {
   const [expanded, setExpanded] = useState(false);
   const { urgent, old, rest, oldTitle } = groupToDecide(requests, buckets);
   const row = (r) => <DecisionRow key={r.id} request={r} {...actions} />;
-  const hidden = old.length - OLD_LIMIT;
+  const hidden = old.length - LIST_LIMIT;
   return (
     <section aria-labelledby="to-decide">
       <Flex align="baseline" gap="3" wrap="wrap">
@@ -34,12 +35,8 @@ export default function ToDecideList({ requests, buckets, actions }) {
       {urgent.length > 0 && <Group title="Urgentes" count={urgent.length}>{urgent.map(row)}</Group>}
       {old.length > 0 && (
         <Group title={oldTitle} count={old.length}>
-          {visibleOld(old, expanded).map(row)}
-          {hidden > 0 && (
-            <Button size="2" variant="ghost" mt="2" style={{ alignSelf: 'flex-start' }} onClick={() => setExpanded(!expanded)}>
-              {expanded ? 'Réduire' : `Voir les ${hidden} autres`}
-            </Button>
-          )}
+          {visibleItems(old, expanded).map(row)}
+          <ShowMoreButton hidden={hidden} expanded={expanded} onToggle={() => setExpanded(!expanded)} />
         </Group>
       )}
       {rest.length > 0 && <Group title="Autres" count={rest.length}>{rest.map(row)}</Group>}
