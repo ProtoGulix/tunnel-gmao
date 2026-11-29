@@ -106,7 +106,7 @@ test('en-tête : à qualifier, plus anciennes en rouge, entrées et sorties', ()
   const flow = [{ created: 3, accepted: 1, rejected: 1 }, { created: 2, accepted: 2 }];
   const stats = { stock: 58, trend_direction: 'stable', flow, age_buckets: [{ from_days: 90, count: 50 }] };
   assert.deepEqual(headerStats(stats), [
-    { label: 'À qualifier', value: 58, info: 'Stock stable' },
+    { label: 'À qualifier', value: 58, trend: 'stable' },
     { label: 'Plus de 90 j', value: 50, color: 'red' },
     { label: 'Entrées (2 sem.)', value: 5 },
     { label: 'Sorties (2 sem.)', value: 4 },
@@ -116,6 +116,6 @@ test('en-tête : à qualifier, plus anciennes en rouge, entrées et sorties', ()
 test('en-tête : tranche ancienne vide masquée, pas de données sans chiffres', () => {
   const stats = { stock: 3, trend_direction: null, flow: [], age_buckets: [{ from_days: 90, count: 0 }] };
   assert.deepEqual(headerStats(stats).map((s) => s.label), ['À qualifier', 'Entrées (0 sem.)', 'Sorties (0 sem.)']);
-  assert.equal(headerStats(stats)[0].info, undefined);
+  assert.equal(headerStats(stats)[0].trend, undefined);
   assert.deepEqual(headerStats(null), []);
 });

@@ -14,8 +14,10 @@ Demande de l'utilisateur du 2026-11-29 : retirer « Tous les sites », qui n'est
 - [x] à qualifier (avec tendance), plus de 90 j (rouge, si non nul), entrées et sorties dans `stats` de PageHeader ; « Bilan détaillé » dans les actions de l'en-tête déplie DemandBilan
 - [x] test de `headerStats` ; guide et captures repris et relus ; check.sh vert, docs:build sans lien mort
 
-Relecture : reviewer APPROUVÉ (2026-11-29).
+Relecture : reviewer APPROUVÉ (2026-11-29) ; complément fenêtre et flèche APPROUVÉ AVEC RÉSERVES, réserves traitées.
 
 ## Compte rendu
+
+- 2026-11-29, demande de l'utilisateur : le bilan détaillé s'ouvre en fenêtre (DemandBilanModal), plus sous l'en-tête. La tendance passe en flèche à côté du chiffre (le texte cassait la ligne de l'en-tête).
 
 - `headerStats` (decisionQueue.js) remplace BilanLine ; SiteFilter, useSiteOptions, siteOptions, useHomeFilter supprimés. Le paramètre `site_id` reste côté API et client API.

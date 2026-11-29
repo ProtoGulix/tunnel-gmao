@@ -6,28 +6,49 @@
  */
 
 import { useState } from 'react';
-import { Box, Card, Flex, Grid, Text } from '@radix-ui/themes';
-import { BarChart3, ClipboardList } from 'lucide-react';
+import PropTypes from 'prop-types';
+import { Box, Flex, Grid, Text } from '@radix-ui/themes';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, ClipboardList } from 'lucide-react';
 import PageHeader from '@/components/layout/PageHeader';
 import LoadingState from '@/components/ui/LoadingState';
 import SpontaneousInterventionRequestModal from '@/components/home/SpontaneousInterventionRequestModal';
 import AcceptRequestModal from '@/components/home/AcceptRequestModal';
 import QueueNotices from '@/components/home/QueueNotices';
-import DemandBilan from '@/components/home/DemandBilan';
+import DemandBilanModal from '@/components/home/DemandBilanModal';
 import ToDecideList from '@/components/home/ToDecideList';
 import BlockCard from '@/components/home/BlockCard';
 import MaintenanceSide from '@/components/home/MaintenanceSide';
 import PileUp from '@/components/home/PileUp';
 import { useDirectionHome } from '@/hooks/home/useDirectionHome';
 import { useRequestQueueActions } from '@/hooks/home/useRequestQueueActions';
-import { headerStats, purchaseCauses, productionCause } from '@/hooks/home/decisionQueue';
+import { headerStats, purchaseCauses, productionCause, trendSentence } from '@/hooks/home/decisionQueue';
 
 const partsCauses = (item) => purchaseCauses(item.purchase_requests);
 const productionCauses = (item) => [productionCause(item.note)];
-// Chiffre en couleur à la taille des autres (la variante `color` de l'en-tête est une pastille)
-const toHeaderStat = (stat) => (stat.color
-  ? { ...stat, render: <Text size="5" weight="bold" color={stat.color}>{stat.value}</Text> }
-  : stat);
+// Tendance du stock en flèche : un stock qui monte est mauvais signe
+const TREND_ARROWS = {
+  up: { Icon: ArrowUpRight, color: 'var(--red-11)' },
+  down: { Icon: ArrowDownRight, color: 'var(--green-11)' },
+  stable: { Icon: ArrowRight, color: 'var(--gray-11)' },
+};
+
+function TrendValue({ stat }) {
+  const arrow = TREND_ARROWS[stat.trend];
+  return (
+    <Flex align="center" gap="1">
+      {arrow && (
+        <arrow.Icon size={18} color={arrow.color} role="img">
+          <title>{trendSentence(stat.trend)}</title>
+        </arrow.Icon>
+      )}
+      <Text size="5" weight="bold" color={stat.color}>{stat.value}</Text>
+    </Flex>
+  );
+}
+TrendValue.propTypes = { stat: PropTypes.object.isRequired };
+
+// Chiffre en couleur ou avec flèche, à la taille des autres (la variante `color` est une pastille)
+const toHeaderStat = (stat) => (stat.color || stat.trend ? { ...stat, render: <TrendValue stat={stat} /> } : stat);
 
 export default function TechnicalDirectionHomeView() {
   const home = useDirectionHome();
@@ -59,18 +80,15 @@ export default function TechnicalDirectionHomeView() {
         subtitle="Direction technique"
         stats={headerStats(stats.data).map(toHeaderStat)}
         actions={[
-          stats.data && {
-            label: bilanOpen ? 'Masquer le bilan' : 'Bilan détaillé', icon: BarChart3,
-            onClick: () => setBilanOpen(!bilanOpen),
-          },
+          stats.data && { label: 'Bilan détaillé', icon: BarChart3, onClick: () => setBilanOpen(true) },
           { label: "Demande d'inter", icon: ClipboardList, onClick: () => setCreateModal(true) },
         ].filter(Boolean)}
       />
       <SpontaneousInterventionRequestModal open={createModal} onOpenChange={setCreateModal} onSuccess={reload} />
+      <DemandBilanModal open={bilanOpen} onOpenChange={setBilanOpen} stats={stats.data} />
       <AcceptRequestModal request={accepting} onClose={() => setAccepting(null)} onCreated={reload} />
       <Flex direction="column" gap="4" px="4" pb="6">
         <QueueNotices actionError={actionError} failed={failed} />
-        {bilanOpen && stats.data && <Card aria-label="Bilan détaillé"><DemandBilan stats={stats.data} /></Card>}
         <Grid columns={{ initial: '1', md: '3fr 2fr' }} gap="5" align="start">
           <ToDecideList
             requests={requests.items}

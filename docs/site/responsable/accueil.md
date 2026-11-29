@@ -17,15 +17,15 @@ l'administrateur de vous affecter la vue « Direction technique ».
 L'en-tête de la page résume les demandes à qualifier (statuts « nouvelle » et « en
 attente ») :
 
-- **À qualifier** : leur nombre, avec la tendance du stock (en hausse, stable ou en
-  baisse) ;
+- **À qualifier** : leur nombre ; la flèche donne la tendance du stock (vers le haut en
+  rouge : en hausse ; horizontale : stable ; vers le bas en vert : en baisse) ;
 - **Plus de 90 j**, en rouge, quand il y en a ;
 - **Entrées** et **Sorties** (acceptées ou rejetées) sur les dernières semaines.
 
-Le bouton **Bilan détaillé** déplie sous l'en-tête le flux (stock, entrées, sorties, courbe
+Le bouton **Bilan détaillé** ouvre une fenêtre avec le flux (stock, entrées, sorties, courbe
 par semaine) et l'âge du stock par tranches, de moins de 7 jours à plus de 90 jours.
 
-![En-tête chiffré et bilan détaillé déplié : flux des demandes et âge du stock](/captures/web-direction-accueil-bilan.webp)
+![Fenêtre Bilan des demandes : flux des demandes et âge du stock](/captures/web-direction-accueil-bilan.webp)
 
 La tendance est « stable » tant que le stock varie de moins de 3 demandes sur la période.
 Aucun chiffre n'est donné par personne.

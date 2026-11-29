@@ -102,15 +102,18 @@ export function trendSentence(direction) {
 }
 
 /**
- * Chiffres du bilan pour l'en-tête de page (champ `stats` de PageHeader) : à qualifier et
- * tendance, tranche la plus ancienne si non vide, entrées et sorties sur la période.
+ * Chiffres du bilan pour l'en-tête de page (champ `stats` de PageHeader) : à qualifier et sens
+ * de la tendance (`trend`, dessiné en flèche par la vue), tranche la plus ancienne si non vide,
+ * entrées et sorties sur la période.
  */
 export function headerStats(stats) {
   if (!stats) return [];
   const oldest = oldestBucket(stats.age_buckets);
   const weeks = stats.flow?.length ?? 0;
+  // Sens inconnu ou absent : pas de flèche
+  const trend = trendSentence(stats.trend_direction) ? stats.trend_direction : undefined;
   return [
-    { label: 'À qualifier', value: stats.stock, info: trendSentence(stats.trend_direction) ?? undefined },
+    { label: 'À qualifier', value: stats.stock, trend },
     oldest?.count > 0 && { label: `Plus de ${oldest.from_days} j`, value: oldest.count, color: 'red' },
     { label: `Entrées (${weeks} sem.)`, value: flowTotal(stats.flow, 'created') },
     { label: `Sorties (${weeks} sem.)`, value: flowTotal(stats.flow, 'accepted', 'rejected') },

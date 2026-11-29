@@ -1,6 +1,6 @@
 /**
- * @fileoverview Bilan détaillé des demandes à qualifier (ADR 0046) : flux et âge. Déplié depuis
- * la ligne de bilan de l'accueil direction ; les lieux sont dans « Où ça s'entasse ».
+ * @fileoverview Bilan détaillé des demandes à qualifier (ADR 0046) : flux et âge. Ouvert en
+ * fenêtre depuis l'en-tête de l'accueil direction ; les lieux sont dans « Où ça s'entasse ».
  * @module components/home/DemandBilan
  */
 import PropTypes from 'prop-types';
