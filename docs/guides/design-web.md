@@ -96,6 +96,10 @@ Fil d'Ariane : pas de répétition (« Stock > Stock » devient « Stock »).
 
 Vouvoiement partout. Règle de sobriété de CLAUDE.md (section 8 point 7).
 
+Pas d'abréviation maison (« iv », « DI », « Auj. ») : un compteur s'écrit icône et nombre,
+le libellé entier en `title` au survol (« 6 interventions ouvertes »). Un compteur reste
+gris (section 2) ; il ne prend une couleur que s'il signale un état qui attend une action.
+
 ## 8. Densité
 
 Tunnel est un outil de travail : on privilégie la densité lisible. Tables et listes en

@@ -11,9 +11,9 @@ qui doit l'être.
 Le titre affiche la semaine : « Planning de la semaine · 16 nov. – 20 nov. 2026 ». Les
 boutons de l'en-tête sont :
 
-- les flèches **‹** et **›** pour changer de semaine, et **Auj.** pour revenir à la
-  semaine en cours ;
-- **Nouvelle inter**, qui ouvre la fenêtre de création d'une intervention (voir
+- les flèches **‹** et **›** pour changer de semaine, et **Aujourd'hui** pour revenir à
+  la semaine en cours ;
+- **Nouvelle intervention**, qui ouvre la fenêtre de création d'une intervention (voir
   [Interventions et tâches](/responsable/interventions-taches)).
 
 ### 1. Le planning de la semaine
@@ -37,17 +37,18 @@ confiez la tâche.
 ### 2. Les équipements
 
 À gauche, la liste des équipements, triée d'abord par santé (du plus dégradé au moins
-dégradé), puis par charge. Une barre de couleur indique la santé. Deux badges signalent
-la charge :
+dégradé), puis par charge. Une barre de couleur indique la santé. Deux compteurs
+signalent la charge, chacun avec son libellé au survol :
 
-- **N iv** : le nombre d'interventions non fermées (ouvertes ou en attente) ;
-- **N DI** : le nombre de demandes d'intervention « nouvelle ».
+- une clé et un nombre : les interventions non fermées (ouvertes ou en attente) ;
+- un presse-papier orangé et un nombre : les demandes d'intervention « nouvelle », à
+  qualifier.
 
 Cliquez sur un équipement pour le sélectionner. Un second clic sur lui-même le
-désélectionne. Tant qu'aucun équipement n'est choisi, la zone de droite vous invite à en
-« Sélectionner un équipement ».
+désélectionne. Tant qu'aucun équipement n'est choisi, la zone de droite affiche
+« Sélectionnez un équipement ».
 
-![Zone Équipements : CP-02 sélectionné, avec les badges 1 iv et 1 DI](/captures/web-direction-coordination-equipements.webp)
+![Zone Équipements : CP-02 sélectionné, avec une intervention et une demande](/captures/web-direction-coordination-equipements.webp)
 
 ### 3. Les interventions et les demandes de l'équipement
 
@@ -62,7 +63,7 @@ Deux onglets :
   échéance ».
 - **Demandes** : les demandes « nouvelle » de l'équipement, avec leur âge en jours (orange
   après 3 jours, rouge après 7), le demandeur, le service et la description. Le bouton
-  **Créer inter** ouvre la fenêtre de création.
+  **Créer l'intervention** ouvre la fenêtre de création.
 
 ![Onglet Interventions de CP-02 : une intervention en Attente pièces, sa tâche avec Terminé et Annuler, et la ligne Ajouter une tâche](/captures/web-direction-coordination-interventions.webp)
 
@@ -71,7 +72,7 @@ pour cet équipement ».
 
 ## Créer une intervention depuis une demande
 
-Le bouton **Créer inter** d'une demande ouvre la fenêtre « Nouvelle intervention », qui
+Le bouton **Créer l'intervention** d'une demande ouvre la fenêtre « Nouvelle intervention », qui
 n'est pas pré-remplie : cherchez l'équipement, cliquez sur la demande dans « Demandes
 ouvertes », puis complétez le formulaire. Les étapes sont détaillées dans
 [Traiter les demandes](/responsable/demandes).

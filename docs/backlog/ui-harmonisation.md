@@ -53,10 +53,11 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    - console : un composant passe une prop inconnue à un élément du DOM (avertissement
      React, composant non identifié) ;
    - `PageHeader` : fond en dégradé, contraire à design-web 8.
+   - Coordination : noms d'équipement « 0 » en base (L025, L003, L008), donnée à corriger.
 
 ## P2 : écrans, par ordre d'usage
 
-6. **Coordination** (835 lignes) : découpage en composants, styles en ligne remplacés
+6. **Coordination** : FAIT (2026-11-30, [VIS-04](../taches/VIS-04-coordination.md)). Restent deux composants partagés : « Ajouter une tâche… » en italique (`components/tasks/GhostCreateRow.jsx`), padding et rayons en dur dans `GroupCard`. Relevé d'origine : 835 lignes : découpage en composants, styles en ligne remplacés
    par les props Radix, noms d'équipement en italique retirés, bouton « Nouvelle inter »
    remis en taille standard et en toutes lettres, « Sélectionne » au vouvoiement.
 7. **Accueil direction** (HomeSplit) : en-tête maison sans `PageHeader` ni fil

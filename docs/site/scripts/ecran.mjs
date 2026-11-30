@@ -1,5 +1,6 @@
 // Contrôle visuel du front web (design-web.md, section 9).
 //   npm run ecran -- /interventions /achats [--compte resp] [--pleine-page] [--sortie DIR]
+//     [--clic "texte"]   clique sur le premier élément qui contient ce texte avant chaque capture
 // Capture chaque page du dev à 1440 × 900 et 1024 × 768, en PNG, et affiche les chemins.
 // Identifiants dans ~/.config/tunnel/ecran.env (droits 600, hors du dépôt) :
 //   ECRAN_URL=http://127.0.0.1:8080       facultatif
@@ -21,12 +22,13 @@ const VIEWPORTS = [
 ];
 
 function parseArgs(argv) {
-  const options = { paths: [], account: null, fullPage: false, outDir: null };
+  const options = { paths: [], account: null, fullPage: false, outDir: null, click: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--compte") options.account = argv[++i];
     else if (arg === "--pleine-page") options.fullPage = true;
     else if (arg === "--sortie") options.outDir = argv[++i];
+    else if (arg === "--clic") options.click = argv[++i];
     else if (arg.startsWith("/")) options.paths.push(arg);
     else throw new Error(`argument inconnu : ${arg}`);
   }
@@ -67,9 +69,16 @@ async function login(page, baseUrl, { email, password }) {
   }
 }
 
-function fileName(pagePath, viewport) {
+// Les écritures restant bloquées, un clic ne peut que changer l'affichage.
+async function clickText(page, text) {
+  await page.getByText(text, { exact: false }).first().click({ timeout: 10000 });
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+}
+
+function fileName(pagePath, viewport, click) {
+  const suffix = click ? `-clic-${click.replace(/[^a-zA-Z0-9-]+/g, "_").slice(0, 30)}` : "";
   const slug = pagePath.replace(/^\/+|\/+$/g, "").replace(/[^a-zA-Z0-9-]+/g, "_") || "accueil";
-  return `${slug}-${viewport.width}.png`;
+  return `${slug}${suffix}-${viewport.width}.png`;
 }
 
 async function main() {
@@ -100,8 +109,9 @@ async function main() {
         await page.setViewportSize(viewport);
         await page.goto(`${baseUrl}${pagePath}`);
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+        if (options.click) await clickText(page, options.click);
         await page.waitForTimeout(800);
-        const file = path.join(outDir, fileName(pagePath, viewport));
+        const file = path.join(outDir, fileName(pagePath, viewport, options.click));
         await page.screenshot({ path: file, fullPage: options.fullPage });
         console.log(file);
       }
