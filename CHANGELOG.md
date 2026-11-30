@@ -6,13 +6,7 @@ une section `### [interne] ...` n'est pas affichée aux utilisateurs. Les histor
 des versions 1 à 4 restent dans backend/CHANGELOG.md, web/CHANGELOG.md et
 mobile/CHANGELOG.md.
 
-## Non publié
-
-### Modifié
-- Web : accueil direction, boutons de « À trancher » en colonne à gauche de chaque demande ; barres de « Où ça s'entasse » plus lisibles, âge de la plus ancienne en rouge à partir de 90 jours.
-- Web : accueil direction, les chiffres du bilan passent dans l'en-tête de page (tendance du stock en flèche) et le bilan détaillé s'ouvre en fenêtre par le bouton « Bilan détaillé » ; le choix du site est retiré.
-- Web : accueil direction, pastille « En attente » sur une demande mise de côté ; les cartes « À voir avec l'acheteur » et « …la production » montrent cinq lignes, puis « Voir les N autres ».
-- Web : sur l'accueil direction, Accepter ouvre le formulaire standard de création d'intervention, demande déjà choisie, priorité préremplie avec son urgence ; le titre n'est plus envoyé, l'API le déduit de la description.
+## [5.16.0] — 2026-11-30
 
 ### Ajouté
 - Web et mobile : urgence facultative à la création d'une demande ; sur le détail d'une demande nouvelle ou en attente, elle se change si le droit est accordé ; l'acceptation la reprend.
@@ -23,7 +17,7 @@ mobile/CHANGELOG.md.
 - API : `GET /interventions?idle=true` liste les interventions sans action depuis `REMINDER_INTERVAL_DAYS` jours (même règle que la relance) ; chaque ligne porte `last_activity_date` et `days_without_action`.
 - API : `GET /intervention-requests` porte `constat_id` (constat dont la demande est issue).
 - API : `GET /stats/demandes?weeks=&site_id=` donne le bilan des demandes à qualifier : flux par semaine (créées, acceptées, rejetées, stock en fin de semaine), tendance, âge du stock par tranches, répartition par site puis par équipement. Chiffres d'équipe, jamais par personne.
-- Web : l'accueil direction devient « Ce qui attend votre décision » (ADR 0047) : ligne de bilan (à qualifier, plus de 90 jours, entrées et sorties, tendance) avec bilan détaillé dépliable ; « À trancher » (urgentes, puis tranche la plus ancienne tronquée, puis les autres) avec Accepter, En attente et Rejeter selon les transitions permises ; cartes « À voir avec l'acheteur » et « À voir avec la production » (seuil et causes lus dans l'API) ; côté maintenance ; où ça s'entasse. Remplace les tuiles et le repli du bilan.
+- Web : l'accueil direction devient « Ce qui attend votre décision » (ADR 0047). En-tête chiffré : à qualifier (tendance du stock en flèche), plus de 90 jours, entrées et sorties sur 8 semaines ; le bouton « Bilan détaillé » ouvre le flux et l'âge du stock en fenêtre. « À trancher » : urgentes, puis tranche la plus ancienne (cinq lignes, « Voir les N autres »), puis les autres ; boutons Accepter, En attente et Rejeter en colonne à gauche selon les transitions permises, pastilles Urgente et En attente. Accepter ouvre le formulaire standard de création d'intervention, demande choisie, priorité préremplie avec son urgence. Cartes « À voir avec l'acheteur » et « À voir avec la production » (seuil et causes lus dans l'API, cinq lignes puis « Voir les N autres ») ; côté maintenance ; « Où ça s'entasse » par site et équipement, âge de la plus ancienne en rouge à partir de 90 jours. Remplace les tuiles, la ligne de bilan et le choix du site.
 - Guide : page d'accueil direction réécrite (ADR 0047), urgence d'une demande décrite côté responsable et technicien, captures reprises.
 - Démonstration : scénario complété pour l'accueil direction (urgences des demandes, demandes de plus de 90 jours, intervention en attente de la production avec sa note).
 
