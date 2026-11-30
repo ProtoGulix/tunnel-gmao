@@ -1,6 +1,6 @@
 # État d'avancement
 
-Dernière mise à jour : 2026-11-28
+Dernière mise à jour : 2026-11-30
 
 À relire au début de chaque session et après chaque compaction (protocole de reprise,
 en tête de CLAUDE.md). Mis à jour après chaque tâche terminée.
@@ -90,6 +90,7 @@ v5.1.0 avec ses réserves triées le 2026-11-19 (docs/backlog/README.md) ; son c
 
 | Statut | Chantier | Branche | Référence |
 | --- | --- | --- | --- |
+| fait (2026-11-30) | Contrôle visuel du front web : `npm run ecran -- <page>` (Chromium headless sur le dev, 1440 × 900 et 1024 × 768, écritures bloquées), cadre visuel design-web.md et backlog ui-harmonisation raccordés (demande de l'utilisateur) ; NON VÉRIFIÉ : capture après connexion (identifiants à fournir) | chore/controle-visuel | [VIS-01](taches/VIS-01-controle-visuel-headless.md) |
 | fait (2026-11-28) | Acceptation d'une demande à description longue (constat) : 500 « Erreur base de données » (titre varchar 200) ; titre déduit par l'API et coupé, acceptation par le formulaire standard de création d'intervention (demande de l'utilisateur) | fix/acceptation-titre-long | [FTL-01](taches/FTL-01-api-titre-tire-de-la-demande.md) à [FTL-04](taches/FTL-04-mobile-titre-tire-de-la-demande.md) ; 801 tests d'intégration verts |
 | fait (2026-11-28) | Accueil direction « Ce qui attend votre décision » (ADR 0047, remplace 0046 ; fiche et maquette de l'utilisateur du 2026-11-28) : ligne de bilan, « À trancher » avec actions sur la ligne, cartes acheteur et production (`GET /stats/blocages`, seuil par variable d'environnement), côté maintenance, où ça s'entasse ; urgence des demandes (4 priorités, modifiable par la direction, migration 0030 de contrainte) | fusionnée dans develop | [ADT-01](taches/ADT-01-migration-priorite-demande.md) à [ADT-06](taches/ADT-06-guide-accueil-a-trancher.md), retouches [ADT-07](taches/ADT-07-accueil-retouches.md) [ADT-08](taches/ADT-08-accueil-entete-chiffre.md) (2026-11-29) et [ADT-09](taches/ADT-09-accueil-boutons-barres.md) (2026-11-30) |
 | fait (2026-11-27) | Accueil direction, visuel (demande de l'utilisateur du 2026-11-27 sur capture réelle, maquette « bilan qui se replie ») : sens de tendance donné par l'API (`trend_direction`, stable sous 3 demandes), bilan compact, « Où » tronqué à 5 lignes, code – nom, barres lisibles avec alerte sur la tranche la plus ancienne non vide, tuiles en bandeau, bilan replié en ligne de rappel après un clic, liste et détail sur la hauteur de l'écran ; reviewer APPROUVÉ AVEC RÉSERVES (traitées) ; 759 tests d'intégration verts ; NON VÉRIFIÉ : 1366×768 exact, clics d'écriture | fusionnée dans develop | [ADV-01](taches/ADV-01-api-sens-de-tendance.md), [ADV-02](taches/ADV-02-web-bilan-qui-se-replie.md) |
@@ -220,6 +221,7 @@ subagents, format de compte rendu imposé aux agents).
 
 ## Prochaine action
 
+0. Harmonisation visuelle (backlog ui-harmonisation) : outil de capture et cadre en place (VIS-01). À faire par l'utilisateur : créer `~/.config/tunnel/ecran.env` (600). Décision attendue : couleur primaire (P1.1, ADR). Ensuite P1.3, P1.4 puis les écrans P2.
 0. Accueil direction, refonte « Ce qui attend votre décision » (ADR 0047) : ADT-01 à ADT-06 faites, reviewer APPROUVÉ AVEC RÉSERVES (traitées), fusionné dans develop le 2026-11-28. Dev, avec l'accord de l'utilisateur : sauvegarde (~/sauvegardes-dev), migration 0030 et droits par défaut de `stats:get_blocages` et `intervention-requests:set_request_priority`. Production : migration 0030 au démarrage de l'API, variable `BLOCKED_ALERT_DAYS` facultative. Retouches ADT-07 (pastille « En attente », cartes tronquées à 5) et ADT-08 (chiffres dans l'en-tête avec tendance en flèche, bilan détaillé en fenêtre, filtre par site retiré) le 2026-11-29, ADT-09 (boutons en colonne, barres) le 2026-11-30. NON VÉRIFIÉ : clics d'écriture à l'écran, largeur téléphone.
 0. Accueil direction (ACD-01 à ACD-05 puis bilan ADB-01 à ADB-03, ADR 0046) : fusionné dans develop le 2026-11-27. Production : sans migration ; nouvelle route `stats:get_demandes`, droits par défaut au démarrage de l'API. À essayer à l'écran par l'utilisateur : accepter, rejeter, lancer en avance, passage à la ligne suivante. Piste à proposer : solder le reliquat de demandes anciennes (50 de plus de 90 jours en dev), par exemple rejet groupé avec motif d'audit.
 0. Guide (GUIDE-07, GUIDE-08) : fusionné dans develop le 2026-11-27 après relecture point par point par l'utilisateur sur l'aperçu ; version 5.15.1 publiée le 2026-11-27 (PR #25, tag v5.15.1). L'aperçu /docs/ suit `DOCS_SRC` (deploy/README.md). Constat produit à trier : une occurrence préventive « en attente » ne dure qu'un instant, le bouton Ignorer ne s'affiche pratiquement jamais.

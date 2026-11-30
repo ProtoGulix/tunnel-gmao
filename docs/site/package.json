@@ -6,7 +6,8 @@
     "docs:dev": "vitepress dev .",
     "docs:build": "vitepress build .",
     "docs:preview": "vitepress preview .",
-    "docs:screenshots": "node scripts/captures.mjs"
+    "docs:screenshots": "node scripts/captures.mjs",
+    "ecran": "node scripts/ecran.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.64.1",

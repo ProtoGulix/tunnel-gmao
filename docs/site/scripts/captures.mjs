@@ -9,12 +9,13 @@
 // dev) et les ports 8080 et 8090. Aucune commande Docker sans -p sur le projet jetable.
 import { execFileSync, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { chromiumPath } from "./chromium.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "../../..");
@@ -92,16 +93,6 @@ function compose(envFile, password, args, options = {}) {
       "-f", path.join(DEMO_DIR, "docker-compose.demo.yml"), ...args],
     { env: { ...process.env, DEMO_PASSWORD: password }, encoding: "utf8", ...options },
   );
-}
-
-function chromiumPath() {
-  if (process.env.TUNNEL_CHROMIUM) return process.env.TUNNEL_CHROMIUM;
-  const cache = path.join(homedir(), ".cache/ms-playwright");
-  const shell = existsSync(cache) ? readdirSync(cache).filter((n) => n.startsWith("chromium_headless_shell-")).sort().pop() : null;
-  if (!shell) throw new Error("Chromium introuvable : définir TUNNEL_CHROMIUM ou installer le cache Playwright");
-  const dir = path.join(cache, shell);
-  const sub = readdirSync(dir).find((n) => n.startsWith("chrome-headless-shell"));
-  return path.join(dir, sub, "chrome-headless-shell");
 }
 
 async function waitHealthy(baseUrl) {
