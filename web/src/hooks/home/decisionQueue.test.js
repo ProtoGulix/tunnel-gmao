@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ageInDays, canTransition, groupToDecide, visibleItems, LIST_LIMIT, purchaseCauses, productionCause,
-  thresholdLabel, emptyBlockLabel, trendSentence, flowTotal, flowSeries, placeLabel, oldestBucket, headerStats,
+  thresholdLabel, emptyBlockLabel, trendSentence, flowTotal, flowSeries, placeLabel, oldestBucket, headerStats, pileUpItem,
 } from './decisionQueue.js';
 
 const NOW = new Date('2026-11-27T12:00:00Z').getTime();
@@ -118,4 +118,13 @@ test('en-tête : tranche ancienne vide masquée, pas de données sans chiffres',
   assert.deepEqual(headerStats(stats).map((s) => s.label), ['À qualifier', 'Entrées (0 sem.)', 'Sorties (0 sem.)']);
   assert.equal(headerStats(stats)[0].trend, undefined);
   assert.deepEqual(headerStats(null), []);
+});
+
+test('où ça s\'entasse : âge en rouge à partir de la tranche la plus ancienne, borne incluse', () => {
+  const place = (oldest_days) => ({ id: 'm1', code: 'CV-03', name: 'Convoyeur', count: 2, oldest_days });
+  assert.equal(pileUpItem(place(90), 90).noteColor, 'red');
+  assert.equal(pileUpItem(place(89), 90).noteColor, undefined);
+  assert.equal(pileUpItem(place(120), undefined).noteColor, undefined);
+  assert.deepEqual(pileUpItem(place(null), 90), { key: 'm1', label: 'CV-03 – Convoyeur', count: 2, note: '', noteColor: undefined });
+  assert.equal(pileUpItem(place(28), 90).note, '28 j');
 });

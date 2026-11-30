@@ -21,7 +21,7 @@ import MaintenanceSide from '@/components/home/MaintenanceSide';
 import PileUp from '@/components/home/PileUp';
 import { useDirectionHome } from '@/hooks/home/useDirectionHome';
 import { useRequestQueueActions } from '@/hooks/home/useRequestQueueActions';
-import { headerStats, purchaseCauses, productionCause, trendSentence } from '@/hooks/home/decisionQueue';
+import { headerStats, oldestBucket, purchaseCauses, productionCause, trendSentence } from '@/hooks/home/decisionQueue';
 
 const partsCauses = (item) => purchaseCauses(item.purchase_requests);
 const productionCauses = (item) => [productionCause(item.note)];
@@ -109,7 +109,7 @@ export default function TechnicalDirectionHomeView() {
               </>
             )}
             <MaintenanceSide data={maintenance.data} />
-            {stats.data && <Box><PileUp sites={stats.data.sites} equipments={stats.data.equipments} /></Box>}
+            {stats.data && <Box><PileUp sites={stats.data.sites} equipments={stats.data.equipments} oldFromDays={oldestBucket(stats.data.age_buckets)?.from_days} /></Box>}
           </Flex>
         </Grid>
       </Flex>

@@ -81,7 +81,7 @@ notifications plus bas) et les **préventifs en retard**. Ils mènent à la list
 ## Où ça s'entasse
 
 Les demandes à qualifier par site, puis par équipement (code et nom), avec l'âge de la
-plus ancienne. Un clic ouvre l'équipement.
+plus ancienne, en rouge à partir de 90 jours. Un clic ouvre l'équipement.
 
 ## Urgence d'une demande
 

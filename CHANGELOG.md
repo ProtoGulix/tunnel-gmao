@@ -9,6 +9,7 @@ mobile/CHANGELOG.md.
 ## Non publié
 
 ### Modifié
+- Web : accueil direction, boutons de « À trancher » en colonne à gauche de chaque demande ; barres de « Où ça s'entasse » plus lisibles, âge de la plus ancienne en rouge à partir de 90 jours.
 - Web : accueil direction, les chiffres du bilan passent dans l'en-tête de page (tendance du stock en flèche) et le bilan détaillé s'ouvre en fenêtre par le bouton « Bilan détaillé » ; le choix du site est retiré.
 - Web : accueil direction, pastille « En attente » sur une demande mise de côté ; les cartes « À voir avec l'acheteur » et « …la production » montrent cinq lignes, puis « Voir les N autres ».
 - Web : sur l'accueil direction, Accepter ouvre le formulaire standard de création d'intervention, demande déjà choisie, priorité préremplie avec son urgence ; le titre n'est plus envoyé, l'API le déduit de la description.

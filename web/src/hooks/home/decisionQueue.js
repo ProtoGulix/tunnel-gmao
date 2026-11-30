@@ -120,6 +120,19 @@ export function headerStats(stats) {
   ].filter(Boolean);
 }
 
+/**
+ * Ligne de « Où ça s'entasse » : âge de la plus ancienne, en rouge à partir du début de la
+ * tranche la plus ancienne de l'API (`oldFromDays`, borne incluse).
+ */
+export function pileUpItem(place, oldFromDays) {
+  const age = place.oldest_days;
+  return {
+    key: place.id, label: placeLabel(place), count: place.count,
+    note: age == null ? '' : `${age} j`,
+    noteColor: oldFromDays != null && age != null && age >= oldFromDays ? 'red' : undefined,
+  };
+}
+
 /** Somme d'une ou plusieurs colonnes du flux hebdomadaire */
 export function flowTotal(flow, ...keys) {
   return (flow ?? []).reduce((sum, w) => sum + keys.reduce((s, k) => s + (w[k] ?? 0), 0), 0);
