@@ -92,7 +92,7 @@ l'audit. Voir [Traiter les demandes](/responsable/demandes#urgence-d-une-demande
 
 ## Créer une demande depuis l'accueil
 
-Le bouton **Demande d'inter**, en haut à droite, ouvre la fenêtre « Nouvelle demande
+Le bouton **Demande d'intervention**, en haut à droite, ouvre la fenêtre « Nouvelle demande
 d'intervention ». Renseignez :
 
 1. l'équipement concerné ;

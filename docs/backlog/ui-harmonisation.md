@@ -60,7 +60,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
 6. **Coordination** : FAIT (2026-11-30, [VIS-04](../taches/VIS-04-coordination.md)). Restent deux composants partagés : « Ajouter une tâche… » en italique (`components/tasks/GhostCreateRow.jsx`), padding et rayons en dur dans `GroupCard`. Relevé d'origine : 835 lignes : découpage en composants, styles en ligne remplacés
    par les props Radix, noms d'équipement en italique retirés, bouton « Nouvelle inter »
    remis en taille standard et en toutes lettres, « Sélectionne » au vouvoiement.
-7. **Accueil direction** (HomeSplit) : en-tête maison sans `PageHeader` ni fil
+7. **Accueil direction** : FAIT pour la vue direction (2026-11-30, [VIS-05](../taches/VIS-05-accueil-direction.md)) : `PageHeader` déjà en place depuis ADT-08, boutons de décision gardés en colonne (choix ADT-09, design-web 5.6 adapté). Restent les vues technicien (`HomeSplit`, `TasksPane` au-delà de 200 lignes) et acheteur : 7 avertissements d'apparence, italique, `color="blue"` ; il faut un compte de chaque rôle dans ecran.env pour les voir. Relevé d'origine : (HomeSplit) : en-tête maison sans `PageHeader` ni fil
    d'Ariane ; boutons Accepter, En attente, Rejeter empilés et de couleurs vives à
    aligner en groupe homogène (design-web 5.6).
 8. **Achats, détail d'une demande** : trois cartes trop étroites, valeurs coupées sans

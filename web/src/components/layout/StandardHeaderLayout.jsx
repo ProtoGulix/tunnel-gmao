@@ -162,7 +162,8 @@ export default function StandardHeaderLayout(props) {
                 key={idx}
                 onClick={action.onClick}
                 variant={action.variant || "soft"}
-                color={action.color || "gray"}
+                // Action principale (solid) : accent par défaut ; secondaire : gris (design-web 5).
+                color={action.color ?? (action.variant === "solid" ? undefined : "gray")}
                 size="2"
               >
                 {action.icon && <action.icon size={16} />}

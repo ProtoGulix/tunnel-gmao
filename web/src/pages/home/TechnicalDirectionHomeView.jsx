@@ -81,7 +81,7 @@ export default function TechnicalDirectionHomeView() {
         stats={headerStats(stats.data).map(toHeaderStat)}
         actions={[
           stats.data && { label: 'Bilan détaillé', icon: BarChart3, onClick: () => setBilanOpen(true) },
-          { label: "Demande d'inter", icon: ClipboardList, onClick: () => setCreateModal(true) },
+          { label: "Demande d'intervention", icon: ClipboardList, onClick: () => setCreateModal(true), variant: 'solid' },
         ].filter(Boolean)}
       />
       <SpontaneousInterventionRequestModal open={createModal} onOpenChange={setCreateModal} onSuccess={reload} />

@@ -76,7 +76,8 @@ Fil d'Ariane : pas de répétition (« Stock > Stock » devient « Stock »).
 5. Bouton icône seule : `IconButton` avec `aria-label` et `Tooltip`. Pas plus de deux par
    ligne ; au-delà, un menu `DropdownMenu`.
 6. Un groupe de choix exclusifs (Accepter, En attente, Rejeter) a des boutons de même
-   taille, alignés sur une ligne.
+   taille, alignés sur une ligne ou en colonne de largeur fixe (accueil direction, choix
+   de l'utilisateur du 2026-11-30, ADT-09).
 
 ## 6. Listes et détail
 
