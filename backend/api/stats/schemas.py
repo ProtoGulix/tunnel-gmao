@@ -589,3 +589,79 @@ class ConstatsResponse(BaseModel):
     signals: List[ConstatsChoiceCount]
     known_since: List[ConstatsChoiceCount]
     outcomes: List[ConstatsOutcome]
+
+
+class DemandesWeek(BaseModel):
+    week_start: date  # lundi
+    created: int
+    accepted: int
+    rejected: int
+    stock_end: int
+
+
+class DemandesAgeBucket(BaseModel):
+    code: str
+    label: str
+    from_days: int  # incluse
+    to_days: Optional[int] = None  # exclue ; None : sans limite
+    count: int
+    min_days: Optional[int] = None
+    max_days: Optional[int] = None
+
+
+class DemandesEquipment(BaseModel):
+    id: str
+    code: str
+    name: str
+    count: int
+    oldest_days: int
+
+
+class DemandesResponse(BaseModel):
+    weeks: int
+    flow: List[DemandesWeek]
+    trend: int
+    trend_direction: Optional[Literal["up", "down", "stable"]] = None
+    stock: int
+    age_buckets: List[DemandesAgeBucket]
+    sites: List[DemandesEquipment]
+    equipments: List[DemandesEquipment]
+    journal_gaps: int
+
+
+class BlocageEquipment(BaseModel):
+    id: str
+    code: Optional[str] = None
+    name: str
+
+
+class BlocagePurchaseRequests(BaseModel):
+    total: int
+    received: int
+    to_qualify: int
+    no_supplier_ref: int
+    pending_dispatch: int
+    rejected: int
+    consultation: int
+    partial: int
+    ordered: int
+    quoted: int
+    open: int
+
+
+class BlocageItem(BaseModel):
+    id: str
+    code: Optional[str] = None
+    title: str
+    equipement: Optional[BlocageEquipment] = None
+    priority: Optional[str] = None
+    status_since: datetime
+    days_in_status: int
+    purchase_requests: Optional[BlocagePurchaseRequests] = None  # groupe parts
+    note: Optional[str] = None  # groupe production
+
+
+class BlocagesResponse(BaseModel):
+    threshold_days: int
+    parts: List[BlocageItem]
+    production: List[BlocageItem]

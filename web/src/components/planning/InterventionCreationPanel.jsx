@@ -13,6 +13,7 @@ import { fetchServices } from '@/api/services';
 import { fetchActiveUsers } from '@/api/planning';
 import { createIntervention } from '@/api/interventions';
 import { TYPE_REQUIRED_MESSAGE } from '@/lib/interventionTypesStore';
+import { initialPriority } from '@/lib/acceptRequest';
 import InterventionCreateForm from '@/components/interventions/InterventionCreateForm';
 import { TimelineIcon } from '@/components/interventions/InterventionFormFields';
 import { DiSummaryBlock } from '@/components/interventions/DiSummaryBlock';
@@ -92,7 +93,7 @@ export default function InterventionCreationPanel({ ivCreationCtx }) {
   const [formData, setFormData] = useState(() => ({
     // Champs intervention
     type: selectedRequest?.suggested_type_inter ?? '',
-    priority: 'normal',
+    priority: initialPriority(selectedRequest),
     equipementId,
     equipementLabel: equipementLabel ?? '',
     techId: '',
@@ -125,6 +126,7 @@ export default function InterventionCreationPanel({ ivCreationCtx }) {
         diDemandeurNom: selectedRequest.demandeur_nom ?? fd.diDemandeurNom,
         diDescription: selectedRequest.description ?? fd.diDescription,
         ...(selectedRequest.suggested_type_inter && { type: selectedRequest.suggested_type_inter }),
+        priority: initialPriority(selectedRequest),
       }));
     }
   }, [selectedRequest]);
