@@ -1,13 +1,16 @@
 import PropTypes from "prop-types";
 import { Box } from "@radix-ui/themes";
-import { ClipboardList } from "lucide-react";
 import StandardHeaderLayout from "./StandardHeaderLayout";
 import HierarchicalHeaderLayout from "./HierarchicalHeaderLayout";
 import Breadcrumb from "./Breadcrumb";
 import useTimeSelection from "@/hooks/shared/useTimeSelection";
+import { usePageConfig } from "@/hooks/usePageConfig";
 
 export default function PageHeader(props) {
-  const { icon = ClipboardList, timeSelection, statusDropdown, priorityDropdown, noMargin = false } = props;
+  const { timeSelection, statusDropdown, priorityDropdown, noMargin = false } = props;
+  // Sans icône fournie, celle de la page dans le menu (design-web 4.1).
+  const pageConfig = usePageConfig();
+  const icon = props.icon ?? pageConfig?.icon;
 
   const { timeSelectionControl } = useTimeSelection(timeSelection);
 

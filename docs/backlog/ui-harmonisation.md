@@ -33,14 +33,26 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
 2. FAIT (2026-11-30, [VIS-01](../taches/VIS-01-controle-visuel-headless.md)). Raccrocher
    design-web.md : CLAUDE.md (section 4), .claude/agents/frontend-dev.md, renvoi en tête
    de conventions-web.md.
-3. Règle eslint (sans nouvelle dépendance, `no-restricted-syntax`) : refuser `#hex`,
-   `rgb(`, `rgba(` et `fontSize` dans les objets `style`. D'abord en avertissement, pour
-   mesurer.
-4. `PageHeader` : l'icône par défaut `ClipboardList` s'affiche sur Préventif, Stock, Achats
-   et Administration. Prendre l'icône du `PAGE_CONFIG` de la page.
+3. FAIT (2026-11-30, [VIS-03](../taches/VIS-03-fondations-ui.md)). Règle eslint
+   `design-web/no-hardcoded-style` (plugin local `web/eslint.design-web.mjs`, en
+   avertissement, fichiers .jsx) : couleur ou `fontSize` en dur. Départ : 73 couleurs
+   (26 fichiers), 92 `fontSize` (54 fichiers). À passer en erreur une fois à zéro ; le lint
+   ne tourne pas dans check.sh (475 problèmes préexistants). Limites connues : noms de
+   couleur (`"red"`), `hsl(` et `fontSize` indirects non vus ; un texte « #1234 » serait
+   signalé à tort (aucun cas au relevé).
+4. FAIT (2026-11-30, VIS-03). `PageHeader` : sans icône fournie, celle de la page dans le
+   menu ; plus d'icône par défaut.
 5. 53 `Button` ou `IconButton` portent `color="blue"` en dur (relevé du 2026-11-30) : ils
    restent bleu vif à côté de l'accent. Retirer la prop quand c'est l'action principale,
    écran par écran avec la P2.
+5b. FAIT (2026-11-30, VIS-03). Menu latéral : il défilait sans le montrer (Stock et Demandes
+   d'achat masqués à 768 px de haut) ; ombre en bas tant qu'il reste des entrées.
+5c. Relevé à l'écran du 2026-11-30 (`npm run ecran`) :
+   - Accueil direction : bouton « Demande d'inter » coupé sans « … », aux deux largeurs ;
+   - Achats, liste à 1 024 px : colonnes Urgence, Statut, Demandeur masquées sans indice ;
+   - console : un composant passe une prop inconnue à un élément du DOM (avertissement
+     React, composant non identifié) ;
+   - `PageHeader` : fond en dégradé, contraire à design-web 8.
 
 ## P2 : écrans, par ordre d'usage
 

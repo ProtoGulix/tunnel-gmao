@@ -4,6 +4,7 @@ import tseslint from 'typescript-eslint';
 import pluginReact from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig } from 'eslint/config';
+import designWeb from './eslint.design-web.mjs';
 
 export default defineConfig([
   // Base JS/TS setup
@@ -100,6 +101,12 @@ export default defineConfig([
         },
       ],
     },
+  },
+  // Apparence (design-web.md) : avertissement pour mesurer avant d'interdire.
+  {
+    files: ['src/**/*.jsx'],
+    plugins: { 'design-web': designWeb },
+    rules: { 'design-web/no-hardcoded-style': 'warn' },
   },
   // Ensure TS-specific rules do not apply to JS/JSX
   {

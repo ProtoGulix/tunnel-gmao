@@ -217,7 +217,7 @@ export default function Sidebar({ isAuthenticated, user, onLogout, isMobile: isM
       }}>
         {renderDesktopHeader(isMobile, COLORS, notificationBell)}
 
-        <nav style={{ flex: 1, padding: '1rem 0', overflowY: 'auto' }}>
+        <nav className="sidebar-nav" style={{ flex: 1, padding: '1rem 0', overflowY: 'auto', '--sidebar-bg': COLORS.background }}>
           {/* Render main sections (maintenance, stock, production, admin) */}
           {Object.entries(menuSections).map(([sectionKey, items]) => {
             if (sectionKey === 'public' || !items || items.length === 0) return null;
