@@ -8,8 +8,12 @@ mobile/CHANGELOG.md.
 
 ## Non publié
 
+### Modifié
+- Couleur principale de l'application : bleu industriel (boutons, onglets, sélection).
+
 ### [interne]
 - Contrôle visuel du front web : `npm run ecran -- <page>` (docs/site) capture le dev à 1440 × 900 et 1024 × 768 en Chromium headless, écritures vers l'API bloquées ; cadre visuel docs/guides/design-web.md.
+- Accent Radix redéfini sur la gamme `iris` (ADR 0048) ; `config/colorPalette.js` et `lib/utils/colorUtils.js` supprimés.
 
 ## [5.16.0] — 2026-11-30
 

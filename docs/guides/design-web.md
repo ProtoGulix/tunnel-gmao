@@ -7,8 +7,9 @@ imiter ce qu'elle fait.
 
 ## 1. Une seule source : le thème Radix
 
-Le thème est défini une fois dans `app/AppTheme.jsx` : accent `blue`, gris `slate`,
-rayon `medium`, échelle `95%`. Tout le reste en découle.
+Le thème est défini une fois dans `app/AppTheme.jsx` : accent bleu industriel `#1F3A5F`
+(gamme `iris` redéfinie dans `styles/accent.css`, ADR 0048), gris `slate`, rayon
+`medium`, échelle `95%`. Tout le reste en découle.
 
 1. Couleurs : la prop `color` des composants Radix, ou `var(--<couleur>-<1..12>)`,
    `var(--accent-*)`, `var(--gray-*)`. Jamais de `#hex`, de `rgb()` ni de `rgba()` dans un
@@ -18,8 +19,8 @@ rayon `medium`, échelle `95%`. Tout le reste en découle.
    de padding en pixels dans un `style`.
 4. `style={{ }}` reste permis pour la mise en page (grille, largeur, débordement), pas pour
    la couleur, la typo ni l'espacement.
-5. `config/colorPalette.js` est obsolète tant que la question 1 du backlog
-   ui-harmonisation n'est pas tranchée : ne pas l'utiliser dans du nouveau code.
+5. L'accent s'obtient sans prop `color` (valeur par défaut) ou par `var(--accent-*)`.
+   Jamais `color="iris"` ni `color="blue"` pour dire « action principale ».
 
 ## 2. Couleurs qui ont un sens
 
@@ -29,7 +30,8 @@ Une couleur dit un état. Elle ne décore pas.
 | ------------------------------------------- | ------------- | ------------------------------------- |
 | Bloquant, urgent, en retard, critique       | `red`         | Urgent, RETARD, Critique, Inactif     |
 | En attente d'une décision ou d'une pièce    | `amber`       | À qualifier, En attente               |
-| En cours, ouvert, lien, action principale   | `blue`        | Ouvert, bouton d'ajout                |
+| Action principale, sélection, lien          | accent        | Bouton d'ajout, onglet actif          |
+| En cours, ouvert                            | `blue`        | Ouvert, En cours                      |
 | Fait, en service, à jour                    | `green`       | En service, Préventif à jour          |
 | Neutre, normal, information secondaire      | `gray`        | Normal, compteurs, métadonnées        |
 | Projet                                      | `violet`      | En projet                             |
