@@ -1,6 +1,6 @@
 // Contrôle visuel du front web (design-web.md, section 9).
 //   npm run ecran -- /interventions /achats [--compte resp] [--pleine-page] [--sortie DIR]
-//     [--clic "texte"]   clique sur le premier élément qui contient ce texte avant chaque capture
+//     [--clic "texte"]   clique sur le premier élément qui porte ce texte ou ce libellé accessible
 // Capture chaque page du dev à 1440 × 900 et 1024 × 768, en PNG, et affiche les chemins.
 // Identifiants dans ~/.config/tunnel/ecran.env (droits 600, hors du dépôt) :
 //   ECRAN_URL=http://127.0.0.1:8080       facultatif
@@ -71,7 +71,8 @@ async function login(page, baseUrl, { email, password }) {
 
 // Les écritures restant bloquées, un clic ne peut que changer l'affichage.
 async function clickText(page, text) {
-  await page.getByText(text, { exact: false }).first().click({ timeout: 10000 });
+  // Texte visible, ou libellé accessible d'un bouton icône (aria-label).
+  await page.getByText(text, { exact: false }).or(page.getByLabel(text, { exact: false })).first().click({ timeout: 10000 });
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
 }
 

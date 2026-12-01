@@ -58,6 +58,9 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
      que design-web 2 met le normal en gris ; visible dans la bordure gauche des lignes
      d'Interventions et les badges de priorité de tout le front. À trancher pour tout le
      front d'un coup.
+   - Administration à 1 024 px : le contenu des onglets colle au menu latéral, sans marge
+     (déjà le cas avant VIS-08).
+   - Pagination des tableaux (`DataTable`) : page active en bleu vif (`color="blue"`, P1.5).
 
 ## P2 : écrans, par ordre d'usage
 
@@ -72,7 +75,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    colonne sous 1 280 px (design-web 6.6). « Nouvelle demande » est en gris alors que
    c'est l'action principale.
 9. **Interventions** : FAIT (2026-12-01, [VIS-07](../taches/VIS-07-interventions-filtre.md)) : liste déroulante à la place des segments. Relevé d'origine : **Interventions** : compteur d'onglet coupé (« À archiver (1 »).
-10. **Administration** : quatre boutons icônes colorés par ligne sans libellé, à passer en
+10. **Administration** : FAIT (2026-12-01, [VIS-08](../taches/VIS-08-administration.md)) pour l'onglet Utilisateurs et le bouton « Rafraîchir » de tous les tableaux. Relevé d'origine : **Administration** : quatre boutons icônes colorés par ligne sans libellé, à passer en
    menu ; « Rafraîchir » en bleu plein concurrence « Nouvel utilisateur ».
 11. **Équipements, fiche** : « Vide » répété sur la moitié des champs (design-web 6.5).
 12. **Préventif** : bouton « Nouveau » collé au bouton « Actifs seulement ».

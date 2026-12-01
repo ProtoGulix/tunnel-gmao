@@ -87,7 +87,8 @@ function ControlBar(props) {
         />
       )}
       {showRefreshButton && (
-        <Button size="2" onClick={onRefresh} disabled={loading}>
+        // Secondaire : l'action principale du tableau garde seule le bouton plein (design-web 5).
+        <Button size="2" variant="soft" color="gray" onClick={onRefresh} disabled={loading}>
           <RefreshCw size={14} />
           Rafraîchir
         </Button>

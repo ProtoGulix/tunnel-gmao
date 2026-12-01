@@ -29,13 +29,14 @@ Le même choix sert au changement de rôle et au filtre du tableau.
 ## Modifier un compte
 
 Cliquez sur le crayon de la ligne. Vous pouvez changer le prénom, le nom, le courriel et
-les initiales. Le rôle et le mot de passe se changent par leurs propres boutons.
+les initiales. Le rôle, le mot de passe et l'activation se changent depuis le menu **…** de
+la ligne.
 
 ![Fenêtre Modifier l'utilisateur : prénom, nom, courriel et initiales](/captures/web-admin-utilisateur-modifier.webp)
 
 ## Changer le rôle
 
-1. Cliquez sur le bouclier de la ligne.
+1. Ouvrez le menu **…** de la ligne, puis **Changer le rôle**.
 2. Choisissez le nouveau rôle.
 3. Cliquez sur **Confirmer**.
 
@@ -46,7 +47,8 @@ reconnecter.
 
 ## Désactiver ou réactiver un compte
 
-Cliquez sur le bouton d'alimentation de la ligne, puis confirmez. Une personne désactivée
+Ouvrez le menu **…** de la ligne, puis **Désactiver** (ou **Activer**), et
+confirmez. Une personne désactivée
 est déconnectée tout de suite. Réactiver le compte le rend de nouveau utilisable.
 
 Désactiver est la façon normale de retirer l'accès à quelqu'un.
@@ -55,7 +57,8 @@ Désactiver est la façon normale de retirer l'accès à quelqu'un.
 
 ## Réinitialiser un mot de passe
 
-1. Cliquez sur la clé de la ligne, puis sur **Réinitialiser**.
+1. Ouvrez le menu **…** de la ligne, puis **Réinitialiser le mot de passe**, et cliquez
+   sur **Réinitialiser**.
 2. Tunnel génère un mot de passe temporaire. Il s'affiche **une seule fois**.
 3. Cliquez sur **Copier**, puis transmettez-le à la personne.
 
