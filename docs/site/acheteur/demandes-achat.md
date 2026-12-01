@@ -20,6 +20,9 @@ Vous pouvez :
 
 La sélection est gardée dans l'adresse de la page : vous pouvez la partager.
 
+Sur un écran étroit, la liste masque d'abord le demandeur, puis la date de création, puis
+l'urgence ; la référence, la quantité et le statut restent. Le détail donne tout.
+
 ## Les statuts
 
 Le statut n'est pas saisi, il est **déduit** de la situation de la demande.

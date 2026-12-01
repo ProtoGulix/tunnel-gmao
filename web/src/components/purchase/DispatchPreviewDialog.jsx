@@ -156,7 +156,7 @@ export default function DispatchPreviewDialog({ open, onOpenChange, onConfirm, d
           <AlertDialog.Cancel>
             <Button variant="soft" color="gray">Annuler</Button>
           </AlertDialog.Cancel>
-          <Button color="blue" onClick={handleConfirm} disabled={includedCount === 0 || dispatching} loading={dispatching}>
+          <Button onClick={handleConfirm} disabled={includedCount === 0 || dispatching} loading={dispatching}>
             <Zap size={14} /> Confirmer le dispatch
           </Button>
         </Flex>

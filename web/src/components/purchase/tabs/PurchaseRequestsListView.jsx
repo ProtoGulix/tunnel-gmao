@@ -9,7 +9,8 @@ import PropTypes from 'prop-types';
 import MasterDetailLayout from '@/components/ui/MasterDetailLayout';
 import { usePermissions } from '@/auth/usePermissions';
 import { PERM } from '@/auth/permissionCodes';
-import { PurchaseRequestsTable, SortSelect } from './PurchaseRequestsTabParts';
+import { SortSelect } from './PurchaseRequestsTabParts';
+import { PurchaseRequestsTable } from './PurchaseRequestsTable';
 import { PrFilters } from './PurchaseRequestsFilters';
 import { DetailEmptyState } from './PurchaseRequestsDetailEmptyState';
 
@@ -22,7 +23,7 @@ export default function PurchaseRequestsListView({
 }) {
   const { can } = usePermissions();
   const masterList = items.length === 0 && !loading ? (
-    <Flex direction="column" align="center" justify="center" gap="2" style={{ height: 200, padding: 24 }}>
+    <Flex direction="column" align="center" justify="center" gap="2" p="5" style={{ height: 200 }}>
       <ShoppingCart size={28} color="var(--gray-7)" />
       <Text size="2" color="gray">Aucune demande d&apos;achat</Text>
     </Flex>

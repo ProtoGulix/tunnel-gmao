@@ -49,7 +49,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    d'achat masqués à 768 px de haut) ; ombre en bas tant qu'il reste des entrées.
 5c. Relevé à l'écran du 2026-11-30 (`npm run ecran`) :
    - Accueil direction : bouton « Demande d'inter » coupé sans « … », aux deux largeurs ;
-   - Achats, liste à 1 024 px : colonnes Urgence, Statut, Demandeur masquées sans indice ;
+   - FAIT (VIS-06) Achats, liste à 1 024 px : colonnes masquées sans indice ;
    - console : un composant passe une prop inconnue à un élément du DOM (avertissement
      React, composant non identifié) ;
    - `PageHeader` : fond en dégradé, contraire à design-web 8.
@@ -60,10 +60,10 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
 6. **Coordination** : FAIT (2026-11-30, [VIS-04](../taches/VIS-04-coordination.md)). Restent deux composants partagés : « Ajouter une tâche… » en italique (`components/tasks/GhostCreateRow.jsx`), padding et rayons en dur dans `GroupCard`. Relevé d'origine : 835 lignes : découpage en composants, styles en ligne remplacés
    par les props Radix, noms d'équipement en italique retirés, bouton « Nouvelle inter »
    remis en taille standard et en toutes lettres, « Sélectionne » au vouvoiement.
-7. **Accueil direction** : FAIT pour la vue direction (2026-11-30, [VIS-05](../taches/VIS-05-accueil-direction.md)) : `PageHeader` déjà en place depuis ADT-08, boutons de décision gardés en colonne (choix ADT-09, design-web 5.6 adapté). Restent les vues technicien (`HomeSplit`, `TasksPane` au-delà de 200 lignes) et acheteur : 7 avertissements d'apparence, italique, `color="blue"` ; il faut un compte de chaque rôle dans ecran.env pour les voir. Relevé d'origine : (HomeSplit) : en-tête maison sans `PageHeader` ni fil
+7. **Accueil direction** : FAIT pour la vue direction (2026-11-30, [VIS-05](../taches/VIS-05-accueil-direction.md)) : `PageHeader` déjà en place depuis ADT-08, boutons de décision gardés en colonne (choix ADT-09, design-web 5.6 adapté). Restent les vues technicien (`HomeSplit`, `TasksPane` au-delà de 200 lignes) et acheteur : 7 avertissements d'apparence, italique, `color="blue"` ; la vue d'accueil suit le rôle (`GET /home-view/me`) et le compte de capture est administrateur, affecté à la vue direction. À faire par l'utilisateur : créer en dev un compte TECH et un compte ACHETEUR, puis les ajouter à `~/.config/tunnel/ecran.env` (`ECRAN_EMAIL_TECH`, `ECRAN_MOT_DE_PASSE_TECH`, `ECRAN_EMAIL_ACHETEUR`, `ECRAN_MOT_DE_PASSE_ACHETEUR`) ; captures ensuite avec `--compte tech` et `--compte acheteur`. Relevé d'origine : (HomeSplit) : en-tête maison sans `PageHeader` ni fil
    d'Ariane ; boutons Accepter, En attente, Rejeter empilés et de couleurs vives à
    aligner en groupe homogène (design-web 5.6).
-8. **Achats, détail d'une demande** : trois cartes trop étroites, valeurs coupées sans
+8. **Achats** : FAIT (2026-11-30, [VIS-06](../taches/VIS-06-achats.md)). Bouton « Confirmer le dispatch » remis à l'accent et `INTERVENTION_STATUS_COLORS` (mort, clés jamais alignées sur les statuts réels) supprimé dans la même tâche. Reste : état vide du détail différent de celui de `MasterDetailLayout`. Relevé d'origine : **Achats, détail d'une demande** : trois cartes trop étroites, valeurs coupées sans
    « … » (« ferm », « norm », code d'intervention), date sur trois lignes. Passer en une
    colonne sous 1 280 px (design-web 6.6). « Nouvelle demande » est en gris alors que
    c'est l'action principale.
