@@ -19,6 +19,7 @@ mobile/CHANGELOG.md.
 - Administration, utilisateurs : seul le crayon reste sur la ligne ; changer le rôle, réinitialiser le mot de passe, activer ou désactiver passent par le menu « … ».
 - Tableaux : « Rafraîchir » devient un bouton secondaire.
 - Fiche équipement : seules les propriétés renseignées s'affichent ; « Compléter la fiche » déplie les autres.
+- Préventif : « Nouveau plan » passe dans l'en-tête de la page ; plan sélectionné à la couleur principale.
 
 ### Corrigé
 - Coordination : un second clic sur l'équipement sélectionné le désélectionne de nouveau.
@@ -27,7 +28,7 @@ mobile/CHANGELOG.md.
 - Contrôle visuel du front web : `npm run ecran -- <page>` (docs/site) capture le dev à 1440 × 900 et 1024 × 768 en Chromium headless, écritures vers l'API bloquées ; cadre visuel docs/guides/design-web.md.
 - Accent Radix redéfini sur la gamme `iris` (ADR 0048) ; `config/colorPalette.js` et `lib/utils/colorUtils.js` supprimés.
 - Coordination découpée en composants de moins de 200 lignes (835 lignes auparavant), sans couleur ni taille en dur.
-- Script de capture : option `--clic` répétable (texte visible ou libellé accessible).
+- Script de capture : option `--clic` répétable (texte visible, libellé accessible ou `onglet:Nom`).
 - En-tête de page : une action pleine sans couleur prend l'accent.
 - Détail d'une demande d'achat découpé (585 lignes auparavant).
 - Règle eslint `design-web/no-hardcoded-style` (avertissement) : couleur ou `fontSize` en dur dans un composant.
