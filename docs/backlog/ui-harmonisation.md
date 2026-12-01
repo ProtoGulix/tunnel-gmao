@@ -77,7 +77,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
 9. **Interventions** : FAIT (2026-12-01, [VIS-07](../taches/VIS-07-interventions-filtre.md)) : liste déroulante à la place des segments. Relevé d'origine : **Interventions** : compteur d'onglet coupé (« À archiver (1 »).
 10. **Administration** : FAIT (2026-12-01, [VIS-08](../taches/VIS-08-administration.md)) pour l'onglet Utilisateurs et le bouton « Rafraîchir » de tous les tableaux. Relevé d'origine : **Administration** : quatre boutons icônes colorés par ligne sans libellé, à passer en
    menu ; « Rafraîchir » en bleu plein concurrence « Nouvel utilisateur ».
-11. **Équipements, fiche** : « Vide » répété sur la moitié des champs (design-web 6.5).
+11. **Équipements, fiche** : FAIT (2026-12-01, [VIS-09](../taches/VIS-09-fiche-equipement-vides.md)). À voir à l'usage : vider un champ renseigné, groupe des vides replié, le fait disparaître de l'écran après l'enregistrement (conforme à la règle, peut surprendre). Relevé d'origine : **Équipements, fiche** : « Vide » répété sur la moitié des champs (design-web 6.5).
 12. **Préventif** : bouton « Nouveau » collé au bouton « Actifs seulement ».
 13. Fils d'Ariane redondants : « Stock > Stock », « Administration > Administration ».
 

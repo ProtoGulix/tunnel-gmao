@@ -1,6 +1,6 @@
 // Contrôle visuel du front web (design-web.md, section 9).
 //   npm run ecran -- /interventions /achats [--compte resp] [--pleine-page] [--sortie DIR]
-//     [--clic "texte"]   clique sur le premier élément qui porte ce texte ou ce libellé accessible
+//     [--clic "texte"]…  clique, dans l'ordre, sur le premier élément qui porte ce texte ou ce libellé accessible
 // Capture chaque page du dev à 1440 × 900 et 1024 × 768, en PNG, et affiche les chemins.
 // Identifiants dans ~/.config/tunnel/ecran.env (droits 600, hors du dépôt) :
 //   ECRAN_URL=http://127.0.0.1:8080       facultatif
@@ -22,13 +22,13 @@ const VIEWPORTS = [
 ];
 
 function parseArgs(argv) {
-  const options = { paths: [], account: null, fullPage: false, outDir: null, click: null };
+  const options = { paths: [], account: null, fullPage: false, outDir: null, clicks: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--compte") options.account = argv[++i];
     else if (arg === "--pleine-page") options.fullPage = true;
     else if (arg === "--sortie") options.outDir = argv[++i];
-    else if (arg === "--clic") options.click = argv[++i];
+    else if (arg === "--clic") options.clicks.push(argv[++i]);
     else if (arg.startsWith("/")) options.paths.push(arg);
     else throw new Error(`argument inconnu : ${arg}`);
   }
@@ -110,9 +110,9 @@ async function main() {
         await page.setViewportSize(viewport);
         await page.goto(`${baseUrl}${pagePath}`);
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
-        if (options.click) await clickText(page, options.click);
+        for (const text of options.clicks) await clickText(page, text);
         await page.waitForTimeout(800);
-        const file = path.join(outDir, fileName(pagePath, viewport, options.click));
+        const file = path.join(outDir, fileName(pagePath, viewport, options.clicks.at(-1)));
         await page.screenshot({ path: file, fullPage: options.fullPage });
         console.log(file);
       }
