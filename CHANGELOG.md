@@ -15,6 +15,7 @@ mobile/CHANGELOG.md.
 - Coordination : « Nouvelle intervention », « Aujourd'hui » et « Créer l'intervention » écrits en entier ; compteurs des équipements en icônes avec libellé au survol ; noms d'équipement sans italique ; le détail tient dans la largeur de l'écran.
 - Accueil direction : bouton « Demande d'intervention » mis en avant ; « En attente » en gris et « Rejeter » en rouge.
 - Achats : « Nouvelle demande » mis en avant ; code et quantité sur une ligne ; sur un écran étroit, la liste masque d'abord les colonnes secondaires ; cartes du détail en une colonne quand la place manque, valeurs entières ; statut et priorité de l'intervention liée par leur libellé ; « Confirmer le dispatch » à la couleur principale.
+- Interventions : le groupe se choisit dans une liste déroulante, dont aucun libellé n'est coupé ; groupe « Projets / Support » en violet.
 
 ### Corrigé
 - Coordination : un second clic sur l'équipement sélectionné le désélectionne de nouveau.

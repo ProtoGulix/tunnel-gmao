@@ -54,6 +54,10 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
      React, composant non identifié) ;
    - `PageHeader` : fond en dégradé, contraire à design-web 8.
    - Coordination : noms d'équipement « 0 » en base (L025, L003, L008), donnée à corriger.
+   - `PRIORITY_CONFIG` (`config/interventionTypes.js`) : priorité « normale » en bleu, alors
+     que design-web 2 met le normal en gris ; visible dans la bordure gauche des lignes
+     d'Interventions et les badges de priorité de tout le front. À trancher pour tout le
+     front d'un coup.
 
 ## P2 : écrans, par ordre d'usage
 
@@ -67,7 +71,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    « … » (« ferm », « norm », code d'intervention), date sur trois lignes. Passer en une
    colonne sous 1 280 px (design-web 6.6). « Nouvelle demande » est en gris alors que
    c'est l'action principale.
-9. **Interventions** : compteur d'onglet coupé (« À archiver (1 »).
+9. **Interventions** : FAIT (2026-12-01, [VIS-07](../taches/VIS-07-interventions-filtre.md)) : liste déroulante à la place des segments. Relevé d'origine : **Interventions** : compteur d'onglet coupé (« À archiver (1 »).
 10. **Administration** : quatre boutons icônes colorés par ligne sans libellé, à passer en
    menu ; « Rafraîchir » en bleu plein concurrence « Nouvel utilisateur ».
 11. **Équipements, fiche** : « Vide » répété sur la moitié des champs (design-web 6.5).
