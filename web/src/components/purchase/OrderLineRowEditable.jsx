@@ -17,7 +17,7 @@ export default function OrderLineRowEditable({ line, draft, onChange, saving }) 
     ...(lost ? { opacity: 0.45 } : {}),
   };
   return (
-    <Table.Row style={draft.is_selected ? { background: 'var(--blue-2)' } : undefined}>
+    <Table.Row style={draft.is_selected ? { background: 'var(--accent-2)' } : undefined}>
       <Table.Cell style={cellStyle}>
         <Flex align="center" gap="2">
           <Checkbox

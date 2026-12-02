@@ -122,7 +122,7 @@ const URGENCY_OPTIONS = [
 function DaFieldsSection({ state, set, errors, touched, touch, users }) {
   return (
     <Card size="2" variant="surface" style={{ overflow: 'hidden' }}>
-      <SectionHeader icon={ShoppingCart} title="Informations de la demande" color="var(--blue-9)" />
+      <SectionHeader icon={ShoppingCart} title="Informations de la demande" color="var(--accent-9)" />
       <Flex direction="column" gap="3">
 
         <F label="Désignation" htmlFor="pr-item-label" required error={touched.item_label ? errors.item_label : null}>
@@ -373,9 +373,9 @@ function SearchPartTab({ onSelect }) {
       )}
 
       {selected && (
-        <Box style={{ padding: 10, background: 'var(--blue-2)', border: '1px solid var(--blue-6)', borderRadius: 'var(--radius-2)' }}>
+        <Box style={{ padding: 10, background: 'var(--accent-2)', border: '1px solid var(--accent-6)', borderRadius: 'var(--radius-2)' }}>
           <Flex align="center" gap="2" mb="2">
-            <Package size={14} color="var(--blue-9)" />
+            <Package size={14} color="var(--accent-9)" />
             <Badge color="blue" variant="soft" size="1" style={{ fontFamily: 'monospace' }}>{selected.internal_ref}</Badge>
             <Text size="2" weight="medium" style={{ flex: 1 }}>{selected.preferred_label || selected.preferred_manufacturer_ref || selected.internal_ref}</Text>
             <Button size="1" variant="ghost" color="gray" onClick={() => setSelected(null)}><X size={12} /></Button>

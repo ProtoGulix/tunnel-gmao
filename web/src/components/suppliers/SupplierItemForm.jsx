@@ -245,13 +245,13 @@ export default function SupplierItemForm({
   const isBusy = saving || submitting;
 
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       <form onSubmit={handleSubmit}>
         <Flex direction="column" gap="3">
 
           {/* En-tête */}
           <Flex align="center" gap="2">
-            {isEdit ? <Edit2 size={18} color="var(--blue-9)" /> : <Link size={18} color="var(--blue-9)" />}
+            {isEdit ? <Edit2 size={18} color="var(--accent-9)" /> : <Link size={18} color="var(--accent-9)" />}
             <Text size="3" weight="bold">
               {isEdit ? 'Modifier la référence' : 'Ajouter une référence fournisseur'}
             </Text>
@@ -297,8 +297,8 @@ export default function SupplierItemForm({
 
                   renderSelected={(item, onClear) => (
                     <Flex align="center" gap="2" p="2" style={{
-                      background: 'var(--blue-2)', borderRadius: 'var(--radius-2)',
-                      border: '1px solid var(--blue-6)',
+                      background: 'var(--accent-2)', borderRadius: 'var(--radius-2)',
+                      border: '1px solid var(--accent-6)',
                     }}>
                       <Package size={14} color="var(--amber-9)" />
                       <Badge color="blue" variant="soft" size="1">{item.ref}</Badge>

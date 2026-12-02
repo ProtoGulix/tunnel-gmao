@@ -96,10 +96,10 @@ export default function PreventivePlanForm({ plan, onSubmit, onCancel, saving })
   };
 
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       <Flex direction="column" gap="3">
         <Flex align="center" gap="2">
-          {isEdit ? <Edit2 size={20} color="var(--blue-9)" /> : <Plus size={20} color="var(--blue-9)" />}
+          {isEdit ? <Edit2 size={20} color="var(--accent-9)" /> : <Plus size={20} color="var(--accent-9)" />}
           <Text size="3" weight="bold">{isEdit ? 'Modifier le plan' : 'Nouveau plan préventif'}</Text>
           {isEdit && <Badge variant="outline" color="gray" size="1" style={{ fontFamily: 'monospace' }}>{plan.code}</Badge>}
         </Flex>
@@ -142,25 +142,25 @@ export default function PreventivePlanForm({ plan, onSubmit, onCancel, saving })
               <Flex gap="3" wrap="wrap" mt="1">
                 <Flex
                   align="center" gap="2" p="2" style={{
-                    flex: 1, minWidth: 160, border: `2px solid ${form.trigger_type === 'periodicity' ? 'var(--blue-8)' : 'var(--gray-5)'}`,
-                    borderRadius: 6, cursor: 'pointer', background: form.trigger_type === 'periodicity' ? 'var(--blue-2)' : 'transparent',
+                    flex: 1, minWidth: 160, border: `2px solid ${form.trigger_type === 'periodicity' ? 'var(--accent-8)' : 'var(--gray-5)'}`,
+                    borderRadius: 6, cursor: 'pointer', background: form.trigger_type === 'periodicity' ? 'var(--accent-2)' : 'transparent',
                   }}
                   onClick={() => setForm((f) => ({ ...f, trigger_type: 'periodicity' }))}
                 >
-                  <Box style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid var(--blue-9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {form.trigger_type === 'periodicity' && <Box style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--blue-9)' }} />}
+                  <Box style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid var(--accent-9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {form.trigger_type === 'periodicity' && <Box style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-9)' }} />}
                   </Box>
                   <Text size="2">Périodicité (jours)</Text>
                 </Flex>
                 <Flex
                   align="center" gap="2" p="2" style={{
-                    flex: 1, minWidth: 160, border: `2px solid ${form.trigger_type === 'hours' ? 'var(--blue-8)' : 'var(--gray-5)'}`,
-                    borderRadius: 6, cursor: 'pointer', background: form.trigger_type === 'hours' ? 'var(--blue-2)' : 'transparent',
+                    flex: 1, minWidth: 160, border: `2px solid ${form.trigger_type === 'hours' ? 'var(--accent-8)' : 'var(--gray-5)'}`,
+                    borderRadius: 6, cursor: 'pointer', background: form.trigger_type === 'hours' ? 'var(--accent-2)' : 'transparent',
                   }}
                   onClick={() => setForm((f) => ({ ...f, trigger_type: 'hours' }))}
                 >
-                  <Box style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid var(--blue-9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {form.trigger_type === 'hours' && <Box style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--blue-9)' }} />}
+                  <Box style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid var(--accent-9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {form.trigger_type === 'hours' && <Box style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-9)' }} />}
                   </Box>
                   <Text size="2">Compteur d'heures</Text>
                 </Flex>

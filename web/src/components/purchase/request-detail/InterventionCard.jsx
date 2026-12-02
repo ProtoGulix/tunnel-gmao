@@ -38,7 +38,7 @@ function InterventionDetails({ intervention }) {
       <Flex align="center" gap="2" mb="1">
         <Badge size="1" variant="soft" color={priorityColorOf(intervention.priority)}>{intervention.code}</Badge>
         <Link to={entityCodeUrl('intervention', intervention.id)} style={{ display: 'flex', alignItems: 'center' }}>
-          <ExternalLink size={12} color="var(--blue-9)" />
+          <ExternalLink size={12} color="var(--accent-9)" />
         </Link>
       </Flex>
       {intervention.title && <Text size="1" color="gray" mb="1">{intervention.title}</Text>}

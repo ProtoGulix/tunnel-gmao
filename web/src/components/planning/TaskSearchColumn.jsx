@@ -112,8 +112,8 @@ function TaskRow({ task, isSelected, selectedTask, isDisabled, onToggle, onDelet
   const isSkipped = isSelected && taskActionStatus === 'skipped';
   const isDone = isSelected && taskActionStatus === 'done';
 
-  const bgColor = isSkipped ? 'var(--amber-2)' : isDone ? 'var(--green-2)' : isSelected ? 'var(--blue-3)' : 'transparent';
-  const borderColor = isSkipped ? 'var(--amber-7)' : isDone ? 'var(--green-7)' : isSelected ? 'var(--blue-9)' : 'transparent';
+  const bgColor = isSkipped ? 'var(--amber-2)' : isDone ? 'var(--green-2)' : isSelected ? 'var(--accent-3)' : 'transparent';
+  const borderColor = isSkipped ? 'var(--amber-7)' : isDone ? 'var(--green-7)' : isSelected ? 'var(--accent-9)' : 'transparent';
 
   return (
     <Box style={{ borderTop: '1px solid var(--gray-3)' }}>
@@ -131,7 +131,7 @@ function TaskRow({ task, isSelected, selectedTask, isDisabled, onToggle, onDelet
           userSelect: 'none',
         }}
       >
-        <Box style={{ flexShrink: 0, color: isSkipped ? 'var(--amber-9)' : isSelected ? 'var(--blue-9)' : 'var(--gray-7)' }}>
+        <Box style={{ flexShrink: 0, color: isSkipped ? 'var(--amber-9)' : isSelected ? 'var(--accent-9)' : 'var(--gray-7)' }}>
           {isSelected ? <CheckSquare size={14} /> : <Square size={14} />}
         </Box>
 

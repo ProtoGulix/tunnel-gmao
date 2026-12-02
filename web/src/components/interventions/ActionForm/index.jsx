@@ -72,7 +72,7 @@ function ActionForm({
 
   const cardStyle = isPreventif
     ? { backgroundColor: 'var(--green-2)', border: '1px solid var(--green-6)', borderLeft: '3px solid var(--green-9)', ...style }
-    : { backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)', ...style };
+    : { backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)', ...style };
 
   if (!metadata) {
     return (
@@ -86,7 +86,7 @@ function ActionForm({
     <Card style={{ ...cardStyle, position: 'relative' }}>
       <Flex direction="column" gap="3">
         <Flex align="center" gap="2">
-          {isPreventif ? <ShieldCheck size={20} color="var(--green-9)" /> : <Plus size={20} color="var(--blue-9)" />}
+          {isPreventif ? <ShieldCheck size={20} color="var(--green-9)" /> : <Plus size={20} color="var(--accent-9)" />}
           <Text size="3" weight="bold">Nouvelle action</Text>
           {typeConfig && <Badge size="1" color={typeConfig.color} variant="soft">{typeConfig.title}</Badge>}
         </Flex>
@@ -129,7 +129,7 @@ function ActionForm({
                 machineId={pickedEquipement?.id ?? null}
                 value={selectedTasks}
                 onChange={setSelectedTasks}
-                accentColor={isPreventif ? 'green' : 'blue'}
+                accentColor={isPreventif ? 'green' : 'accent'}
               />
             )}
             <ActionFormComplexity

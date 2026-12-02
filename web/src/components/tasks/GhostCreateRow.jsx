@@ -67,14 +67,14 @@ export default function GhostCreateRow({ interventionId, users, onCreated }) {
         onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.background = 'var(--gray-2)'; }}
         onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.background = ''; }}
       >
-        <Plus size={12} color="var(--blue-9)" style={{ flexShrink: 0 }} />
+        <Plus size={12} color="var(--accent-9)" style={{ flexShrink: 0 }} />
         <Text size="1" style={{ fontStyle: 'italic', color: 'var(--gray-9)' }}>Ajouter une tâche…</Text>
       </Flex>
     );
   }
 
   return (
-    <Box style={{ borderTop: '1px solid var(--blue-5)', background: 'var(--blue-2)' }}>
+    <Box style={{ borderTop: '1px solid var(--accent-5)', background: 'var(--accent-2)' }}>
       <Flex gap="2" px="2" py="2" align="center">
         <TextField.Root
           ref={labelRef}

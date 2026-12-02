@@ -85,7 +85,7 @@ export default function RequestFormFields({
         <Button type="button" variant="soft" color="gray" size="2" disabled={saving} onClick={onCancel}>
           Annuler
         </Button>
-        <Button type="submit" size="2" disabled={saving} style={{ backgroundColor: 'var(--blue-9)', color: 'white' }}>
+        <Button type="submit" size="2" disabled={saving} style={{ backgroundColor: 'var(--accent-9)', color: 'white' }}>
           {saving ? <Spinner size="2" /> : submitLabel}
         </Button>
       </Flex>

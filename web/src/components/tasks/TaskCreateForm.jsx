@@ -27,7 +27,7 @@ function TaskCreateForm({
   const content = (
     <Flex direction="column" gap="3">
       <Flex align="center" gap="2">
-        <Plus size={size === '1' ? 16 : 20} color="var(--blue-9)" />
+        <Plus size={size === '1' ? 16 : 20} color="var(--accent-9)" />
         <Text size={size === '1' ? '2' : '3'} weight="bold">Nouvelle tâche</Text>
       </Flex>
 
@@ -125,7 +125,7 @@ function TaskCreateForm({
   );
 
   return (
-    <Card onKeyDownCapture={embedded ? preventEnterSubmit : undefined} style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card onKeyDownCapture={embedded ? preventEnterSubmit : undefined} style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       {embedded ? content : <form onSubmit={handleSubmit}>{content}</form>}
     </Card>
   );

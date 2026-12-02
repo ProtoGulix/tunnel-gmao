@@ -99,20 +99,20 @@ export function CreateNewSupplierOption({ search, onSelect }) {
       p="2"
       style={{
         cursor: 'pointer',
-        background: 'var(--blue-2)',
-        borderTop: '1px solid var(--blue-7)',
+        background: 'var(--accent-2)',
+        borderTop: '1px solid var(--accent-7)',
         transition: 'background-color 0.15s ease'
       }}
-      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--blue-3)'}
-      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--blue-2)'}
+      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--accent-3)'}
+      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--accent-2)'}
       onMouseDown={(e) => {
         e.preventDefault();
         onSelect({ id: 'new-supplier', name: search, isNewSupplier: true });
       }}
     >
       <Flex align='center' gap='2'>
-        <AlertCircle size={16} color='var(--blue-9)' />
-        <Text size='2' weight='medium' color='blue'>Créer un nouveau :</Text>
+        <AlertCircle size={16} color='var(--accent-9)' />
+        <Text size='2' weight='medium' style={{ color: 'var(--accent-11)' }}>Créer un nouveau :</Text>
         <Text size='2' weight='bold'>{search}</Text>
       </Flex>
     </Box>

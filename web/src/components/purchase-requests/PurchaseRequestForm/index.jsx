@@ -92,8 +92,8 @@ function PurchaseRequestForm({ onSubmit, loading = false, onCancel, submitLabel 
     <Flex direction="column" gap="2">
       {showTitle && (
         <Flex align="center" gap="2" mb="1">
-          <ShoppingCart size={20} color="var(--blue-9)" />
-          <Text size="3" weight="bold" color="blue">Nouvelle demande d&apos;achat</Text>
+          <ShoppingCart size={20} color="var(--accent-9)" />
+          <Text size="3" weight="bold" style={{ color: 'var(--accent-11)' }}>Nouvelle demande d&apos;achat</Text>
         </Flex>
       )}
 
@@ -154,7 +154,7 @@ function PurchaseRequestForm({ onSubmit, loading = false, onCancel, submitLabel 
                     return (
                       <Flex
                         align="center" gap="2"
-                        style={{ padding: '6px 10px', background: 'var(--blue-2)', borderRadius: 'var(--radius-2)', border: '1px solid var(--blue-6)' }}
+                        style={{ padding: '6px 10px', background: 'var(--accent-2)', borderRadius: 'var(--radius-2)', border: '1px solid var(--accent-6)' }}
                       >
                         <Badge color="blue" variant="soft" size="1" style={{ fontFamily: 'monospace', flexShrink: 0 }}>{item.internal_ref}</Badge>
                         {mfrRef && (
@@ -253,7 +253,7 @@ function PurchaseRequestForm({ onSubmit, loading = false, onCancel, submitLabel 
 
   if (bare) return content;
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)', overflow: 'visible' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)', overflow: 'visible' }}>
       {content}
     </Card>
   );

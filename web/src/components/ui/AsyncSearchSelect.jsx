@@ -149,7 +149,7 @@ export default function AsyncSearchSelect({
 
       {state === 'busy' && (
         <StateBox>
-          <Loader2 size={22} color="var(--blue-9)" strokeWidth={1.5} style={{ animation: 'spin 0.6s linear infinite' }} />
+          <Loader2 size={22} color="var(--accent-9)" strokeWidth={1.5} style={{ animation: 'spin 0.6s linear infinite' }} />
           <Text size="2" color="gray" weight="bold">Recherche en cours…</Text>
         </StateBox>
       )}

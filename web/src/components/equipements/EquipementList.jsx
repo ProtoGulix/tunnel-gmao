@@ -47,8 +47,8 @@ function EquipementRow({ eq, depth, selected, onSelect, chevron, showPath }) {
         minHeight: ROW_MIN_HEIGHT,
         boxSizing: 'border-box',
         borderBottom: '1px solid var(--gray-4)',
-        background: selected ? 'var(--blue-2)' : 'transparent',
-        borderLeft: selected ? '3px solid var(--blue-9)' : '3px solid transparent',
+        background: selected ? 'var(--accent-2)' : 'transparent',
+        borderLeft: selected ? '3px solid var(--accent-9)' : '3px solid transparent',
       }}
     >
       <Flex align="center" gap="2">

@@ -19,7 +19,7 @@ export default function InterventionCreateModal({ open, onOpenChange, onSuccess 
       <Dialog.Content style={{ maxWidth: 1100 }}>
         <VisuallyHidden><Dialog.Title>Nouvelle intervention</Dialog.Title></VisuallyHidden>
         <Flex align="center" gap="2" mb="4">
-          <Wrench size={18} color="var(--blue-9)" />
+          <Wrench size={18} color="var(--accent-9)" />
           <Text size="4" weight="bold">Nouvelle intervention</Text>
         </Flex>
         {open && <InterventionCreator onCreated={handleCreated} onCancel={() => onOpenChange(false)} />}

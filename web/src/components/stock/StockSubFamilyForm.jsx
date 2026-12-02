@@ -55,7 +55,7 @@ export default function StockSubFamilyForm({ subFamily, onSubmit, onCancel, savi
   };
 
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       <Box p="4">
         <Flex align="center" gap="2" mb="3">
           <Layers size={20} />

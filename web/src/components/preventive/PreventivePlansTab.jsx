@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useState } from 'react';
-import { Badge, Box, Button, Flex, Switch, Text } from '@radix-ui/themes';
+import { Badge, Box, Button, Code, Flex, Switch, Text } from '@radix-ui/themes';
 import PlanInactiveBadge from '@/components/preventive/PlanInactiveBadge';
 import PlanActivationButton from '@/components/preventive/PlanActivationButton';
 import { CheckCircle2, ClipboardCheck, Pencil, Plus } from 'lucide-react';
@@ -80,7 +80,7 @@ export default function PreventivePlansTab() {
   const columns = [
     {
       key: 'code', header: 'Code', width: 100,
-      render: (r) => <Badge variant="soft" color="blue" style={{ fontFamily: 'monospace' }}>{r.code}</Badge>,
+      render: (r) => <Code size="1">{r.code}</Code>,
     },
     {
       key: 'label', header: 'Libellé',

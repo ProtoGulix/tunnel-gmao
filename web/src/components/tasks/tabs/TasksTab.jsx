@@ -92,11 +92,11 @@ export default function TasksTab() {
 
       {/* ── Formulaire inline ── */}
       {mode === 'create' && (
-        <Card mb="3" style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+        <Card mb="3" style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
           <form onSubmit={handleCreateSubmit}>
             <Flex direction="column" gap="3">
               <Flex align="center" gap="2">
-                <Plus size={18} color="var(--blue-9)" />
+                <Plus size={18} color="var(--accent-9)" />
                 <Text size="2" weight="bold">Nouvelle tache</Text>
               </Flex>
 

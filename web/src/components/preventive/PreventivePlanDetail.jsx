@@ -4,7 +4,7 @@
  */
 
 import PropTypes from 'prop-types';
-import { Badge, Box, Button, Flex, Separator, Tabs, Text } from '@radix-ui/themes';
+import { Badge, Box, Button, Code, Flex, Separator, Tabs, Text } from '@radix-ui/themes';
 import PlanInactiveBadge from '@/components/preventive/PlanInactiveBadge';
 import PlanActivationButton from '@/components/preventive/PlanActivationButton';
 import { CalendarClock, CheckCircle2, ExternalLink, Pencil } from 'lucide-react';
@@ -86,7 +86,7 @@ export default function PreventivePlanDetail({ plan, onEdit, onDeactivate, onRea
       <Flex align="center" justify="between" gap="3" wrap="wrap">
         <Flex direction="column" gap="1">
           <Flex align="center" gap="2">
-            <Badge variant="soft" color="blue" style={{ fontFamily: 'monospace' }}>{plan.code}</Badge>
+            <Code size="1">{plan.code}</Code>
             <Text size="3" weight="bold">{plan.label}</Text>
           </Flex>
           <Flex gap="2" align="center">

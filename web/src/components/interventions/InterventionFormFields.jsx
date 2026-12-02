@@ -104,7 +104,7 @@ export function InterventionRow({ formData, set, lockedType, TypeField, saving, 
             type={embedded ? 'button' : 'submit'}
             size="2" disabled={saving}
             onClick={embedded ? onSubmit : undefined}
-            style={{ backgroundColor: 'var(--blue-9)', color: 'white' }}
+            style={{ backgroundColor: 'var(--accent-9)', color: 'white' }}
           >
             {saving ? <Spinner size="2" /> : 'Enregistrer'}
           </Button>

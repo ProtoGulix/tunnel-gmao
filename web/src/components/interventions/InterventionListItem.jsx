@@ -103,8 +103,8 @@ export default function InterventionListItem({ interv, isSelected, onClick }) {
         minHeight: ROW_MIN_HEIGHT,
         boxSizing: 'border-box',
         borderBottom: '1px solid var(--gray-4)',
-        background: isSelected ? 'var(--blue-2)' : 'transparent',
-        borderLeft: isSelected ? '3px solid var(--blue-9)' : `3px solid ${marker.color}`,
+        background: isSelected ? 'var(--accent-2)' : 'transparent',
+        borderLeft: isSelected ? '3px solid var(--accent-9)' : `3px solid ${marker.color}`,
       }}
     >
       <InterventionTitleRow interv={interv} />

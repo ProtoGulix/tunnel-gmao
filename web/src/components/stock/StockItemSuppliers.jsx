@@ -91,7 +91,7 @@ export function SuppliersSection({ suppliers, stockItemId, stockItemLabel, onRef
           <Badge variant="soft" color="indigo" size="1">{row.supplier_ref}</Badge>
           {row.product_url && /^https?:\/\//i.test(row.product_url) && (
             <a href={row.product_url} target="_blank" rel="noopener noreferrer" title="Fiche produit fournisseur"
-              style={{ display: 'flex', alignItems: 'center', color: 'var(--blue-9)' }}>
+              style={{ display: 'flex', alignItems: 'center', color: 'var(--accent-9)' }}>
               <ExternalLink size={11} />
             </a>
           )}

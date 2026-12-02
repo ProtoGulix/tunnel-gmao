@@ -107,10 +107,10 @@ export default function EquipementCreateForm({ onCancel, onSubmit }) {
   };
 
   return (
-    <Card onKeyDownCapture={preventEnterSubmit} style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card onKeyDownCapture={preventEnterSubmit} style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       <Flex direction="column" gap="3">
         <Flex align="center" gap="2">
-          <Plus size={20} color="var(--blue-9)" />
+          <Plus size={20} color="var(--accent-9)" />
           <Text size="3" weight="bold">Nouvel équipement</Text>
         </Flex>
 
@@ -169,7 +169,7 @@ export default function EquipementCreateForm({ onCancel, onSubmit }) {
                     value={generatedCode}
                     readOnly
                     placeholder="—"
-                    style={generatedCode ? { color: 'var(--blue-11)', fontWeight: 500 } : {}}
+                    style={generatedCode ? { color: 'var(--accent-11)', fontWeight: 500 } : {}}
                   />
                 </Field>
               </Box>
@@ -230,8 +230,8 @@ export default function EquipementCreateForm({ onCancel, onSubmit }) {
             {/* Équipement parent */}
             <Field label="Équipement parent" hint="optionnel">
               {selectedParent ? (
-                <Flex align="center" gap="2" style={{ padding: '6px 10px', border: '1px solid var(--blue-7)', borderRadius: '6px', background: 'var(--blue-2)' }}>
-                  <Link2 size={14} color="var(--blue-9)" />
+                <Flex align="center" gap="2" style={{ padding: '6px 10px', border: '1px solid var(--accent-7)', borderRadius: '6px', background: 'var(--accent-2)' }}>
+                  <Link2 size={14} color="var(--accent-9)" />
                   <Text size="2" weight="medium">{selectedParent.code ? `${selectedParent.code} – ` : ''}{selectedParent.name}</Text>
                   <Button size="1" variant="ghost" color="gray" type="button" onClick={() => handleParentChange(null)} style={{ marginLeft: 'auto' }}>
                     <X size={12} />

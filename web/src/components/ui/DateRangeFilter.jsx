@@ -315,7 +315,7 @@ export default function DateRangeFilter({
           role="status"
           aria-label={`Période sélectionnée : ${dayCount} derniers jours`}
           p="2"
-          style={{ background: "var(--blue-3)", borderRadius: "6px", borderLeft: "3px solid var(--blue-9)" }}
+          style={{ background: "var(--accent-3)", borderRadius: "6px", borderLeft: "3px solid var(--accent-9)" }}
           mb="3"
         >
           <Text size="2" weight="medium">
@@ -328,7 +328,7 @@ export default function DateRangeFilter({
         <Box
           role="status"
           p="2"
-          style={{ background: "var(--blue-3)", borderRadius: "6px", borderLeft: "3px solid var(--blue-9)" }}
+          style={{ background: "var(--accent-3)", borderRadius: "6px", borderLeft: "3px solid var(--accent-9)" }}
           mb="3"
         >
           <Text size="2" weight="medium">
@@ -340,7 +340,7 @@ export default function DateRangeFilter({
 
       {totalItems > 0 && (
         <Flex gap="2" wrap="wrap">
-          <Badge color="blue" size="2">
+          <Badge size="2">
             {filteredItems} élément{filteredItems > 1 ? "s" : ""} affiché{filteredItems > 1 ? "s" : ""}
           </Badge>
           {selected !== "all" && totalItems > filteredItems && (

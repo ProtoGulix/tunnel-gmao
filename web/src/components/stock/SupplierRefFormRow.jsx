@@ -140,7 +140,7 @@ export default function SupplierRefFormRow({ mfrRefId, initial, colSpan, onSaved
   };
 
   return (
-    <Table.Row style={{ background: 'var(--blue-2)' }}>
+    <Table.Row style={{ background: 'var(--accent-2)' }}>
       <Table.Cell colSpan={colSpan}>
         <form onSubmit={handleSubmit}>
           <Flex direction="column" gap="2" py="1">

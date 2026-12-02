@@ -44,7 +44,7 @@ function IdleGhost({ onActivate }) {
       onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.background = 'var(--gray-2)'; }}
       onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.background = ''; }}
     >
-      <Plus size={13} color="var(--blue-9)" style={{ flexShrink: 0 }} />
+      <Plus size={13} color="var(--accent-9)" style={{ flexShrink: 0 }} />
       <Text size="1" style={{ fontStyle: 'italic', color: 'var(--gray-9)' }}>Ajouter un panier…</Text>
     </Flex>
   );

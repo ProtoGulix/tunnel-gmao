@@ -88,7 +88,7 @@ export default function SupplierPartRefDetail({ item, onManageSupplier }) {
         </Box>
         {item.product_url && /^https?:\/\//i.test(item.product_url) && (
           <a href={item.product_url} target="_blank" rel="noopener noreferrer"
-            style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--blue-9)' }}>
+            style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--accent-9)' }}>
             <Text size="1">Fiche produit</Text><ExternalLink size={13} />
           </a>
         )}

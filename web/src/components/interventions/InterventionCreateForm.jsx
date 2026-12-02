@@ -114,7 +114,7 @@ export default function InterventionCreateForm({
   const content = (
     <Flex direction="column" gap="3">
       <Flex align="center" gap="2">
-        <Plus size={20} color="var(--blue-9)" />
+        <Plus size={20} color="var(--accent-9)" />
         <Text size="3" weight="bold">Nouvelle intervention</Text>
       </Flex>
       {error && (
@@ -129,7 +129,7 @@ export default function InterventionCreateForm({
   return (
     <Card
       onKeyDownCapture={embedded ? preventEnterSubmit : undefined}
-      style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}
+      style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}
     >
       {embedded ? content : <form onSubmit={handleSubmit}>{content}</form>}
     </Card>

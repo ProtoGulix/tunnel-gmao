@@ -30,7 +30,7 @@ function PartCard({ part }) {
           </Badge>
         </Link>
         <Link to={`/stock?q=${encodeURIComponent(part.internal_ref)}`} style={{ display: 'flex', alignItems: 'center' }}>
-          <ExternalLink size={12} color="var(--blue-9)" />
+          <ExternalLink size={12} color="var(--accent-9)" />
         </Link>
       </Flex>
       <Text size="2" weight="medium" mb="1">{part.display_name}</Text>

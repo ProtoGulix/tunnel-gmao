@@ -58,8 +58,8 @@ export default function SpontaneousPurchaseRequestModal({ open, onOpenChange, ac
 
         <Flex align="center" justify="between" mb="2">
           <Flex align="center" gap="2">
-            {mode === 'csv' ? <Upload size={18} color="var(--blue-9)" /> : <ShoppingCart size={18} color="var(--blue-9)" />}
-            <Text size="3" weight="bold" color="blue">
+            {mode === 'csv' ? <Upload size={18} color="var(--accent-9)" /> : <ShoppingCart size={18} color="var(--accent-9)" />}
+            <Text size="3" weight="bold" style={{ color: 'var(--accent-11)' }}>
               {mode === 'csv' ? 'Import CSV — Demandes d’achat' : 'Nouvelle demande d’achat'}
             </Text>
           </Flex>
