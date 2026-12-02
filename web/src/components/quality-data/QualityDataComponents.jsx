@@ -158,7 +158,7 @@ export function ProblemCard({ problem }) {
 
         {correctionLink && (
           <Flex justify="end">
-            <Button size="1" variant="soft" color="blue" asChild>
+            <Button size="1" variant="soft" asChild>
               <Link to={correctionLink}>
                 <Wrench size={12} /> Corriger
               </Link>

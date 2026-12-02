@@ -66,7 +66,7 @@ export default function OrderLinesSection({ orderLines, itemQuantity, itemUnit }
           </Heading>
         </Flex>
         {canCompare && (
-          <Button size="1" variant="soft" color="blue" onClick={handleOpenComparator}>
+          <Button size="1" variant="soft" onClick={handleOpenComparator}>
             <Scale size={11} /> Voir dans le comparateur
           </Button>
         )}

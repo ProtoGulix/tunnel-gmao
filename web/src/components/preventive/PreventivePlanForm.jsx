@@ -187,7 +187,7 @@ export default function PreventivePlanForm({ plan, onSubmit, onCancel, saving })
 
             <Flex justify="end" gap="2" mt="1">
               <Button size="2" type="button" variant="soft" color="gray" onClick={onCancel} disabled={saving}>Annuler</Button>
-              <Button size="2" type="submit" color="blue" disabled={saving}>
+              <Button size="2" type="submit" disabled={saving}>
                 <Plus size={14} />
                 {saving ? 'Enregistrement…' : isEdit ? 'Mettre à jour' : 'Créer le plan'}
               </Button>

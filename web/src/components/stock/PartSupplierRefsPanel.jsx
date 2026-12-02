@@ -48,7 +48,7 @@ function SupplierRefRow({ sup, onEdit, onDelete, onSetPreferred }) {
             </IconButton>
           )}
           {can(PERM.parts.updateSupplierRef) && (
-            <IconButton size="1" variant="ghost" color="blue" title="Modifier" onClick={() => onEdit(sup.id)}>
+            <IconButton size="1" variant="ghost" title="Modifier" onClick={() => onEdit(sup.id)}>
               <Pencil size={11} />
             </IconButton>
           )}

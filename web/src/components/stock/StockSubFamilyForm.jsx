@@ -130,7 +130,7 @@ export default function StockSubFamilyForm({ subFamily, onSubmit, onCancel, savi
               <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel}>
                 Annuler
               </Button>
-              <Button type="submit" color="blue" size="2" disabled={saving}>
+              <Button type="submit" size="2" disabled={saving}>
                 <Save size={14} />
                 Enregistrer
               </Button>

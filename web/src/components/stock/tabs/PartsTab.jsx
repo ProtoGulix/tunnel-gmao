@@ -33,7 +33,7 @@ function FamilyFilters({ facets, familyCode, onFamilyChange, subFamilyCode, onSu
         onValueChange={(v) => onFamilyChange(v === ALL ? '' : v)}
         size="1"
       >
-        <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} color={familyCode ? 'blue' : undefined} />
+        <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value={ALL}>Toutes les familles</Select.Item>
           {facets.families.map((f) => (

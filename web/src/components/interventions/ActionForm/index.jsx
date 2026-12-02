@@ -143,7 +143,7 @@ function ActionForm({
               <Button type="button" variant="soft" color="gray" onClick={() => { form.handlers.handleReset(); onCancel(); }} size="2">
                 Annuler
               </Button>
-              <Button type="submit" color={isPreventif ? 'green' : 'blue'} size="2">
+              <Button type="submit" color={isPreventif ? 'green' : undefined} size="2">
                 <Plus size={16} /> Enregistrer
               </Button>
             </Flex>

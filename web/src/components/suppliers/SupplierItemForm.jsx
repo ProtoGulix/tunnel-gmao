@@ -345,7 +345,7 @@ export default function SupplierItemForm({
             <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel} disabled={isBusy}>
               Annuler
             </Button>
-            <Button type="submit" color="blue" size="2" loading={isBusy}>
+            <Button type="submit" size="2" loading={isBusy}>
               {isEdit ? 'Enregistrer' : 'Créer la référence'}
             </Button>
           </Flex>

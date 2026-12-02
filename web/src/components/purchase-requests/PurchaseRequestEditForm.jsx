@@ -380,7 +380,7 @@ function SearchPartTab({ onSelect }) {
             <Text size="2" weight="medium" style={{ flex: 1 }}>{selected.preferred_label || selected.preferred_manufacturer_ref || selected.internal_ref}</Text>
             <Button size="1" variant="ghost" color="gray" onClick={() => setSelected(null)}><X size={12} /></Button>
           </Flex>
-          <Button size="2" color="blue" onClick={() => onSelect(selected)}>
+          <Button size="2" onClick={() => onSelect(selected)}>
             <CheckCircle2 size={14} /> Lier cette pièce
           </Button>
         </Box>
@@ -566,7 +566,7 @@ export default function PurchaseRequestEditForm({ item, onSubmit, loading = fals
           <Button size="2" variant="soft" color="gray" onClick={onCancel}>
             <X size={14} /> Annuler
           </Button>
-          <Button size="2" color="blue" onClick={handleSubmit} loading={loading} disabled={!isValid}>
+          <Button size="2" onClick={handleSubmit} loading={loading} disabled={!isValid}>
             <CheckCircle2 size={14} /> Enregistrer
           </Button>
         </Flex>

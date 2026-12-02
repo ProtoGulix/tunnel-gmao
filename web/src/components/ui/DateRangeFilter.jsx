@@ -183,7 +183,7 @@ export default function DateRangeFilter({
             key={period.value}
             variant={selected === period.value && !customMode ? "solid" : "soft"}
             size={buttonSize}
-            color={selected === period.value && !customMode ? "blue" : "gray"}
+            color={selected === period.value && !customMode ? undefined : "gray"}
             onClick={() => handleQuickSelect(period.value)}
           >
             {period.label}
@@ -195,7 +195,7 @@ export default function DateRangeFilter({
             <Button
               variant={selected === "custom" ? "solid" : "soft"}
               size={buttonSize}
-              color={selected === "custom" ? "blue" : "gray"}
+              color={selected === "custom" ? undefined : "gray"}
               aria-label="Ouvrir le sélecteur de dates personnalisées"
             >
               <CalendarDays size={14} />
@@ -232,7 +232,6 @@ export default function DateRangeFilter({
                 size="2" 
                 onClick={applyCustomRange} 
                 disabled={!customStart || !customEnd} 
-                color="blue"
                 aria-label="Appliquer la plage de dates personnalisée"
               >
                 Appliquer
@@ -253,7 +252,7 @@ export default function DateRangeFilter({
             key={period.value}
             variant={selected === period.value && !customMode ? "solid" : "soft"}
             size={buttonSize}
-            color={selected === period.value && !customMode ? "blue" : "gray"}
+            color={selected === period.value && !customMode ? undefined : "gray"}
             onClick={() => handleQuickSelect(period.value)}
           >
             {period.label}
@@ -304,7 +303,6 @@ export default function DateRangeFilter({
             size="2" 
             onClick={applyCustomRange} 
             disabled={!customStart || !customEnd} 
-            color="blue"
             aria-label="Confirmer et appliquer la période personnalisée"
           >
             Appliquer

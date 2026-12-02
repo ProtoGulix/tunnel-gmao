@@ -75,7 +75,7 @@ function InterventionProgress({ iv, interventionId }) {
           <Text size="2" weight="bold" style={{ color: 'var(--blue-11)' }}>Intervention liée</Text>
         </Flex>
         {interventionId && (
-          <Button size="1" variant="ghost" color="blue" asChild>
+          <Button size="1" variant="ghost" asChild>
             <Link to={entityCodeUrl('intervention', interventionId)} style={{ textDecoration: 'none' }}>
               Ouvrir <ArrowUpRight size={12} />
             </Link>

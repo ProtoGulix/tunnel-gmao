@@ -184,7 +184,7 @@ export default function AsyncSearchSelect({
             Aucun résultat pour « {debouncedSearch} »
           </Text>
           {onCreateClick && (
-            <Button size="1" variant="soft" color="blue" type="button"
+            <Button size="1" variant="soft" type="button"
               onClick={() => onCreateClick(debouncedSearch)}
             >
               <Plus size={11} /> {createLabel}

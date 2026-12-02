@@ -51,7 +51,7 @@ export default function EntitySelectorCard({
         )}
         <Box style={{ flex: 1 }} />
         {onCreateClick && (
-          <Button size="1" variant="soft" color="blue" type="button" onClick={onCreateClick}>
+          <Button size="1" variant="soft" type="button" onClick={onCreateClick}>
             <Plus size={12} />
             {createLabel}
           </Button>

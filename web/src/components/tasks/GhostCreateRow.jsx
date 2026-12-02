@@ -140,7 +140,7 @@ export default function GhostCreateRow({ interventionId, users, onCreated }) {
         />
 
         <Button
-          size="1" color="blue" variant="soft" type="button"
+          size="1" variant="soft" type="button"
           disabled={!label.trim() || saving}
           onClick={handleCreate}
           style={{ flexShrink: 0 }}

@@ -31,7 +31,7 @@ function MfrRefHeader({ mfrRef, onEdit, onSetPreferred, onDelete }) {
           </IconButton>
         )}
         {can(PERM.parts.updateManufacturerRef) && (
-          <IconButton size="1" variant="ghost" color="blue" title="Modifier" onClick={onEdit}>
+          <IconButton size="1" variant="ghost" title="Modifier" onClick={onEdit}>
             <Pencil size={11} />
           </IconButton>
         )}

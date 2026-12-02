@@ -10,6 +10,7 @@ mobile/CHANGELOG.md.
 
 ### Modifié
 - Couleur principale de l'application : bleu industriel (boutons, onglets, sélection).
+- Boutons, filtres actifs et page courante des tableaux : couleur principale au lieu du bleu vif, sur tous les écrans.
 - Chaque page affiche l'icône de son menu dans son en-tête.
 - Menu latéral : une ombre en bas signale les entrées à faire défiler.
 - Coordination : « Nouvelle intervention », « Aujourd'hui » et « Créer l'intervention » écrits en entier ; compteurs des équipements en icônes avec libellé au survol ; noms d'équipement sans italique ; le détail tient dans la largeur de l'écran.

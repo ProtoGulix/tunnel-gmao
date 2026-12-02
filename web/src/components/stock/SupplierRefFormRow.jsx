@@ -172,7 +172,7 @@ export default function SupplierRefFormRow({ mfrRefId, initial, colSpan, onSaved
 
             <Flex justify="end" gap="2">
               <Button type="button" size="1" variant="soft" color="gray" onClick={onCancel} disabled={saving}>Annuler</Button>
-              <Button type="submit" size="1" color="blue" loading={saving}>{isEdit ? 'Enregistrer' : 'Lier'}</Button>
+              <Button type="submit" size="1" loading={saving}>{isEdit ? 'Enregistrer' : 'Lier'}</Button>
             </Flex>
           </Flex>
         </form>

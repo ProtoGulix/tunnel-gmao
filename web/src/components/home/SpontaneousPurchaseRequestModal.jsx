@@ -65,13 +65,13 @@ export default function SpontaneousPurchaseRequestModal({ open, onOpenChange, ac
           </Flex>
           <Flex gap="1">
             <Button
-              size="1" variant={mode === 'form' ? 'solid' : 'soft'} color="blue" type="button"
+              size="1" variant={mode === 'form' ? 'solid' : 'soft'} type="button"
               onClick={() => setMode('form')}
             >
               Formulaire
             </Button>
             <Button
-              size="1" variant={mode === 'csv' ? 'solid' : 'soft'} color="blue" type="button"
+              size="1" variant={mode === 'csv' ? 'solid' : 'soft'} type="button"
               onClick={() => setMode('csv')}
             >
               <Upload size={12} /> Import CSV

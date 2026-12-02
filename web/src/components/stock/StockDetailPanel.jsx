@@ -187,7 +187,7 @@ export default function StockDetailPanel({ item, onEdit, onDelete, onRefresh, on
 
       <Separator size="4" />
       <Flex gap="2">
-        <Button size="2" variant="soft" color="blue" disabled>
+        <Button size="2" variant="soft" disabled>
           <ShoppingCart size={14} /> Créer une demande d'achat
         </Button>
       </Flex>

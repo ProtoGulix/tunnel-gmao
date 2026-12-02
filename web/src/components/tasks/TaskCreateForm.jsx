@@ -112,7 +112,6 @@ function TaskCreateForm({
           </Button>
           <Button
             type={embedded ? 'button' : 'submit'}
-            color="blue"
             size={size}
             disabled={saving}
             onClick={embedded ? handleSubmit : undefined}

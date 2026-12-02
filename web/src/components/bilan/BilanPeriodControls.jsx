@@ -21,7 +21,7 @@ export default function BilanPeriodControls({ months, onChange }) {
       <Flex gap="1" align="center" role="group" aria-label="Période">
         {BILAN_PERIODS.map((m) => (
           <Button
-            key={m} size="2" variant="soft" color={m === months ? 'blue' : 'gray'}
+            key={m} size="2" variant="soft" color={m === months ? undefined : 'gray'}
             aria-pressed={m === months} onClick={() => onChange(m)}
           >
             {m} mois

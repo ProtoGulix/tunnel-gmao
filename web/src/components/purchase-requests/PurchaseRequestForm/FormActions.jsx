@@ -10,7 +10,7 @@ function FormActions({ onCancel, submitDisabled, loading = false, submitLabel })
           Annuler
         </Button>
       )}
-      <Button type="submit" color="blue" size="2" disabled={submitDisabled || loading}>
+      <Button type="submit" size="2" disabled={submitDisabled || loading}>
         {loading
           ? <><Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> Création...</>
           : <><Check size={14} /> {submitLabel}</>

@@ -42,9 +42,10 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    signalé à tort (aucun cas au relevé).
 4. FAIT (2026-11-30, VIS-03). `PageHeader` : sans icône fournie, celle de la page dans le
    menu ; plus d'icône par défaut.
-5. 53 `Button` ou `IconButton` portent `color="blue"` en dur (relevé du 2026-11-30) : ils
+5. FAIT (2026-12-02, [VIS-12](../taches/VIS-12-boutons-accent.md)) pour les `Button`, `IconButton`, `Select.Trigger` et la pagination. Relevé d'origine : 53 `Button` ou `IconButton` portent `color="blue"` en dur (relevé du 2026-11-30) : ils
    restent bleu vif à côté de l'accent. Retirer la prop quand c'est l'action principale,
    écran par écran avec la P2.
+5d. Reste du bleu vif, hors P1.5 : 149 `var(--blue-*)` en style, dont ceux de sélection ou d'action à passer en `var(--accent-*)` (cadre et boutons radio maison du formulaire de plan préventif, sélection des tâches du formulaire d'action, `accentColor` de `ActionTaskSection`) ; codes de plan en badge bleu (à passer en `Code`). Les badges `blue` d'état (en cours, ouvert) et de référence interne restent (design-web 2). `components/ui/DetailPanel.jsx` n'est plus importé nulle part : à supprimer.
 5b. FAIT (2026-11-30, VIS-03). Menu latéral : il défilait sans le montrer (Stock et Demandes
    d'achat masqués à 768 px de haut) ; ombre en bas tant qu'il reste des entrées.
 5c. Relevé à l'écran du 2026-11-30 (`npm run ecran`) :
@@ -60,7 +61,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
      front d'un coup.
    - Administration à 1 024 px : le contenu des onglets colle au menu latéral, sans marge
      (déjà le cas avant VIS-08).
-   - Pagination des tableaux (`DataTable`) : page active en bleu vif (`color="blue"`, P1.5).
+   - FAIT (VIS-12) Pagination des tableaux (`DataTable`) : page active en bleu vif.
 
 ## P2 : écrans, par ordre d'usage
 

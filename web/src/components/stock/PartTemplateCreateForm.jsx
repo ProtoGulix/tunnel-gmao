@@ -209,7 +209,7 @@ export default function PartTemplateCreateForm({ template, onSave, onCancel, sav
               <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel} disabled={saving}>
                 Annuler
               </Button>
-              <Button type="submit" color="blue" size="2" disabled={saving}>
+              <Button type="submit" size="2" disabled={saving}>
                 {saving
                   ? <><Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> {isEdit ? 'Publication...' : 'Création...'}</>
                   : <><Check size={14} /> {isEdit ? `Publier v${template.version + 1}` : 'Créer la trame'}</>

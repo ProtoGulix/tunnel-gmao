@@ -55,7 +55,6 @@ export default function AuditReasonDialog({ open, entityType, reasons, decisionT
             Annuler
           </Button>
           <Button
-            color="blue"
             onClick={handleConfirm}
             disabled={!isValid || saving}
             loading={saving}

@@ -11,7 +11,7 @@ export default function AnticipatePlanButton({ plan, isPending, onConfirm }) {
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger>
-        <Button size="1" variant="soft" color="blue" disabled={isPending}>
+        <Button size="1" variant="soft" disabled={isPending}>
           <FastForward size={13} /> Lancer en avance
         </Button>
       </AlertDialog.Trigger>
@@ -25,7 +25,7 @@ export default function AnticipatePlanButton({ plan, isPending, onConfirm }) {
             <Button variant="soft" color="gray">Annuler</Button>
           </AlertDialog.Cancel>
           <AlertDialog.Action>
-            <Button color="blue" onClick={() => onConfirm(plan.id)}>Lancer</Button>
+            <Button onClick={() => onConfirm(plan.id)}>Lancer</Button>
           </AlertDialog.Action>
         </Flex>
       </AlertDialog.Content>

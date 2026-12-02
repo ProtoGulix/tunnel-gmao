@@ -103,7 +103,7 @@ export default function PreventivePlanDetail({ plan, onEdit, onDeactivate, onRea
         </Flex>
         <Flex gap="2" shrink="0" align="center">
           {can(PERM.preventive.updatePlan) && (
-            <Button size="2" variant="soft" color="blue" onClick={() => onEdit(plan)}>
+            <Button size="2" variant="soft" onClick={() => onEdit(plan)}>
               <Pencil size={13} />Modifier
             </Button>
           )}

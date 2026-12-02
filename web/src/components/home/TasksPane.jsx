@@ -302,7 +302,6 @@ export function TasksPane({ taskGroups, pagination, skip, onPageChange, onAddAct
                         <IconButton
                           size="1"
                           variant="soft"
-                          color="blue"
                           title="Logger du temps"
                           onClick={() => onAddAction({ date: null, group, task })}
                           style={{ flexShrink: 0 }}

@@ -14,7 +14,7 @@ function Choice({ question, choice, checked, onToggle }) {
       type="button"
       size="2"
       variant={checked ? 'solid' : 'soft'}
-      color={checked ? 'blue' : 'gray'}
+      color={checked ? undefined : 'gray'}
       role={question.is_multiple ? 'checkbox' : 'radio'}
       aria-checked={checked}
       onClick={onToggle}

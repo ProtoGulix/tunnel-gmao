@@ -149,7 +149,6 @@ export default function HomeSplit() {
         <Button
           size="2"
           variant="solid"
-          color="blue"
           title="Télécharger la fiche semaine PDF"
           onClick={() => fetchPlanningSemainePdf(selectedTechId, toIsoWeek(weekStart))}
         >

@@ -264,7 +264,7 @@ export default function EquipementCreateForm({ onCancel, onSubmit }) {
               <Button size="2" type="button" variant="soft" color="gray" onClick={onCancel} disabled={submitting}>
                 Annuler
               </Button>
-              <Button size="2" type="submit" color="blue" disabled={submitting}>
+              <Button size="2" type="submit" disabled={submitting}>
                 <Plus size={16} />
                 {submitting ? 'Création…' : 'Enregistrer'}
               </Button>

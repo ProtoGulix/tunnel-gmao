@@ -137,7 +137,7 @@ export function SuppliersSection({ suppliers, stockItemId, stockItemLabel, onRef
               <Star size={12} />
             </Button>
           )}
-          <Button size="1" variant="ghost" color="blue" title="Modifier" onClick={() => { setEditingRow(row); setShowForm(false); }}>
+          <Button size="1" variant="ghost" title="Modifier" onClick={() => { setEditingRow(row); setShowForm(false); }}>
             <Pencil size={12} />
           </Button>
           <Button size="1" variant="ghost" color="red" title="Supprimer" onClick={() => handleDelete(row)}>

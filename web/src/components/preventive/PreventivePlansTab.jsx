@@ -106,7 +106,7 @@ export default function PreventivePlansTab() {
       render: (r) => (
         <Flex gap="1" justify="end" onClick={(e) => e.stopPropagation()}>
           {can(PERM.preventive.updatePlan) && (
-            <Button size="1" variant="ghost" color="blue" title="Modifier"
+            <Button size="1" variant="ghost" title="Modifier"
               onClick={() => { setEditing(r); setMode(null); setStepsFor(null); }}>
               <Pencil size={12} />
             </Button>
@@ -146,7 +146,7 @@ export default function PreventivePlansTab() {
               <Text size="1" color="gray">Actifs</Text>
             </Flex>
             {can(PERM.preventive.createPlan) && (
-              <Button size="2" color="blue" onClick={() => { reset(); setMode('create'); }}>
+              <Button size="2" onClick={() => { reset(); setMode('create'); }}>
                 <Plus size={14} />Nouveau plan
               </Button>
             )}

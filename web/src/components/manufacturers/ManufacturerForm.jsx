@@ -112,7 +112,7 @@ export default function ManufacturerForm({
         {!noActions && (
           <Flex justify="end" gap="2">
             <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel} disabled={saving}>Annuler</Button>
-            <Button type="submit" color="blue" size="2" disabled={saving}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>
+            <Button type="submit" size="2" disabled={saving}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>
           </Flex>
         )}
       </Flex>

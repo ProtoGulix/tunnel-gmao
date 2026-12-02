@@ -83,7 +83,7 @@ export default function TasksTab() {
         }
         rightActions={
           mode !== 'create' && (
-            <Button size="2" color="blue" onClick={() => setMode('create')}>
+            <Button size="2" onClick={() => setMode('create')}>
               <Plus size={14} /> Nouvelle tache
             </Button>
           )
@@ -159,7 +159,6 @@ export default function TasksTab() {
                 </Button>
                 <Button
                   type="submit"
-                  color="blue"
                   size="2"
                   disabled={saving || !newLabel.trim() || !newInterventionId}
                 >

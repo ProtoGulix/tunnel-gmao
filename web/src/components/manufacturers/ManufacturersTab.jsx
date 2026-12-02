@@ -218,7 +218,7 @@ export default function ManufacturersTab() {
     <Box pt="3" style={{ height: '100%', minHeight: 400, display: 'flex', flexDirection: 'column' }}>
       {can(PERM.manufacturers.create) && (
         <Flex justify="end" mb="2" style={{ flexShrink: 0 }}>
-          <Button size="2" color="blue" onClick={() => { setSelected(null); setMode('create'); }}>
+          <Button size="2" onClick={() => { setSelected(null); setMode('create'); }}>
             <Plus size={14} /> Ajouter
           </Button>
         </Flex>
