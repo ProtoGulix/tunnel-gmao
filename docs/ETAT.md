@@ -1,6 +1,6 @@
 # État d'avancement
 
-Dernière mise à jour : 2026-11-30
+Dernière mise à jour : 2026-12-02
 
 À relire au début de chaque session et après chaque compaction (protocole de reprise,
 en tête de CLAUDE.md). Mis à jour après chaque tâche terminée.
@@ -91,6 +91,7 @@ v5.1.0 avec ses réserves triées le 2026-11-19 (docs/backlog/README.md) ; son c
 | Statut | Chantier | Branche | Référence |
 | --- | --- | --- | --- |
 | fait (2026-12-01) | Préventif (P2.12) : « Nouveau plan » dans l'en-tête de page (action principale), interrupteur seul dans la liste, plan sélectionné à l'accent, codes en `Code` ; guide aligné | fix/preventif-nouveau-plan | [VIS-10](taches/VIS-10-preventif-nouveau-plan.md) |
+| fait (2026-12-02) | Fils d'Ariane (P2.13) : section omise quand elle porte le nom de la page (« Accueil > Stock », « Accueil > Administration ») | fix/fil-ariane | [VIS-11](taches/VIS-11-fil-ariane.md) |
 | fait (2026-12-01) | Fiche équipement (P2.11) : champs vides regroupés derrière « Compléter la fiche (N) », masqués sans droit de modifier, « — » au lieu de « Vide » ; capture : `--clic` répétable ; guide aligné | fix/fiche-equipement-vides | [VIS-09](taches/VIS-09-fiche-equipement-vides.md) |
 | fait (2026-12-01) | Administration (P2.10) : actions d'un utilisateur dans un menu « … » (crayon seul visible), « Rafraîchir » secondaire dans tous les tableaux ; capture : clic par libellé accessible ; guide aligné | fix/admin-ui | [VIS-08](taches/VIS-08-administration.md) |
 | fait (2026-12-01) | Interventions (P2.9) : groupe choisi dans une liste déroulante (les segments étaient coupés), Projets en violet ; guide aligné | fix/interventions-filtre | [VIS-07](taches/VIS-07-interventions-filtre.md) |
@@ -232,7 +233,7 @@ subagents, format de compte rendu imposé aux agents).
 
 ## Prochaine action
 
-0. Harmonisation visuelle (backlog ui-harmonisation) : outil de capture et cadre en place (VIS-01). À faire par l'utilisateur : créer `~/.config/tunnel/ecran.env` (600). Couleur primaire tranchée (ADR 0048, VIS-02) ; captures du guide à reprendre à la prochaine version. P1.3 et P1.4 faites (VIS-03). Coordination (VIS-04), accueil direction (VIS-05) et Achats (VIS-06), Interventions (VIS-07), Administration (VIS-08), fiche équipement (VIS-09), Préventif (VIS-10) faits. Ensuite les fils d'Ariane (P2.13), P1.5 (53 `color="blue"`) au fil des écrans.
+0. Harmonisation visuelle (backlog ui-harmonisation) : outil de capture et cadre en place (VIS-01). À faire par l'utilisateur : créer `~/.config/tunnel/ecran.env` (600). Couleur primaire tranchée (ADR 0048, VIS-02) ; captures du guide à reprendre à la prochaine version. P1.3 et P1.4 faites (VIS-03). Coordination (VIS-04), accueil direction (VIS-05) et Achats (VIS-06), Interventions (VIS-07), Administration (VIS-08), fiche équipement (VIS-09), Préventif (VIS-10), fils d'Ariane (VIS-11) faits : P2 terminée. Ensuite P1.5 (53 `color="blue"`) au fil des écrans.
 0. Accueil direction, refonte « Ce qui attend votre décision » (ADR 0047) : ADT-01 à ADT-06 faites, reviewer APPROUVÉ AVEC RÉSERVES (traitées), fusionné dans develop le 2026-11-28. Dev, avec l'accord de l'utilisateur : sauvegarde (~/sauvegardes-dev), migration 0030 et droits par défaut de `stats:get_blocages` et `intervention-requests:set_request_priority`. Production : migration 0030 au démarrage de l'API, variable `BLOCKED_ALERT_DAYS` facultative. Retouches ADT-07 (pastille « En attente », cartes tronquées à 5) et ADT-08 (chiffres dans l'en-tête avec tendance en flèche, bilan détaillé en fenêtre, filtre par site retiré) le 2026-11-29, ADT-09 (boutons en colonne, barres) le 2026-11-30. NON VÉRIFIÉ : clics d'écriture à l'écran, largeur téléphone.
 0. Accueil direction (ACD-01 à ACD-05 puis bilan ADB-01 à ADB-03, ADR 0046) : fusionné dans develop le 2026-11-27. Production : sans migration ; nouvelle route `stats:get_demandes`, droits par défaut au démarrage de l'API. À essayer à l'écran par l'utilisateur : accepter, rejeter, lancer en avance, passage à la ligne suivante. Piste à proposer : solder le reliquat de demandes anciennes (50 de plus de 90 jours en dev), par exemple rejet groupé avec motif d'audit.
 0. Guide (GUIDE-07, GUIDE-08) : fusionné dans develop le 2026-11-27 après relecture point par point par l'utilisateur sur l'aperçu ; version 5.15.1 publiée le 2026-11-27 (PR #25, tag v5.15.1). L'aperçu /docs/ suit `DOCS_SRC` (deploy/README.md). Constat produit à trier : une occurrence préventive « en attente » ne dure qu'un instant, le bouton Ignorer ne s'affiche pratiquement jamais.

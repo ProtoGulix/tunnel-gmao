@@ -1,8 +1,10 @@
+import { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { Link, useLocation } from 'react-router-dom';
 import { Flex, Text } from '@radix-ui/themes';
 import { ChevronRight } from 'lucide-react';
 import { PAGES_CONFIG, SECTION_LABELS } from '@/config/menuConfig';
+import { breadcrumbTrail } from './breadcrumbTrail';
 
 // Trouve la page dont le path est le préfixe le plus long du pathname courant —
 // couvre les sous-routes de détail (ex: /interventions/:id) sans avoir besoin
@@ -22,7 +24,7 @@ export function findPageForPath(pathname) {
 }
 
 /**
- * Fil d'Ariane dérivé de PAGES_CONFIG : Section > Page.
+ * Fil d'Ariane dérivé de PAGES_CONFIG : Section > Page (section omise si elle porte le nom de la page).
  * N'affiche rien sur la page d'accueil.
  *
  * @param {boolean} [inline] - Mode compact sans padding propre, destiné à être
@@ -34,7 +36,7 @@ export default function Breadcrumb({ inline = false, marginBottom }) {
 
   if (!page || page.path === '/') return null;
 
-  const sectionLabel = SECTION_LABELS[page.section];
+  const trail = breadcrumbTrail(page, SECTION_LABELS);
   const style = inline
     ? { marginBottom: 6 }
     : { padding: '10px 24px', marginBottom };
@@ -44,14 +46,12 @@ export default function Breadcrumb({ inline = false, marginBottom }) {
       <Text size="1" color="gray">
         <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Accueil</Link>
       </Text>
-      {sectionLabel && (
-        <>
+      {trail.map((label, index) => (
+        <Fragment key={label}>
           <ChevronRight size={12} color="var(--gray-8)" />
-          <Text size="1" color="gray">{sectionLabel}</Text>
-        </>
-      )}
-      <ChevronRight size={12} color="var(--gray-8)" />
-      <Text size="1" color="gray" weight="medium">{page.label}</Text>
+          <Text size="1" color="gray" weight={index === trail.length - 1 ? 'medium' : undefined}>{label}</Text>
+        </Fragment>
+      ))}
     </Flex>
   );
 }

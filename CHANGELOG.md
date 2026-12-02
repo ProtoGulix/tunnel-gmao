@@ -22,6 +22,7 @@ mobile/CHANGELOG.md.
 - Préventif : « Nouveau plan » passe dans l'en-tête de la page ; plan sélectionné à la couleur principale.
 
 ### Corrigé
+- Fil d'Ariane : plus de doublon sur Stock et Administration (« Accueil > Stock »).
 - Coordination : un second clic sur l'équipement sélectionné le désélectionne de nouveau.
 
 ### [interne]
