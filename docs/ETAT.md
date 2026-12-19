@@ -91,6 +91,7 @@ v5.1.0 avec ses réserves triées le 2026-11-19 (docs/backlog/README.md) ; son c
 
 | Statut | Chantier | Branche | Référence |
 | --- | --- | --- | --- |
+| fait (2026-12-19) | Montée WeasyPrint 70 (accord de l'utilisateur) : fiche PDF identique au pixel | chore/montee-weasyprint, PR vers develop | [INS-06](taches/INS-06-montee-weasyprint.md) |
 | fait (2026-12-19) | Audit des dépendances (demande de l'utilisateur) : mises à jour sans montée majeure ; FastAPI et Starlette, WeasyPrint, Pillow 13, react-router 7 du mobile proposés | chore/deps-securite, PR vers develop | [INS-04](taches/INS-04-audit-dependances.md), [spike 0006](spikes/0006-audit-dependances.md) |
 | fait (2026-12-19) | Backlog point 1, intégrité et sécurité (accord de l'utilisateur du 2026-12-19) : index des actions (migration 0031), CSV fournisseur assaini, Compose durci, polices Google retirées du mobile, date du jour en UTC, décimaux, `raise … from e`, mot de passe du premier admin saisi pendant install.sh, hors des journaux | fix/integrite-securite, PR vers develop | [INS-01](taches/INS-01-contraintes-et-index-action.md) à [INS-03](taches/INS-03-decimaux-fuseaux-raise-from.md) |
 | fait (2026-12-01) | Préventif (P2.12) : « Nouveau plan » dans l'en-tête de page (action principale), interrupteur seul dans la liste, plan sélectionné à l'accent, codes en `Code` ; guide aligné | fix/preventif-nouveau-plan | [VIS-10](taches/VIS-10-preventif-nouveau-plan.md) |
