@@ -38,7 +38,7 @@ export default function SummaryTab({ intervention, loading }) {
           <Card style={{ flex: '1 1 200px' }}>
             <Flex direction="column" gap="2" p="3">
               <Flex align="center" gap="2">
-                <Clock size={20} color="var(--blue-11)" />
+                <Clock size={20} color="var(--gray-9)" />
                 <Text size="2" color="gray">
                   Temps total
                 </Text>
@@ -52,7 +52,7 @@ export default function SummaryTab({ intervention, loading }) {
           <Card style={{ flex: '1 1 200px' }}>
             <Flex direction="column" gap="2" p="3">
               <Flex align="center" gap="2">
-                <TrendingUp size={20} color="var(--blue-11)" />
+                <TrendingUp size={20} color="var(--gray-9)" />
                 <Text size="2" color="gray">
                   Nombre d&apos;actions
                 </Text>
@@ -66,7 +66,7 @@ export default function SummaryTab({ intervention, loading }) {
           <Card style={{ flex: '1 1 200px' }}>
             <Flex direction="column" gap="2" p="3">
               <Flex align="center" gap="2">
-                <Package size={20} color="var(--blue-11)" />
+                <Package size={20} color="var(--gray-9)" />
                 <Text size="2" color="gray">
                   Demandes d&apos;achat
                 </Text>

@@ -135,7 +135,7 @@ export default function CloseInterventionOverlay({
         padding: 'var(--space-5)',
       }}
     >
-      <Wrench size={28} color="var(--blue-9)" />
+      <Wrench size={28} color="var(--gray-9)" />
 
       <Flex direction="column" align="center" gap="1">
         <Text size="4" weight="bold" align="center">

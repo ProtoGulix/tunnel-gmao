@@ -97,7 +97,7 @@ export default function DayContextLeftColumn({
   return (
     <Flex direction="column" gap="3">
       <Flex align="center" gap="2">
-        <Calendar size={16} color="var(--blue-9)" />
+        <Calendar size={16} color="var(--gray-9)" />
         <Text size="3" weight="bold" style={{ textTransform: 'capitalize' }}>
           {formattedDate}
         </Text>

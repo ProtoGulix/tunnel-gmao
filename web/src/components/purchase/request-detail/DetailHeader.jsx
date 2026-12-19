@@ -68,7 +68,7 @@ export default function DetailHeader({ item, onEdit, onDelete }) {
     >
       {/* Le code garde sa ligne ; les actions passent dessous si la place manque. */}
       <Flex align="center" gap="2" style={{ minWidth: 0, flex: '1 1 180px' }}>
-        <ShoppingCart size={16} color="var(--blue-9)" />
+        <ShoppingCart size={16} color="var(--gray-9)" />
         <Flex direction="column" gap="0" style={{ minWidth: 0 }}>
           <Heading as="h2" size="3" truncate title={item.code || item.item_label}>{item.code || item.item_label}</Heading>
           {item.code && <Text size="1" color="gray" truncate title={item.item_label}>{item.item_label}</Text>}

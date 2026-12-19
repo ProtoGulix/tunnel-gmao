@@ -29,7 +29,7 @@ export default function DispatchBanner({ dispatchResult, onClearResult }) {
               </Flex>
               {dispatchResult.createdOrders > 0 && (
                 <Flex align="center" gap="1">
-                  <Package size={12} color="var(--blue-9)" />
+                  <Package size={12} color="var(--gray-9)" />
                   <Text size="1" color="gray">
                     {dispatchResult.createdOrders} panier{dispatchResult.createdOrders > 1 ? 's' : ''} créé{dispatchResult.createdOrders > 1 ? 's' : ''} ou mis à jour
                   </Text>

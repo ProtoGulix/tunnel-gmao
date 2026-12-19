@@ -46,7 +46,7 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
    restent bleu vif à côté de l'accent. Retirer la prop quand c'est l'action principale,
    écran par écran avec la P2.
 5d. FAIT (2026-12-02, [VIS-13](../taches/VIS-13-bleus-accent.md)). Relevé d'origine : reste du bleu vif, hors P1.5 : 149 `var(--blue-*)` en style, dont ceux de sélection ou d'action à passer en `var(--accent-*)` (cadre et boutons radio maison du formulaire de plan préventif, sélection des tâches du formulaire d'action, `accentColor` de `ActionTaskSection`) ; codes de plan en badge bleu (à passer en `Code`). Les badges `blue` d'état (en cours, ouvert) et de référence interne restent (design-web 2). `components/ui/DetailPanel.jsx` n'est plus importé nulle part : à supprimer.
-5e. Bleus laissés par VIS-13, à trancher : icônes de titre de section ou de carte (`TaskSearchColumn`, `DayContextLeftColumn`, `SupplierOrderHeader`, `DetailHeader` des achats, `DaInfoCard`, `SupplierOrderComparatorTab`, `ComparatorTableHeader`, `DispatchBanner`, `PurchaseRequestSessionRow`, `OccurrencesSummary`, `CloseInterventionOverlay`), icônes de KPI de `SummaryTab`, jour courant de `WeekCalendar`, filtre « Actifs » de `useSupplierOrderFilters`. Design-web 2 : une couleur ne décore pas, donc gris ou accent selon le cas.
+5e. FAIT (2026-12-19, [VIS-14](../taches/VIS-14-fin-backlog-design.md)). Relevé d'origine : bleus laissés par VIS-13, à trancher : icônes de titre de section ou de carte (`TaskSearchColumn`, `DayContextLeftColumn`, `SupplierOrderHeader`, `DetailHeader` des achats, `DaInfoCard`, `SupplierOrderComparatorTab`, `ComparatorTableHeader`, `DispatchBanner`, `PurchaseRequestSessionRow`, `OccurrencesSummary`, `CloseInterventionOverlay`), icônes de KPI de `SummaryTab`, jour courant de `WeekCalendar`, filtre « Actifs » de `useSupplierOrderFilters`. Design-web 2 : une couleur ne décore pas, donc gris ou accent selon le cas.
 5b. FAIT (2026-11-30, VIS-03). Menu latéral : il défilait sans le montrer (Stock et Demandes
    d'achat masqués à 768 px de haut) ; ombre en bas tant qu'il reste des entrées.
 5c. Relevé à l'écran du 2026-11-30 (`npm run ecran`) :
@@ -56,11 +56,11 @@ style ; la Coordination compte plus de 1 100 éléments stylés en ligne.
      React, composant non identifié) ;
    - `PageHeader` : fond en dégradé, contraire à design-web 8.
    - Coordination : noms d'équipement « 0 » en base (L025, L003, L008), donnée à corriger.
-   - `PRIORITY_CONFIG` (`config/interventionTypes.js`) : priorité « normale » en bleu, alors
+   - FAIT (VIS-14, gris validé par l'utilisateur le 2026-12-19) `PRIORITY_CONFIG` (`config/interventionTypes.js`) : priorité « normale » en bleu, alors
      que design-web 2 met le normal en gris ; visible dans la bordure gauche des lignes
      d'Interventions et les badges de priorité de tout le front. À trancher pour tout le
      front d'un coup.
-   - Administration à 1 024 px : le contenu des onglets colle au menu latéral, sans marge
+   - FAIT (VIS-14, avec Bilan, Préventif d'administration et accueil acheteur) Administration à 1 024 px : le contenu des onglets colle au menu latéral, sans marge
      (déjà le cas avant VIS-08).
    - FAIT (VIS-12) Pagination des tableaux (`DataTable`) : page active en bleu vif.
 

@@ -16,7 +16,7 @@ export default function AdminPreventiveOccurrencesPage() {
         subtitle="Suivi et génération des occurrences de maintenance préventive"
         icon={CalendarClock}
       />
-      <Container size="4">
+      <Container size="4" px="5">
         <PreventiveOccurrencesTab />
       </Container>
     </>

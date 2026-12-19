@@ -14,7 +14,7 @@ export const STATUS_CONFIG = {
 export const PRIORITY_CONFIG = {
   urgent:    { color: 'red',    border: 'var(--red-7)',    bg: 'var(--red-2)',    label: 'Urgent'    },
   important: { color: 'orange', border: 'var(--orange-7)', bg: 'var(--orange-2)', label: 'Important' },
-  normal:    { color: 'blue',   border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Normale'   },
+  normal:    { color: 'gray',   border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Normale'   },
   faible:    { color: 'gray',   border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Faible'    },
 };
 
@@ -86,8 +86,8 @@ export const PRIORITY_COLORS = {
   },
   normal: {
     label: PRIORITY_CONFIG.normal.label,
-    activeBg: 'var(--blue-9)', // Bleu industriel
-    hoverBg: 'var(--blue-7)',
+    activeBg: 'var(--gray-9)',
+    hoverBg: 'var(--gray-7)',
     inactiveBg: 'var(--gray-3)',
     textActive: 'white',
     textInactive: 'var(--gray-10)',
@@ -106,7 +106,7 @@ export const PRIORITY_COLORS = {
 export const PRIORITY_BADGE_COLORS = {
   urgent: 'red',
   important: 'orange',
-  normal: 'blue',
+  normal: 'gray',
   faible: 'gray',
 };
 
