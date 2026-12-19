@@ -340,7 +340,7 @@ def intervention_ouverte(instance):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse SA') RETURNING id", (code_machine,)
     )[0][0]
     inter = str(
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "reported_date) VALUES ('Sans action', %s, 'CUR', 'IT', %s) RETURNING id",
             (machine, date.today() - timedelta(days=60)),
@@ -430,7 +430,7 @@ def test_sans_action_stock_sort_au_premier_passage(instance):
     )[0][0]
     debut = date.today() - timedelta(days=30)
     inter = str(
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "reported_date) VALUES ('Stock', %s, 'CUR', 'IT', %s) RETURNING id",
             (machine, debut),

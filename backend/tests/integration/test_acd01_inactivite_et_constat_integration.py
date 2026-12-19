@@ -16,7 +16,7 @@ _COMPTEUR = itertools.count()
 def _intervention(instance, machine_id, reported: date, statut="ouvert") -> str:
     # Le code d'intervention est unique (machine, type, date, initiales) : initiales distinctes.
     initiales = f"T{next(_COMPTEUR)}"
-    intervention_id = instance.sql(
+    intervention_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
         "reported_date) VALUES ('Essai ACD', %s, 'CUR', %s, %s) RETURNING id::text",
         (machine_id, initiales, reported),
@@ -118,6 +118,9 @@ def test_demandes_portent_constat_id(instance, client, admin):
     )
     assert resp.status_code == 200, resp.text
     lignes = {row["id"]: row for row in resp.json()["items"]}
-    assert set(lignes) == {avec, sans}
+    propre = instance.sql(
+        "SELECT id::text FROM intervention_request WHERE intervention_id = %s", (intervention_id,)
+    )[0][0]  # demande de l'intervention elle-même (ADR 0049)
+    assert set(lignes) == {avec, sans, propre}
     assert lignes[avec]["constat_id"] == courant
     assert lignes[sans]["constat_id"] is None

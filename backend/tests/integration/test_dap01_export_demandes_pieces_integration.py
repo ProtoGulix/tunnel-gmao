@@ -57,7 +57,7 @@ def test_export_demande_liee_a_une_piece(instance, client):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse export') RETURNING id",
         (f"EXP{secrets.token_hex(3)}".upper(),),
     )[0][0]
-    inter_id = instance.sql(
+    inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, type_inter, machine_id, tech_initials) "
         "VALUES ('Essai export', 'CUR', %s, 'TT') RETURNING id",
         (machine_id,),

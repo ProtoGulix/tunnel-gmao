@@ -79,7 +79,7 @@ def jeu(instance, make_user):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse SYN') RETURNING id",
         (f"SYN-{secrets.token_hex(3)}",),
     )[0][0]
-    iid = instance.sql(
+    iid = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
         "status_actual, reported_date) VALUES ('SYN', %s, 'CUR', 'ZZ', 'ouvert', '2035-01-02') "
         "RETURNING id",

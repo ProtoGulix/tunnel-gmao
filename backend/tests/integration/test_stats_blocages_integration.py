@@ -49,7 +49,7 @@ def _intervention(instance, machine_id, statut, ago, priorite="normal", note=Non
     `reported_date`, posée à la même date.
     """
     initiales = f"B{next(_COMPTEUR)}"
-    iid = instance.sql(
+    iid = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, priority, "
         "reported_date) VALUES ('Essai ADT', %s, 'CUR', %s, %s, "
         "(localtimestamp - %s::interval)::date) RETURNING id::text",

@@ -45,6 +45,51 @@ class Instance:
         finally:
             conn.close()
 
+    def insert_intervention(self, query: str, params=None):
+        """Exécute un INSERT INTO intervention et lie à chaque ligne créée une demande acceptée,
+        dans la même transaction : la base refuse une intervention sans demande (ADR 0049)."""
+        if "RETURNING" not in query.upper():
+            query += " RETURNING id"
+        conn = psycopg2.connect(self.owner_url)
+        try:
+            with conn.cursor() as cur:
+                cur.execute(query, params)
+                rows = cur.fetchall()
+                for row in rows:
+                    cur.execute(
+                        "INSERT INTO intervention_request (code, machine_id, demandeur_nom, "
+                        "description, statut, intervention_id) "
+                        "SELECT %s, machine_id, 'Test', 'Demande de test', 'acceptee', id "
+                        "FROM intervention WHERE id = %s",
+                        (f"DI-IT-{secrets.token_hex(4)}", row[0]),
+                    )
+            conn.commit()
+            return rows
+        finally:
+            conn.close()
+
+    def sql_without_request_check(self, query: str, params=None):
+        """Exécute une requête sans le contrôle « intervention avec demande » (ADR 0049), le
+        temps de sa seule transaction : données d'avant le module des demandes, ou dérive
+        simulée pour les réparations."""
+        triggers = (
+            ("intervention", "trg_intervention_requires_request"),
+            ("intervention_request", "trg_request_unlink_keeps_one"),
+        )
+        conn = psycopg2.connect(self.owner_url)
+        try:
+            with conn.cursor() as cur:
+                for table, trigger in triggers:
+                    cur.execute(f"ALTER TABLE {table} DISABLE TRIGGER {trigger}")
+                cur.execute(query, params)
+                rows = cur.fetchall() if cur.description else []
+                for table, trigger in triggers:
+                    cur.execute(f"ALTER TABLE {table} ENABLE TRIGGER {trigger}")
+            conn.commit()
+            return rows
+        finally:
+            conn.close()
+
 
 def _with_db(url: str, dbname: str, user=None, password=None) -> str:
     p = urlparse(url)
