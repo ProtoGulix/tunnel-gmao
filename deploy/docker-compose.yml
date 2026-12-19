@@ -24,6 +24,12 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+    # L'entrypoint de l'image change le propriétaire des données puis passe à l'utilisateur
+    # postgres : seules ces capacités restent.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     networks: [tunnel]
 
   api:
@@ -65,6 +71,9 @@ services:
       # tant que le jeton de rafraîchissement (heures, une journée de poste) est valide.
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
       REFRESH_TOKEN_EXPIRE_HOURS: ${REFRESH_TOKEN_EXPIRE_HOURS:-8}
+    # Système de fichiers en lecture seule : l'API n'écrit que dans /tmp.
+    read_only: true
+    tmpfs: [/tmp]
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
