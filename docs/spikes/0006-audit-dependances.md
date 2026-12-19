@@ -23,7 +23,7 @@ mobile contrôlé : `sw.js` et `workbox-*.js` produits.
 
 Par ordre de priorité :
 
-1. **FastAPI 0.109 → 0.16x, Starlette 0.35 → 1.x, python-multipart 0.0.9 → 0.0.3x, uvicorn.**
+1. **Fait (INS-05)** : FastAPI 0.136.3 (dernière avant le changement des routeurs inclus), Starlette 1.11.2, python-multipart 0.0.37, uvicorn 0.58.0. Proposition initiale : **FastAPI 0.109 → 0.16x, Starlette 0.35 → 1.x, python-multipart 0.0.9 → 0.0.3x, uvicorn.**
    7 avis Starlette et 7 python-multipart (déni de service sur formulaires et fichiers
    envoyés : import CSV des demandes d'achat, utilisateur connecté). Le plus utile. Risque :
    deux ans d'écart, changements de comportement (middlewares, réponses d'erreur, lifespan).
