@@ -14,6 +14,11 @@ dépôt), `npm audit`, `npm outdated`, `pip index versions`. Fiche : INS-04.
 | fastapi | 0.109.0 | 0.109.1 | ReDoS du formulaire multipart |
 | web, mobile | | `npm audit fix` | sans montée majeure ; web : 0 vulnérabilité dans ce qui part au navigateur |
 
+Dépendances directes inchangées (package.json identiques). Dans l'outillage de build, des
+dépendances transitives changent de version majeure (mobile : chaîne workbox de
+vite-plugin-pwa, @rollup/plugin-terser 1.x, serialize-javascript 7 ; web : minimatch 11). Build
+mobile contrôlé : `sw.js` et `workbox-*.js` produits.
+
 ## 2. Restant, montée majeure, à décider
 
 Par ordre de priorité :
