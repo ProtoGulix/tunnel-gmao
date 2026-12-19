@@ -43,6 +43,6 @@ toute installation ; l'existant est considéré comme normal.
 - Les tests d'intégration créent leurs interventions avec une demande
   (`Instance.insert_intervention`) ; les données anciennes et les dérives simulées passent
   par `Instance.sql_without_request_check`.
-- Rattacher plusieurs demandes à une intervention (backlog
-  rattacher-demande-intervention-existante) reste compatible : seule la contrainte d'unicité
-  `intervention_request_intervention_id_key` serait à revoir.
+- Une intervention garde une seule demande (`intervention_request_intervention_id_key`) :
+  rattacher une demande à une intervention déjà ouverte est écarté (décision de l'utilisateur
+  du 2026-12-19, fiche backlog close).

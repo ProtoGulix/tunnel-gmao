@@ -10,9 +10,7 @@ l'API. Deux triggers de contrainte différés, vérifiés au commit, la font por
   qui avait une demande en garde au moins une. Une intervention supprimée n'est pas
   contrôlée.
 
-Le nombre de demandes n'est pas fixé ici : une seule par intervention reste imposée par
-intervention_request_intervention_id_key ; le rattachement de plusieurs demandes (backlog
-« rattacher une demande à une intervention existante ») n'aura que celle-là à revoir.
+Une seule demande par intervention reste imposée par intervention_request_intervention_id_key.
 
 Effet sur les données existantes : aucune ligne modifiée ni contrôlée. Les interventions
 anciennes sans demande (antérieures au module des demandes) restent valides : la règle

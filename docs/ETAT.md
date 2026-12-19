@@ -197,7 +197,7 @@ Aucune fiche ouverte. Closes aussi : CDL-01 à CDL-05 (ADR 0045). Closes aussi :
 
 ## Dernière décision
 
-2026-12-19 : une intervention ne peut pas être créée sans demande, imposé par la base pour toute installation ; les interventions anciennes sans demande sont normales (ADR 0049).
+2026-12-19 : une intervention ne peut pas être créée sans demande, imposé par la base pour toute installation ; les interventions anciennes sans demande sont normales (ADR 0049). Rattacher une demande à une intervention déjà ouverte n'a pas lieu d'exister : fiche backlog close.
 
 2026-11-30 : accent du front web en bleu industriel `#1F3A5F`, palette maison supprimée (ADR 0048).
 
