@@ -8,6 +8,7 @@ from api.audits.declaration import audit, declare_created_id
 from api.auth.permissions import require_authenticated
 from api.intervention_actions.repo import InterventionActionRepository
 from api.intervention_actions.schemas import InterventionActionIn, InterventionActionPatch
+from api.utils.clock import today_utc
 from api.utils.response import single
 
 router = APIRouter(
@@ -30,7 +31,7 @@ def list_actions(
 ) -> Dict[str, Any]:
     """Liste les actions groupées par date, du plus récent au plus ancien"""
     if not end_date:
-        end_date = date.today()
+        end_date = today_utc()
     if not start_date:
         start_date = end_date
     repo = InterventionActionRepository()

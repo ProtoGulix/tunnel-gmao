@@ -24,6 +24,7 @@ from api.errors.exceptions import (
     raise_db_error,
 )
 from api.interventions.types import read_types
+from api.utils.clock import today_utc
 from api.utils.search import build_search_clause
 
 logger = logging.getLogger(__name__)
@@ -1659,7 +1660,7 @@ class EquipementRepository:
         from api.preventive_occurrences.repo import PreventiveOccurrenceRepository
 
         overdue = PreventiveOccurrenceRepository().overdue_counts(
-            cur, list(health_inputs), date.today()
+            cur, list(health_inputs), today_utc()
         )
         for machine_id, metrics in health_inputs.items():
             metrics['overdue_preventive_count'] = overdue.get(machine_id, 0)

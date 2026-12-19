@@ -1,10 +1,10 @@
-from decimal import Decimal
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
 from api.audits.events import record_audit_event
 from api.db import get_connection, release_connection
 from api.errors.exceptions import NotFoundError, raise_db_error
+from api.utils.decimals import decimals_to_float
 
 
 def _links_snapshot(cur, line_id: str) -> List[Dict[str, Any]]:
@@ -47,13 +47,6 @@ class SupplierOrderLineRepository:
 
     def _get_connection(self):
         return get_connection()
-
-    def _convert_decimals(self, data: Dict[str, Any]) -> Dict[str, Any]:
-        """Convertit les Decimal en float pour la sérialisation JSON"""
-        for key, value in data.items():
-            if isinstance(value, Decimal):
-                data[key] = float(value)
-        return data
 
     def _enrich_with_stock_item(self, line_dict: Dict[str, Any], conn) -> Dict[str, Any]:
         """Enrichit une ligne avec les détails du stock_item (legacy) et de la part (nouveau)."""
@@ -252,7 +245,7 @@ class SupplierOrderLineRepository:
             rows = cur.fetchall()
             cols = [desc[0] for desc in cur.description]
 
-            lines = [self._convert_decimals(dict(zip(cols, row))) for row in rows]
+            lines = [decimals_to_float(dict(zip(cols, row))) for row in rows]
             for line in lines:
                 line['is_fully_received'] = (line.get('quantity_received') or 0) >= (
                     line.get('quantity') or 1
@@ -289,7 +282,7 @@ class SupplierOrderLineRepository:
             )
             row = cur.fetchone()
             cols = [desc[0] for desc in cur.description]
-            return self._convert_decimals(dict(zip(cols, row)))
+            return decimals_to_float(dict(zip(cols, row)))
         except Exception as e:
             raise_db_error(e, "statistiques de prix")
         finally:
@@ -307,7 +300,7 @@ class SupplierOrderLineRepository:
                 raise NotFoundError(f"Ligne de commande {line_id} non trouvée")
 
             cols = [desc[0] for desc in cur.description]
-            result = self._convert_decimals(dict(zip(cols, row)))
+            result = decimals_to_float(dict(zip(cols, row)))
 
             # Enrichit avec stock_item
             result = self._enrich_with_stock_item(result, conn)
@@ -346,7 +339,7 @@ class SupplierOrderLineRepository:
 
             results = []
             for row in rows:
-                line = self._convert_decimals(dict(zip(cols, row)))
+                line = decimals_to_float(dict(zip(cols, row)))
                 line = self._enrich_with_stock_item(line, conn)
                 line['purchase_requests'] = self._get_linked_purchase_requests(
                     str(line['id']), conn

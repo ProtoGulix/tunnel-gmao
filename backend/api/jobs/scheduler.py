@@ -22,6 +22,7 @@ from api.jobs.executor import run_system_step
 from api.jobs.lock import acquire_daily_lock, release_daily_lock
 from api.notifications.mailer import send_di_a_traiter_mails
 from api.settings import settings
+from api.utils.clock import now_utc
 
 logger = logging.getLogger(__name__)
 
@@ -99,4 +100,4 @@ async def daily_loop() -> None:
             await run_daily_pass()
         except Exception:
             logger.exception("Passage quotidien : échec inattendu, la boucle continue")
-        await asyncio.sleep(seconds_until_next_run(datetime.now(), settings.SCHEDULED_JOBS_HOUR))
+        await asyncio.sleep(seconds_until_next_run(now_utc(), settings.SCHEDULED_JOBS_HOUR))

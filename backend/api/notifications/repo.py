@@ -7,6 +7,7 @@ from psycopg2.extras import Json
 
 from api.db import get_connection, release_connection
 from api.errors.exceptions import ForbiddenError, NotFoundError, raise_db_error
+from api.utils.clock import today_utc
 
 _COLUMNS = "id, user_id, type, entity_type, entity_id, message, data, read_at, created_at"
 
@@ -257,7 +258,7 @@ class NotificationRepository:
         payload = {**(data or {}), "milestone": milestone_key}
         if quiet_since is not None:
             # Jour d'envoi selon la tâche (son `today`), relu par la période sans relance.
-            payload["sent_on"] = (sent_on or date.today()).isoformat()
+            payload["sent_on"] = (sent_on or today_utc()).isoformat()
         conn = self._get_connection()
         try:
             cur = conn.cursor()

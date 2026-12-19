@@ -265,7 +265,7 @@ class InterventionStatusLogRepository:
             # Un trigger DB peut bloquer la clôture quand la gamme est incomplète
             msg = getattr(getattr(e, "diag", None), "message_primary", None) or str(e)
             if msg.startswith("GAMME_INCOMPLETE"):
-                raise ConflictError("Des étapes de gamme sont en attente de validation")
+                raise ConflictError("Des étapes de gamme sont en attente de validation") from e
             raise_db_error(e, "ajout du log de statut")
         except Exception as e:
             conn.rollback()

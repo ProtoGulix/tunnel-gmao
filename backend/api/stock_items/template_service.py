@@ -126,8 +126,10 @@ class TemplateService:
             elif field.field_type == 'number':
                 try:
                     number_val = float(value)
-                except (TypeError, ValueError):
-                    raise ValidationError(f"Champ {key}: '{value}' n'est pas un nombre valide")
+                except (TypeError, ValueError) as e:
+                    raise ValidationError(
+                        f"Champ {key}: '{value}' n'est pas un nombre valide"
+                    ) from e
                 validated_chars.append(
                     CharacteristicValue(
                         field_id=field.id,

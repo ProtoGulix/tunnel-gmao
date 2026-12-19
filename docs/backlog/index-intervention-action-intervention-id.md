@@ -1,4 +1,4 @@
-# Index sur intervention_action.intervention_id
+# TRAITÉ (2026-12-19, INS-01) : Index sur intervention_action.intervention_id
 
 Constaté le 2026-11-27 (revue du chantier ACD) : aucun index sur
 `intervention_action.intervention_id`. La dernière activité d'une intervention
@@ -7,3 +7,5 @@ Constaté le 2026-11-27 (revue du chantier ACD) : aucun index sur
 interventions), NON VÉRIFIÉ en mesure. Changement de schéma : migration et accord de
 l'utilisateur. Variante : tri `last_activity_date` côté API pour la section « Sans action »
 de l'accueil direction, aujourd'hui triée par date de signalement avant plafond.
+
+Clos le 2026-12-19 : migration 0031, index `idx_intervention_action_intervention_id`.

@@ -1,5 +1,5 @@
 import logging
-from datetime import date, datetime
+from datetime import date
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
@@ -15,6 +15,7 @@ from api.intervention_actions.validators import (
 )
 from api.intervention_tasks.validators import ensure_can_skip
 from api.interventions.validators import is_intervention_locked
+from api.utils.clock import now_utc
 from api.utils.sanitizer import strip_html
 
 logger = logging.getLogger(__name__)
@@ -683,7 +684,7 @@ class InterventionActionRepository:
         try:
             cur = conn.cursor()
             action_id = str(uuid4())
-            now = datetime.now()
+            now = now_utc()
             created_at = validated_data.get('created_at', now)
 
             validated_data.pop('task_id', None)
@@ -908,7 +909,7 @@ class InterventionActionRepository:
                 set_clauses = [f"{field} = %s" for field in params_updates]
                 params = list(params_updates.values())
                 set_clauses.append("updated_at = %s")
-                params.append(datetime.now())
+                params.append(now_utc())
                 params.append(action_id)
 
                 cur.execute(

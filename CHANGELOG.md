@@ -13,7 +13,16 @@ mobile/CHANGELOG.md.
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
 - Icônes de titre, compteurs et quantités en gris ; jour courant du planning à la couleur principale.
 
+### Sécurité
+- Export CSV d'une commande fournisseur : nom de fichier assaini.
+- Mobile : plus aucune police chargée depuis Google.
+- Installation : base de données sans privilèges inutiles, API en système de fichiers en lecture seule.
+- Installation : le mot de passe du premier administrateur est choisi pendant `install.sh` et n'apparaît plus dans les journaux.
+
 ### [interne]
+- Migration 0031 : index sur `intervention_action.intervention_id`.
+- Date du jour de l'API en UTC, comme la base ; conversion des décimaux unique.
+- Exceptions chaînées (`raise … from e`), règle ruff B904 réactivée.
 - Dépendances mises à jour sans changement majeur : PyJWT 2.15.1, Pillow 12.3.0, python-dotenv 1.2.4, psycopg2-binary 2.9.13, FastAPI 0.109.1, `npm audit fix` du web et du mobile (spike 0006).
 
 ## [5.17.0] — 2026-12-19

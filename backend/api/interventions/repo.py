@@ -25,6 +25,7 @@ from api.interventions.validators import is_intervention_locked, is_reopening
 from api.jobs.repo import LAST_ACTIVITY_SQL, OPEN_INTERVENTION_SQL
 from api.preventive_occurrences.cascade import attach_occurrence
 from api.settings import settings
+from api.utils.clock import today_utc
 from api.utils.search import build_search_clause
 from api.utils.status_log import skip_request_status_log
 
@@ -130,7 +131,7 @@ class InterventionRepository:
         if not idle:
             return
         where_clauses.append(f"{OPEN_INTERVENTION_SQL} AND {LAST_ACTIVITY_SQL} <= %s")
-        params.append(date.today() - timedelta(days=settings.REMINDER_INTERVAL_DAYS))
+        params.append(today_utc() - timedelta(days=settings.REMINDER_INTERVAL_DAYS))
 
     @staticmethod
     def _set_inactivity(row: Dict[str, Any]) -> None:
@@ -140,7 +141,7 @@ class InterventionRepository:
             row['last_activity_date'] = None
             row['days_without_action'] = None
         else:
-            row['days_without_action'] = (date.today() - last).days
+            row['days_without_action'] = (today_utc() - last).days
 
     def get_all(
         self,
@@ -457,7 +458,7 @@ class InterventionRepository:
                 # Champs de planification — toujours présents quelle que soit include_stats
                 next_due_date = row_dict.pop('next_due_date', None)
                 row_dict['next_due_date'] = next_due_date
-                row_dict['overdue'] = next_due_date is not None and next_due_date < date.today()
+                row_dict['overdue'] = next_due_date is not None and next_due_date < today_utc()
 
                 # Construire l'objet request depuis les colonnes préfixées req_
                 req_id = row_dict.pop('req_id', None)
@@ -918,7 +919,7 @@ class InterventionRepository:
                 str(data['tech_id']) if data.get('tech_id') else None,
                 data.get('status_actual', 'ouvert'),
                 False,
-                data.get('reported_date') or date.today(),
+                data.get('reported_date') or today_utc(),
                 plan_id,
             ),
         )

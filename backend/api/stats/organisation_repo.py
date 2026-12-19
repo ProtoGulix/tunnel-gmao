@@ -12,6 +12,7 @@ from api.db import get_connection, release_connection
 from api.equipements.validators import month_keys
 from api.errors.exceptions import raise_db_error
 from api.stats.trends import compute_trends, compute_waiting_trend
+from api.utils.clock import today_utc
 
 # Types d'intervention comptés séparément ; tout le reste tombe dans « other ».
 HOUR_TYPES = ("CUR", "PRE", "PRO")
@@ -253,7 +254,7 @@ class OrganisationRepository:
 
     def get_organisation(self, start: date, end: date, today: Optional[date] = None):
         """Indicateurs d'organisation de la période [start, end] (lecture seule)."""
-        today = today or date.today()
+        today = today or today_utc()
         months = {k: _empty_month(k) for k in month_keys(start, end)}
         conn = None
         try:

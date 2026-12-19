@@ -4,7 +4,7 @@
 // d'environnement temporaire), prend les captures listées dans captures.json avec Chromium,
 // les encode en WebP dans le navigateur (aucun outil d'image), puis supprime tout.
 // Le compte administrateur n'existe que sur cette instance jetable : son mot de passe, aléatoire,
-// est lu dans les journaux de son API (jamais celui de la démonstration publique).
+// est écrit dans son fichier d'environnement (jamais celui de la démonstration publique).
 // Garde-fous : refuse le projet « tunnel-demo » (démonstration publique), « tunnel » (base de
 // dev) et les ports 8080 et 8090. Aucune commande Docker sans -p sur le projet jetable.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -71,6 +71,7 @@ function writeEnvFile(dir, port, password) {
     DB_APP_PASSWORD: randomToken(32),
     JWT_SECRET_KEY: randomToken(64),
     ADMIN_EMAIL,
+    ADMIN_INITIAL_PASSWORD: randomToken(24),
     DEMO_PASSWORD: password,
     HTTP_PORT: String(port),
     PUBLIC_URL: `http://localhost:${port}`,
@@ -107,11 +108,10 @@ async function waitHealthy(baseUrl) {
   throw new Error("la démonstration jetable ne répond pas sur /api/health");
 }
 
-// Mot de passe du premier administrateur, affiché une fois par l'API à son démarrage.
-function readAdminPassword(envFile, password) {
-  const logs = compose(envFile, password, ["logs", "--no-color", "api"], { maxBuffer: 64 * 1024 * 1024 });
-  const match = /mot de passe\s*:\s*(\S+)/.exec(`${logs.stdout}${logs.stderr}`);
-  if (!match) throw new Error("mot de passe administrateur introuvable dans les journaux de l'API");
+// Mot de passe du premier administrateur, posé dans le fichier d'environnement jetable.
+function readAdminPassword(envFile) {
+  const match = /^ADMIN_INITIAL_PASSWORD=(\S+)$/m.exec(readFileSync(envFile, "utf8"));
+  if (!match) throw new Error("ADMIN_INITIAL_PASSWORD absent du fichier d'environnement");
   return match[1];
 }
 
@@ -276,7 +276,7 @@ async function takeCaptures(demo, entries) {
       if (!(entry.compte in ACCOUNTS)) throw new Error(`compte inconnu : ${entry.compte}`);
       if (!sessions.has(key)) {
         const secret = entry.compte === "admin"
-          ? (adminPassword ??= readAdminPassword(demo.envFile, demo.password))
+          ? (adminPassword ??= readAdminPassword(demo.envFile))
           : demo.password;
         sessions.set(key, await login(browser, baseUrl, entry.compte, entry.app, secret));
       }

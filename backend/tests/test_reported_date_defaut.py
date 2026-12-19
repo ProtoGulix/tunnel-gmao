@@ -9,6 +9,7 @@ from api.interventions import repo as interventions_repo
 from api.interventions import routes as interventions_routes
 from api.interventions.repo import InterventionRepository
 from api.interventions.validators import InterventionValidator
+from api.utils.clock import today_utc
 from tests.helpers import make_client
 
 INTERVENTION_ID = "22222222-2222-2222-2222-222222222222"
@@ -81,10 +82,10 @@ def _date(params):
 @pytest.mark.parametrize("creer", [_creer_direct, _creer_depuis_demande])
 class TestCreation:
     def test_sans_date_prend_le_jour(self, monkeypatch, creer):
-        assert _date(creer(monkeypatch, {})) == date.today()
+        assert _date(creer(monkeypatch, {})) == today_utc()
 
     def test_date_nulle_prend_le_jour(self, monkeypatch, creer):
-        assert _date(creer(monkeypatch, {"reported_date": None})) == date.today()
+        assert _date(creer(monkeypatch, {"reported_date": None})) == today_utc()
 
     def test_date_fournie_conservee(self, monkeypatch, creer):
         assert _date(creer(monkeypatch, {"reported_date": "2026-01-13"})) == "2026-01-13"

@@ -1,7 +1,6 @@
 import hashlib
 import logging
 import math
-from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
@@ -11,6 +10,7 @@ from api.errors.exceptions import ConflictError, NotFoundError, ValidationError,
 from api.intervention_tasks.schemas import InterventionTaskIn, InterventionTaskPatch
 from api.intervention_tasks.validators import is_task_reopening, task_delete_blocker
 from api.interventions.validators import is_intervention_locked
+from api.utils.clock import now_utc
 from api.utils.search import build_search_clause
 
 logger = logging.getLogger(__name__)
@@ -770,7 +770,7 @@ class InterventionTaskRepository:
                 "counters": counters,
                 "options": options,
                 "meta": {
-                    "generated_at": datetime.now(),
+                    "generated_at": now_utc(),
                     "etag": hashlib.md5(etag_payload.encode()).hexdigest(),
                 },
                 "errors": None,
