@@ -17,7 +17,7 @@ mobile/CHANGELOG.md.
 - Export CSV d'une commande fournisseur : nom de fichier assaini.
 - Mobile : plus aucune police chargée depuis Google.
 - Installation : base de données sans privilèges inutiles, API en système de fichiers en lecture seule.
-- Installation : le mot de passe du premier administrateur est écrit dans `deploy/.env` (`ADMIN_INITIAL_PASSWORD`) au lieu des journaux.
+- Installation : le mot de passe du premier administrateur est choisi pendant `install.sh` et n'apparaît plus dans les journaux.
 
 ### [interne]
 - Migration 0031 : index sur `intervention_action.intervention_id`.

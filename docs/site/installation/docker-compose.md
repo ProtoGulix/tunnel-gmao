@@ -20,7 +20,7 @@ docker compose up -d --build
 1. `git clone` télécharge Tunnel.
 2. `install.sh` prépare le fichier `deploy/.env`. Il y met des mots de passe de base et une
    clé de signature tirés au hasard, ainsi que le courriel du premier administrateur. Si
-   vous ne donnez pas de courriel, le script le demande.
+   vous ne donnez pas de courriel, le script le demande, puis il demande son mot de passe.
 3. `docker compose up -d --build` construit et démarre les services. La première
    construction prend quelques minutes.
 
@@ -40,15 +40,18 @@ la section suivante.
 
 ## Premier administrateur
 
-Au premier démarrage, Tunnel crée le compte de l'adresse `ADMIN_EMAIL` avec le mot de passe
-`ADMIN_INITIAL_PASSWORD`, tiré au hasard par `install.sh` et écrit dans `deploy/.env` :
+`install.sh` demande le mot de passe du premier administrateur (deux fois, 12 caractères
+au moins). Au premier démarrage, Tunnel crée le compte de l'adresse `ADMIN_EMAIL` avec ce
+mot de passe ; il n'apparaît jamais dans les journaux.
+
+Lancé sans terminal, `install.sh` prend la variable `ADMIN_PASSWORD`, ou tire un mot de
+passe au hasard, à lire dans `.env` :
 
 ```sh
 grep ADMIN_INITIAL_PASSWORD .env
 ```
 
-Connectez-vous avec ce courriel et ce mot de passe, puis changez le mot de passe : la
-valeur de `.env` ne sert plus ensuite.
+Après le premier démarrage, la ligne `ADMIN_INITIAL_PASSWORD` peut être retirée de `.env`.
 
 Une installation antérieure, sans cette ligne dans `.env`, affiche le mot de passe une seule
 fois dans les journaux de l'API (`docker compose logs api`).

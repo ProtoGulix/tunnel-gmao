@@ -11,7 +11,7 @@
 - [x] Nom du CSV fournisseur assaini et entre guillemets : test_safe_filename.py
 - [x] `db` : no-new-privileges, cap_drop ALL et les cinq capacités de l'entrypoint ; `api` : read_only, tmpfs /tmp
 - [x] Polices Google retirées du mobile (Inter chargée, jamais utilisée) et de la CSP
-- [x] Mot de passe du premier admin hors des journaux : `ADMIN_INITIAL_PASSWORD` tiré par install.sh dans deploy/.env, jamais affiché (option proposée le 2026-12-19, sans objection) ; repli sur l'ancien affichage sans la variable ; test_bootstrap_mot_de_passe.py, tests d'intégration connectés avec la variable
+- [x] Mot de passe du premier admin hors des journaux : mot de passe saisi par l'admin pendant install.sh (demande de l'utilisateur du 2026-12-19), à défaut `ADMIN_PASSWORD` ou tiré au hasard, rangé dans deploy/.env (`ADMIN_INITIAL_PASSWORD`, entre apostrophes), jamais affiché ; repli sur l'ancien affichage sans la variable ; test_bootstrap_mot_de_passe.py, tests d'intégration connectés avec la variable
 
 ## Compte rendu final
 
