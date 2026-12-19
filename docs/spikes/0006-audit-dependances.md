@@ -28,7 +28,7 @@ Par ordre de priorité :
    envoyés : import CSV des demandes d'achat, utilisateur connecté). Le plus utile. Risque :
    deux ans d'écart, changements de comportement (middlewares, réponses d'erreur, lifespan).
    Tests d'intégration à l'appui, pas de réécriture attendue.
-2. **WeasyPrint 66 → 70.** 4 avis (contournement de la protection SSRF de `url_fetcher`,
+2. **Fait (INS-06)** : WeasyPrint 70.0, fiche PDF identique au pixel. Proposition initiale : **WeasyPrint 66 → 70.** 4 avis (contournement de la protection SSRF de `url_fetcher`,
    injection CSS). Les fiches PDF sont rendues depuis nos gabarits, avec des textes saisis
    par les utilisateurs : exposition modérée. Contrôle visuel des PDF nécessaire.
 3. **Pillow 12 → 13.** ~20 avis de plus ; exposition faible (aucune image envoyée par un
