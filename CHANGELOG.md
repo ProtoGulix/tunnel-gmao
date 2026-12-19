@@ -6,6 +6,13 @@ une section `### [interne] ...` n'est pas affichée aux utilisateurs. Les histor
 des versions 1 à 4 restent dans backend/CHANGELOG.md, web/CHANGELOG.md et
 mobile/CHANGELOG.md.
 
+## Non publié
+
+### Modifié
+- Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
+- Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
+- Icônes de titre, compteurs et quantités en gris ; jour courant du planning à la couleur principale.
+
 ## [5.17.0] — 2026-12-19
 
 ### Modifié

@@ -37,8 +37,8 @@ export default function OccurrencesSummary({ summary }) {
         {summary.next_scheduled && (
           <Card style={{ padding: 'var(--space-3)', textAlign: 'center' }}>
             <Flex direction="column" align="center" gap="1">
-              <CalendarClock size={16} color="var(--blue-9)" />
-              <Text size="2" weight="bold" color="blue">{formatDate(summary.next_scheduled)}</Text>
+              <CalendarClock size={16} color="var(--gray-9)" />
+              <Text size="2" weight="bold">{formatDate(summary.next_scheduled)}</Text>
               <Text size="1" color="gray">Prochaine</Text>
             </Flex>
           </Card>

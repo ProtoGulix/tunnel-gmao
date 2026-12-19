@@ -12,7 +12,7 @@ import Pagination from '@/components/ui/Pagination';
 import { useEquipementActivity, ACTIVITY_PAGE_SIZE_OPTIONS } from '@/hooks/equipements/useEquipementActivity';
 import { entityCodeUrl } from '@/components/shared/entityCodeUrl';
 import { Section, formatDate, linkStyle } from '@/components/equipements/EquipementDetailSections';
-import { STATUS_CONFIG, PRIORITY_BADGE_COLORS } from '@/config/interventionTypes';
+import { STATUS_CONFIG, PRIORITY_CONFIG, PRIORITY_BADGE_COLORS } from '@/config/interventionTypes';
 
 function RowLink({ to, children }) {
   return (
@@ -28,6 +28,8 @@ function RowLink({ to, children }) {
   );
 }
 RowLink.propTypes = { to: PropTypes.string.isRequired, children: PropTypes.node };
+
+const priorityVariant = (priority) => PRIORITY_CONFIG[priority]?.variant ?? 'soft';
 
 const ellipsis = { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 
@@ -114,7 +116,7 @@ export function InterventionsBlock({ list }) {
             <Badge variant="solid" color="blue" size="1" style={{ fontFamily: 'monospace', flexShrink: 0 }}>{inter.code}</Badge>
             <Text size="2" style={ellipsis}>{inter.title || 'Sans titre'}</Text>
             {inter.priority && (
-              <Badge variant="soft" size="1" color={PRIORITY_BADGE_COLORS[inter.priority] ?? 'gray'} style={{ flexShrink: 0 }}>
+              <Badge variant={priorityVariant(inter.priority)} size="1" color={PRIORITY_BADGE_COLORS[inter.priority] ?? 'gray'} style={{ flexShrink: 0 }}>
                 {inter.priority}
               </Badge>
             )}

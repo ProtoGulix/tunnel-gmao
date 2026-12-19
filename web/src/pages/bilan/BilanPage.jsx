@@ -30,7 +30,7 @@ export default function BilanPage() {
         title="Bilan du service" subtitle="État du service, audit des décisions et qualité des données"
         icon={Activity} actions={actions}
       />
-      <Container size="4">
+      <Container size="4" px="5">
         <Tabs.Root value={tab} onValueChange={setTab}>
           <Tabs.List mb="3">
             <Tabs.Trigger value="service">État</Tabs.Trigger>

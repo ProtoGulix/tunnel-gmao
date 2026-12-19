@@ -34,9 +34,9 @@ function OrderSummaryHeaderCell({ order, total, selectedCount, maxDelay, onRemov
     <Table.ColumnHeaderCell style={{ ...STICKY_ROW1, ...ORDER_COLUMN_STYLE, verticalAlign: 'top' }}>
       <Box style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 6 }}>
         <Flex align="center" gap="1" style={{ overflow: 'hidden', minWidth: 0 }}>
-          <Building2 size={15} color="var(--blue-9)" style={{ flexShrink: 0 }} />
+          <Building2 size={15} color="var(--gray-9)" style={{ flexShrink: 0 }} />
           <Text
-            size="3" weight="bold" color="blue"
+            size="3" weight="bold"
             style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '0.02em' }}
             title={supplierName}
           >

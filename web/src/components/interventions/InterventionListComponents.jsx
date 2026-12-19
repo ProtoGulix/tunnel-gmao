@@ -93,7 +93,7 @@ export function InterventionRow({ intervention, onClick, age }) {
 
         {/* Info */}
         <Flex gap="2" align="center" style={{ minWidth: '140px' }}>
-          <Badge color={priorityConfig.color} variant="soft">
+          <Badge color={priorityConfig.color} variant={priorityConfig.variant}>
             {intervention.priority || 'normal'}
           </Badge>
           <Badge color={statusConfig.color} variant="soft">

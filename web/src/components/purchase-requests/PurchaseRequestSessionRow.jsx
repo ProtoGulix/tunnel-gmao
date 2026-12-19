@@ -35,11 +35,11 @@ export default function PurchaseRequestSessionRow({ item, onDeleted }) {
       gap="2" px="3" py="2" align="center"
       style={{ borderTop: '1px solid var(--gray-3)', animation: 'fadeIn 0.25s ease-out' }}
     >
-      <ShoppingCart size={13} color="var(--blue-9)" style={{ flexShrink: 0 }} />
+      <ShoppingCart size={13} color="var(--gray-9)" style={{ flexShrink: 0 }} />
       <Text size="1" style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {item.item_label}
       </Text>
-      <Badge size="1" variant="soft" color="blue" style={{ flexShrink: 0 }}>
+      <Badge size="1" variant="soft" color="gray" style={{ flexShrink: 0 }}>
         {item.quantity} {item.unit}
       </Badge>
       <Badge size="1" variant="soft" color={urgencyCfg.color} style={{ flexShrink: 0 }}>

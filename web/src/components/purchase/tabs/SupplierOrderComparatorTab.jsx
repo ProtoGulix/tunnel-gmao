@@ -67,7 +67,7 @@ export default function SupplierOrderComparatorTab() {
   return (
     <Box pt="3">
       <Flex align="center" gap="2" mb="3">
-        <Scale size={16} color="var(--blue-9)" />
+        <Scale size={16} color="var(--gray-9)" />
         <Text size="3" weight="bold">Comparateur de paniers</Text>
       </Flex>
 

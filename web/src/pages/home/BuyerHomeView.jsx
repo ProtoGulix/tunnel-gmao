@@ -105,7 +105,7 @@ export default function BuyerHomeView() {
         title="Achats"
         subtitle="Demandes d'achat par statut"
       />
-      <Container size="4">
+      <Container size="4" px="5">
         {GROUP_ORDER.filter((key) => grouped.has(key)).map((key) => {
           const groupItems = grouped.get(key);
           return (

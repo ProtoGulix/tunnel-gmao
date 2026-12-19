@@ -16,7 +16,7 @@ export default function SupplierOrderHeader({ detail, statusInfo, transitions, s
     <Flex align="center" justify="between" gap="2">
       <Flex direction="column" gap="1">
         <Flex align="center" gap="2">
-          <Building2 size={16} color="var(--blue-9)" />
+          <Building2 size={16} color="var(--gray-9)" />
           <Text size="3" weight="bold">{detail.supplier?.name || '—'}</Text>
           <HexBadge color={statusInfo.color} label={statusInfo.label} fallbackColor={statusInfo.color || 'gray'} />
         </Flex>

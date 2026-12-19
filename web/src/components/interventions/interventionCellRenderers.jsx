@@ -80,7 +80,7 @@ export function renderActionnableCell(interv, column) {
   const responsableInitiales = (interv.techInitials || '—').toUpperCase();
   const typeLabel = interv.type?.toUpperCase() || 'CUR';
   const priorityLower = interv.priority?.toLowerCase() || 'normal';
-  const priorityVariant = priorityLower === 'important' ? 'solid' : 'soft';
+  const priorityVariant = priorityLower === 'important' ? 'solid' : (PRIORITY_CONFIG[priorityLower]?.variant ?? 'soft');
 
   switch (column.key) {
     case 'code':

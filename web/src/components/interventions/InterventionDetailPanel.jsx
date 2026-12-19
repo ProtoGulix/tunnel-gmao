@@ -216,7 +216,7 @@ export default function InterventionDetailPanel({ id, onDeleted, onRefreshList }
                 <Icon size={16} />
                 <Text>{tab.label}</Text>
                 {badgeValue !== null && badgeValue > 0 && (
-                  <Badge color="blue" variant="soft" size="1">{badgeValue}</Badge>
+                  <Badge color="gray" variant="soft" size="1">{badgeValue}</Badge>
                 )}
               </Flex>
             </Tabs.Trigger>

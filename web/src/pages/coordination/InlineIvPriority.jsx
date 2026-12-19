@@ -33,7 +33,7 @@ export default function InlineIvPriority({ ivId, priority, onSaved }) {
   }
 
   return (
-    <Badge size="1" color={cfg.color} variant="soft"
+    <Badge size="1" color={cfg.color} variant={cfg.variant ?? 'soft'}
       style={{ flexShrink: 0, cursor: 'pointer', opacity: saving ? 0.5 : 1 }}
       onClick={() => { if (!saving) setEditing(true); }}
     >

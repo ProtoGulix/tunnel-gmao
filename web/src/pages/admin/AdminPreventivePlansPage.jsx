@@ -16,7 +16,7 @@ export default function AdminPreventivePlansPage() {
         subtitle="Définition et configuration des plans de maintenance préventive"
         icon={ClipboardCheck}
       />
-      <Container size="4">
+      <Container size="4" px="5">
         <PreventivePlansTab />
       </Container>
     </>

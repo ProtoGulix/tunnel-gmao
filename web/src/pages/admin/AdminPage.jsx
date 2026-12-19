@@ -33,7 +33,7 @@ export default function AdminPage() {
         subtitle="Utilisateurs, rôles, référentiel, sécurité et audit"
       />
 
-      <Container size="4">
+      <Container size="4" px="5">
       <Tabs.Root value={activeTab} onValueChange={setActiveTab}>
         <Tabs.List style={{ borderBottom: '1px solid var(--gray-6)' }}>
           <Tabs.Trigger value="users">

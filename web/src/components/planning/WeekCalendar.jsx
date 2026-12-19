@@ -297,13 +297,13 @@ export function DayColumn({ dateStr, actions, isToday, onAddAction, onAddPurchas
       <Text
         size="3"
         weight="bold"
-        style={{ display: 'block', textTransform: 'capitalize', color: isToday ? 'var(--blue-11)' : 'var(--gray-11)', marginBottom: 4 }}
+        style={{ display: 'block', textTransform: 'capitalize', color: isToday ? 'var(--accent-11)' : 'var(--gray-11)', marginBottom: 4 }}
       >
         {isWeekend ? formatDayHeaderShort(dateStr) : formatDayHeader(dateStr)}
       </Text>
 
       {/* Séparateur */}
-      <Box mb="2" style={{ borderBottom: `2px solid ${isToday ? 'var(--blue-8)' : 'var(--gray-5)'}` }} />
+      <Box mb="2" style={{ borderBottom: `2px solid ${isToday ? 'var(--accent-8)' : 'var(--gray-5)'}` }} />
 
       {/* Bouton ajout — masqué Sam/Dim */}
       {!isWeekend && (

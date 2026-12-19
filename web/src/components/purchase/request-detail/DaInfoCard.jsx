@@ -28,7 +28,7 @@ export default function DaInfoCard({ item, urgency, statusColor, statusLabel }) 
   const approver = resolveApprover(item);
   return (
     <Card size="2" variant="surface" style={{ overflow: 'hidden' }}>
-      <CardHeader icon={ShoppingCart} title="Demande d'achat" color="var(--blue-9)" />
+      <CardHeader icon={ShoppingCart} title="Demande d'achat" />
       <Flex direction="column" gap="1">
         <Flex gap="1" wrap="wrap" mb="1">
           <HexBadge color={statusColor} label={statusLabel} />
