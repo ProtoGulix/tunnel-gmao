@@ -34,6 +34,10 @@ def title_from_description(description: Optional[str]) -> Optional[str]:
 # Décision d'audit (decision_types) d'une réouverture (ADR 0028)
 REOPEN_DECISION = "intervention_reopened"
 
+# Passage en attente production : motif de décision `intervention_awaiting_production`
+PRODUCTION_WAIT_STATUS = "attente_prod"
+PRODUCTION_WAIT_DECISION = "intervention_awaiting_production"
+
 
 def is_intervention_locked(status_actual: Optional[str]) -> bool:
     """Vrai si l'intervention est fermée : plus aucune écriture sur elle ni ses actions/tâches.
@@ -52,21 +56,22 @@ def is_reopening(current_status: Optional[str], new_status: Optional[str]) -> bo
     )
 
 
-def ensure_reopen_reason(
+def _ensure_explicit_reason(
+    decision: str,
     reason_code: Optional[str],
     reason_text: Optional[str],
     reasons: List[Dict[str, Any]],
+    purpose: str,
 ) -> None:
-    """Vérifie le motif explicite d'une réouverture (ADR 0028, même mécanisme que ADR 0016).
+    """Exige un motif choisi par l'utilisateur pour la décision `decision`.
 
-    Rouvrir n'est jamais routinier : sans motif choisi par l'utilisateur (ROUTINE injecté
-    par le middleware, motif auto ou system), on répond la demande de motif standard.
-    `reasons` = motifs actifs de l'entité intervention ; seuls ceux dont decision_types
-    contient `intervention_reopened` sont proposés et acceptés.
+    Sans motif explicite (ROUTINE injecté par le middleware, motif auto ou system), on répond
+    la demande de motif standard avec les seuls motifs de la décision. `reasons` = motifs
+    actifs de l'entité intervention.
     """
     from api.utils.audit import build_picker_reasons
 
-    proposed = [r for r in reasons if REOPEN_DECISION in (r.get("decision_types") or [])]
+    proposed = [r for r in reasons if decision in (r.get("decision_types") or [])]
     reason = {r["code"]: r for r in reasons}.get(reason_code or "")
     if reason is None:
         raise ValidationError(f"Motif '{reason_code}' non applicable à une intervention")
@@ -80,9 +85,41 @@ def ensure_reopen_reason(
             ).model_dump()
         )
     if reason not in proposed:
-        raise ValidationError(f"Motif '{reason_code}' non applicable à une réouverture")
+        raise ValidationError(f"Motif '{reason_code}' non applicable à {purpose}")
     if reason_code == "OTHER" and not (reason_text or "").strip():
         raise ValidationError("reason_text obligatoire quand reason_code = OTHER")
+
+
+def ensure_reopen_reason(
+    reason_code: Optional[str],
+    reason_text: Optional[str],
+    reasons: List[Dict[str, Any]],
+) -> None:
+    """Motif explicite d'une réouverture (ADR 0028, même mécanisme que ADR 0016)."""
+    _ensure_explicit_reason(REOPEN_DECISION, reason_code, reason_text, reasons, "une réouverture")
+
+
+def is_entering_production_wait(current_status: Optional[str], new_status: Optional[str]) -> bool:
+    """Vrai si le statut passe à « attente production » depuis un autre statut."""
+    return new_status == PRODUCTION_WAIT_STATUS and current_status != PRODUCTION_WAIT_STATUS
+
+
+def ensure_production_wait_reason(
+    reason_code: Optional[str],
+    reason_text: Optional[str],
+    reasons: List[Dict[str, Any]],
+) -> str:
+    """Motif explicite du passage en attente production ; renvoie la note du journal.
+
+    Même mécanisme que la réouverture. La note (libellé du motif, suivi du texte pour OTHER)
+    est celle que lit la carte « À voir avec la production » (ADR 0047).
+    """
+    _ensure_explicit_reason(
+        PRODUCTION_WAIT_DECISION, reason_code, reason_text, reasons, "une attente production"
+    )
+    label = {r["code"]: r for r in reasons}[reason_code]["label"]
+    text = (reason_text or "").strip()
+    return f"{label} : {text}" if text else label
 
 
 class InterventionValidator:

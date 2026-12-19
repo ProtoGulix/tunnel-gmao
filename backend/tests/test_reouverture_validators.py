@@ -3,7 +3,12 @@
 import pytest
 
 from api.errors.exceptions import AuditReasonRequiredError, ValidationError
-from api.interventions.validators import ensure_reopen_reason, is_reopening
+from api.interventions.validators import (
+    ensure_production_wait_reason,
+    ensure_reopen_reason,
+    is_entering_production_wait,
+    is_reopening,
+)
 
 MOTIFS = [
     {"code": "ROUTINE", "label": "Routine", "category": "auto", "decision_types": None},
@@ -70,3 +75,62 @@ def test_autre_exige_un_texte():
 
 def test_motif_de_reouverture_accepte():
     ensure_reopen_reason("INTERVENTION_REWORK", None, MOTIFS)
+
+
+# Passage en attente production : même mécanisme, décision propre
+ATTENTE = [
+    {"code": "ROUTINE", "label": "Routine", "category": "auto", "decision_types": None},
+    {
+        "code": "PRODUCTION_ACCESS_DENIED",
+        "label": "Accès refusé",
+        "category": "user",
+        "decision_types": ["intervention_awaiting_production"],
+    },
+    {
+        "code": "OTHER",
+        "label": "Autre",
+        "category": "user",
+        "decision_types": ["intervention_awaiting_production"],
+    },
+    {
+        "code": "INTERVENTION_REWORK",
+        "label": "Travail à reprendre",
+        "category": "user",
+        "decision_types": ["intervention_reopened"],
+    },
+]
+
+
+@pytest.mark.parametrize(
+    ("actuel", "nouveau", "attendu"),
+    [
+        ("ouvert", "attente_prod", True),
+        ("attente_prod", "attente_prod", False),
+        ("ouvert", "attente_pieces", False),
+        ("ouvert", None, False),
+    ],
+)
+def test_entree_en_attente_production(actuel, nouveau, attendu):
+    assert is_entering_production_wait(actuel, nouveau) is attendu
+
+
+def test_attente_production_sans_motif_explicite_redemande_les_motifs():
+    with pytest.raises(AuditReasonRequiredError) as erreur:
+        ensure_production_wait_reason("ROUTINE", None, ATTENTE)
+    proposes = {r["code"] for r in erreur.value.audit["reasons"]}
+    assert proposes == {"PRODUCTION_ACCESS_DENIED", "OTHER"}
+
+
+def test_attente_production_refuse_le_motif_d_une_autre_decision():
+    with pytest.raises(ValidationError):
+        ensure_production_wait_reason("INTERVENTION_REWORK", None, ATTENTE)
+
+
+def test_attente_production_note_du_journal():
+    assert (
+        ensure_production_wait_reason("PRODUCTION_ACCESS_DENIED", None, ATTENTE) == "Accès refusé"
+    )
+    note = ensure_production_wait_reason("OTHER", " Grève ", ATTENTE)
+    assert note == "Autre : Grève"
+    with pytest.raises(ValidationError):
+        ensure_production_wait_reason("OTHER", " ", ATTENTE)

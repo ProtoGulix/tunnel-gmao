@@ -97,7 +97,7 @@ class TestMiseAJour:
         recus = []
 
         class _FauxRepo:
-            def update(self, intervention_id, data):
+            def update(self, intervention_id, data, status_note=None):
                 recus.append(data)
                 return {"id": intervention_id}
 

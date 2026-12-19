@@ -1144,8 +1144,13 @@ class InterventionRepository:
                     (str(occ_plan_id), intervention_id),
                 )
 
-    def update(self, intervention_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
-        """Met à jour une intervention existante"""
+    def update(
+        self, intervention_id: str, data: Dict[str, Any], status_note: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """Met à jour une intervention existante.
+
+        `status_note` : note du journal de statut écrit par le changement (motif d'attente).
+        """
         from api.interventions.validators import InterventionValidator
 
         # Avant toute lecture : un titre trop long est un 400, pas une erreur base
@@ -1182,7 +1187,7 @@ class InterventionRepository:
         # système (SYSTEM_CASCADE) est déposée ici, comme pour toute clôture (ADR 0027).
         reopening = is_reopening(existing.get('status_actual'), data.get('status_actual'))
         with self._watch_closure(intervention_id, data):
-            if not self._write_update(intervention_id, data, reopening):
+            if not self._write_update(intervention_id, data, reopening, status_note):
                 return self.get_by_id(intervention_id)
 
         result = self.get_by_id(intervention_id)
@@ -1207,7 +1212,11 @@ class InterventionRepository:
         return InterventionRequestRepository().watch_trigger_closure(intervention_id)
 
     def _write_update(
-        self, intervention_id: str, data: Dict[str, Any], reopening: bool = False
+        self,
+        intervention_id: str,
+        data: Dict[str, Any],
+        reopening: bool = False,
+        status_note: Optional[str] = None,
     ) -> bool:
         """Écrit les champs modifiables présents dans `data` ; faux si aucun n'est fourni.
 
@@ -1250,6 +1259,19 @@ class InterventionRepository:
             """
 
             cur.execute(query, params)
+            if status_note:
+                # Le déclencheur vient d'écrire la ligne du journal : on y pose le motif.
+                cur.execute(
+                    """
+                    UPDATE intervention_status_log SET notes = %s
+                    WHERE id = (
+                        SELECT id FROM intervention_status_log
+                        WHERE intervention_id = %s AND status_to = %s
+                        ORDER BY date DESC NULLS LAST, id LIMIT 1
+                    )
+                    """,
+                    (status_note, intervention_id, data['status_actual']),
+                )
             if reopening:
                 from api.intervention_requests.repo import InterventionRequestRepository
                 from api.preventive_occurrences.cascade import reopen_occurrences

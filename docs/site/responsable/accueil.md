@@ -65,7 +65,7 @@ clic ouvre l'intervention.
 - **À voir avec l'acheteur** : interventions en attente de pièces. Des pastilles disent où
   en sont les demandes d'achat (à qualifier, sans référence fournisseur…).
 - **À voir avec la production** : interventions en attente de la production. La pastille
-  reprend la note saisie au passage dans ce statut, ou « Aucun motif saisi ».
+  reprend le motif choisi au passage dans ce statut, ou « Aucun motif saisi » pour les passages antérieurs.
 
 ![Carte « À voir avec la production » : une intervention en attente, avec la note du passage](/captures/web-direction-accueil-blocages.webp)
 

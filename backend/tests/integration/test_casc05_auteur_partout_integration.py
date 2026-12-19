@@ -44,7 +44,7 @@ def test_journal_manuel_porte_l_auteur_du_jeton_et_garde_le_technicien_declare(
     intervention_id, _ = intervention_liee(client, admin, instance)
     autre = make_user("TECH").id
     statut = instance.sql(
-        "SELECT id FROM intervention_status_ref WHERE id NOT IN ('ouvert', 'ferme') LIMIT 1"
+        "SELECT id FROM intervention_status_ref WHERE id NOT IN ('ouvert', 'ferme', 'attente_prod') LIMIT 1"
     )[0][0]
 
     resp = client.post(

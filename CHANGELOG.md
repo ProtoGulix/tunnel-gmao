@@ -8,6 +8,9 @@ mobile/CHANGELOG.md.
 
 ## Non publié
 
+### Ajouté
+- Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
+
 ### Modifié
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.

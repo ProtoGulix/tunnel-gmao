@@ -4,10 +4,18 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from api.audits.declaration import audit
 from api.audits.events import record_audit_event
+from api.audits.middleware import REASON_CODE_ATTR, REASON_TEXT_ATTR
 from api.auth.permissions import require_authenticated
 from api.errors.exceptions import ValidationError
 from api.intervention_status_log.repo import InterventionStatusLogRepository
 from api.intervention_status_log.schemas import InterventionStatusLogIn, InterventionStatusLogOut
+from api.intervention_status_log.validators import InterventionStatusLogValidator
+from api.interventions.validators import (
+    PRODUCTION_WAIT_STATUS,
+    ensure_production_wait_reason,
+    is_entering_production_wait,
+)
+from api.utils.audit import list_entity_reasons
 
 router = APIRouter(
     prefix="/intervention-status-log",
@@ -51,10 +59,23 @@ def create_status_log(log: InterventionStatusLogIn, request: Request):
     - status_from doit correspondre au statut actuel de l'intervention (sauf si null)
     - Toutes les transitions sont autorisées, sauf la clôture ('ferme') : 400, elle passe par
       PUT /interventions/{id} (ADR 0027)
+    - Passer à `attente_prod` exige un motif explicite (décision `intervention_awaiting_production`),
+      repris en `notes` ; 400 « reason_code obligatoire » avec les motifs dans `audit`
     """
     repo = InterventionStatusLogRepository()
+    data = log.model_dump()
     try:
-        created = repo.add(log.model_dump())
+        if log.status_to == PRODUCTION_WAIT_STATUS:
+            current = InterventionStatusLogValidator.validate_intervention_exists(
+                str(log.intervention_id)
+            ).get("status_actual")
+            if is_entering_production_wait(current, log.status_to):
+                data["notes"] = ensure_production_wait_reason(
+                    getattr(request.state, REASON_CODE_ATTR, None),
+                    getattr(request.state, REASON_TEXT_ATTR, None),
+                    list_entity_reasons("intervention"),
+                )
+        created = repo.add(data)
     except ValueError as e:
         raise ValidationError(str(e)) from e
 
