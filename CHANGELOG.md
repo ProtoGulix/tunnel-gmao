@@ -13,6 +13,9 @@ mobile/CHANGELOG.md.
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
 - Icônes de titre, compteurs et quantités en gris ; jour courant du planning à la couleur principale.
 
+### [interne]
+- Dépendances mises à jour sans changement majeur : PyJWT 2.15.1, Pillow 12.3.0, python-dotenv 1.2.4, psycopg2-binary 2.9.13, FastAPI 0.109.1, `npm audit fix` du web et du mobile (spike 0006).
+
 ## [5.17.0] — 2026-12-19
 
 ### Modifié
