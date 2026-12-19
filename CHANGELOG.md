@@ -6,7 +6,7 @@ une section `### [interne] ...` n'est pas affichée aux utilisateurs. Les histor
 des versions 1 à 4 restent dans backend/CHANGELOG.md, web/CHANGELOG.md et
 mobile/CHANGELOG.md.
 
-## Non publié
+## [5.17.0] — 2026-12-19
 
 ### Modifié
 - Couleur principale de l'application : bleu industriel (boutons, onglets, sélection).
