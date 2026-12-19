@@ -77,7 +77,7 @@ export function TasksFilters({ status, setStatus, origin, setOrigin, assignee, s
   return (
     <Flex gap="2" align="center">
       <Select.Root value={status || '__all__'} onValueChange={(value) => setStatus(value === '__all__' ? '' : value)}>
-        <Select.Trigger placeholder="Tous les statuts" variant={status ? 'soft' : 'surface'} color={status ? 'blue' : undefined} />
+        <Select.Trigger placeholder="Tous les statuts" variant={status ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value="__all__">Tous les statuts</Select.Item>
           <Select.Item value="todo">À faire</Select.Item>
@@ -88,7 +88,7 @@ export function TasksFilters({ status, setStatus, origin, setOrigin, assignee, s
       </Select.Root>
 
       <Select.Root value={origin || '__all__'} onValueChange={(value) => setOrigin(value === '__all__' ? '' : value)}>
-        <Select.Trigger placeholder="Toutes origines" variant={origin ? 'soft' : 'surface'} color={origin ? 'blue' : undefined} />
+        <Select.Trigger placeholder="Toutes origines" variant={origin ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value="__all__">Toutes origines</Select.Item>
           <Select.Item value="plan">Gamme</Select.Item>
@@ -98,7 +98,7 @@ export function TasksFilters({ status, setStatus, origin, setOrigin, assignee, s
       </Select.Root>
 
       <Select.Root value={assignee || '__all__'} onValueChange={(value) => setAssignee(value === '__all__' ? '' : value)}>
-        <Select.Trigger placeholder="Tous techniciens" variant={assignee ? 'soft' : 'surface'} color={assignee ? 'blue' : undefined} />
+        <Select.Trigger placeholder="Tous techniciens" variant={assignee ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value="__all__">Tous techniciens</Select.Item>
           {assigneeOptions.map((option) => (

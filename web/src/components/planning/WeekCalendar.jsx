@@ -307,7 +307,7 @@ export function DayColumn({ dateStr, actions, isToday, onAddAction, onAddPurchas
 
       {/* Bouton ajout — masqué Sam/Dim */}
       {!isWeekend && (
-        <Button size="2" variant="soft" color="blue" mb="3" style={{ width: '100%' }} onClick={() => onAddAction(dateStr)}>
+        <Button size="2" variant="soft" mb="3" style={{ width: '100%' }} onClick={() => onAddAction(dateStr)}>
           <Plus size={14} /> Ajouter
         </Button>
       )}
@@ -353,7 +353,7 @@ export function WeekNav({ monday, onPrev, onNext, onToday, techId, users, onTech
         <Button size="1" variant="soft" color="gray" onClick={onNext}>
           <ChevronRight size={14} />
         </Button>
-        <Button size="1" variant="ghost" color="blue" onClick={onToday}>
+        <Button size="1" variant="ghost" onClick={onToday}>
           Aujourd&apos;hui
         </Button>
       </Flex>

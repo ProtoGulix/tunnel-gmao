@@ -26,8 +26,9 @@ const normalize = (type, v) => {
   return s === '' ? null : s;
 };
 
+// Valeur absente : un tiret, les champs vides étant regroupés par la fiche (design-web 6.5).
 function Ghost() {
-  return <Text size="2" color="gray" style={{ opacity: 0.6 }}>Vide</Text>;
+  return <Text size="2" color="gray">—</Text>;
 }
 
 /** Logique d'édition : brouillon, envoi, erreur. `settled` évite Entrée puis blur = double envoi. */

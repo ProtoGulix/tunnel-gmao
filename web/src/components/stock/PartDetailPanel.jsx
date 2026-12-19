@@ -126,7 +126,7 @@ export default function PartDetailPanel({ part, onEdit, onRefresh, onClose }) {
       <PartManufacturerRefsPanel part={part} onRefresh={onRefresh} />
 
       <Separator size="4" />
-      <Button size="2" variant="soft" color="blue" disabled>
+      <Button size="2" variant="soft" disabled>
         <ShoppingCart size={14} /> Créer une demande d&apos;achat
       </Button>
     </Flex>

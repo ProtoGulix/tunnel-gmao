@@ -35,7 +35,7 @@ function SupplierRefRow({ sup, onEdit, onDelete, onSetPreferred }) {
       </Table.Cell>
       <Table.Cell>
         {sup.product_url && /^https?:\/\//i.test(sup.product_url) && (
-          <a href={sup.product_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue-9)', display: 'flex' }}>
+          <a href={sup.product_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-9)', display: 'flex' }}>
             <ExternalLink size={11} />
           </a>
         )}
@@ -48,7 +48,7 @@ function SupplierRefRow({ sup, onEdit, onDelete, onSetPreferred }) {
             </IconButton>
           )}
           {can(PERM.parts.updateSupplierRef) && (
-            <IconButton size="1" variant="ghost" color="blue" title="Modifier" onClick={() => onEdit(sup.id)}>
+            <IconButton size="1" variant="ghost" title="Modifier" onClick={() => onEdit(sup.id)}>
               <Pencil size={11} />
             </IconButton>
           )}

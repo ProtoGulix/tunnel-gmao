@@ -70,8 +70,8 @@ export default function InterventionRequestListItem({ request, isSelected, onCli
       style={{
         cursor: 'pointer',
         borderBottom: '1px solid var(--gray-4)',
-        background: isSelected ? 'var(--blue-2)' : 'transparent',
-        borderLeft: isSelected ? '3px solid var(--blue-9)' : `3px solid ${request.statut_color || 'var(--gray-6)'}`,
+        background: isSelected ? 'var(--accent-2)' : 'transparent',
+        borderLeft: isSelected ? '3px solid var(--accent-9)' : `3px solid ${request.statut_color || 'var(--gray-6)'}`,
         minWidth: 0,
         overflow: 'hidden',
       }}

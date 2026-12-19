@@ -253,7 +253,7 @@ export default function ActionItemCard({ action, interventionId, onPurchaseReque
 
   // Couleur de bordure selon la complexité
   const borderColor = complexityScore > 5 ? 'var(--red-7)' : 'var(--gray-6)';
-  const hoverBorderColor = complexityScore > 5 ? 'var(--red-9)' : 'var(--blue-6)';
+  const hoverBorderColor = complexityScore > 5 ? 'var(--red-9)' : 'var(--accent-6)';
   
   return (
     <Card 

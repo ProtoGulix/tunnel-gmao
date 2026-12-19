@@ -47,7 +47,7 @@ export function EntityCodeLink({ type, id, code, size = 2 }) {
     >
       <Badge
         variant="outline"
-        color={hover ? 'blue' : 'gray'}
+        color={hover ? undefined : 'gray'}
         size={size}
         style={{
           ...badgeStyle,

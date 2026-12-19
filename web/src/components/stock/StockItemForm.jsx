@@ -50,7 +50,7 @@ function FormActions({ isEdit, saving, onCancel }) {
   return (
     <Flex gap="2" justify="end">
       <Button type="button" variant="soft" color="gray" onClick={onCancel} disabled={saving}>Annuler</Button>
-      <Button type="submit" color="blue" loading={saving}>
+      <Button type="submit" loading={saving}>
         {isEdit ? <><Edit2 size={14} /> Enregistrer</> : <><Plus size={14} /> Créer</>}
       </Button>
     </Flex>

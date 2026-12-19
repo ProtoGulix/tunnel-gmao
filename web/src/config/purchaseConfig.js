@@ -63,13 +63,3 @@ export const PURCHASE_URGENCY_LIST = [
   { value: 'critical', ...PURCHASE_URGENCY.critical },
 ];
 
-// Couleurs Radix des statuts d'intervention — affichées dans les fiches DA
-export const INTERVENTION_STATUS_COLORS = {
-  ouvert: 'blue',
-  en_cours: 'blue',
-  attente_pieces: 'red',
-  attente_prod: 'amber',
-  termine: 'green',
-  cloture: 'gray',
-  annule: 'gray',
-};

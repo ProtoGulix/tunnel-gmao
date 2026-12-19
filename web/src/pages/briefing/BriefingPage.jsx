@@ -32,7 +32,7 @@ function SectionItemList({ section, selectedId, onSelect }) {
           style={{
             cursor: 'pointer',
             borderRadius: 6,
-            outline: selectedId === item.id ? '2px solid var(--blue-8)' : 'none',
+            outline: selectedId === item.id ? '2px solid var(--accent-8)' : 'none',
             outlineOffset: 1,
           }}
         >

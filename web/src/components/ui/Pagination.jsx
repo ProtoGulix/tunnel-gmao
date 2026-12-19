@@ -163,7 +163,7 @@ export default function Pagination({
                   key={page}
                   size="2"
                   variant={currentPage === page ? "solid" : "soft"}
-                  color={currentPage === page ? "blue" : "gray"}
+                  color={currentPage === page ? undefined : "gray"}
                   onClick={() => onPageChange(page)}
                   style={{ minWidth: '36px' }}
                 >

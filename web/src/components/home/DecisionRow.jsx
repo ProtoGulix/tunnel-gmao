@@ -28,10 +28,10 @@ export default function DecisionRow({ request, onAccept, onHold, onReject }) {
         <Flex direction="column" gap="1" style={{ width: BUTTONS_WIDTH, flexShrink: 0 }}>
           {canTransition(request, 'acceptee') && <Button size="1" disabled={busy} onClick={() => onAccept(request)}>Accepter</Button>}
           {canTransition(request, 'en_attente') && (
-            <Button size="1" variant="soft" disabled={busy} onClick={() => run(onHold)}>En attente</Button>
+            <Button size="1" variant="soft" color="gray" disabled={busy} onClick={() => run(onHold)}>En attente</Button>
           )}
           {canTransition(request, 'rejetee') && (
-            <Button size="1" variant="soft" color="orange" disabled={busy} onClick={() => run(onReject)}>Rejeter</Button>
+            <Button size="1" variant="soft" color="red" disabled={busy} onClick={() => run(onReject)}>Rejeter</Button>
           )}
         </Flex>
         <div style={{ minWidth: 0 }}>

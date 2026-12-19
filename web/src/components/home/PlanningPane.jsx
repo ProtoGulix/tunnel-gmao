@@ -115,7 +115,7 @@ export function PlanningPane({ onAddAction, onDataRefreshed, planningHook, hideC
             <Button size="2" variant="soft" color="gray" onClick={nextWeek}>
               <ChevronRight size={16} />
             </Button>
-            <Button size="2" variant="ghost" color="blue" onClick={goToday}>
+            <Button size="2" variant="ghost" onClick={goToday}>
               Auj.
             </Button>
             {selectedTechId && (

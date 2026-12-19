@@ -66,7 +66,7 @@ function DeliveryDateField({ value, onChange, dirty, onSave, saving }) {
         }}
       />
       {dirty && (
-        <Button size="1" variant="soft" color="blue" loading={saving} onClick={onSave}>
+        <Button size="1" variant="soft" loading={saving} onClick={onSave}>
           <Save size={11} /> Enregistrer
         </Button>
       )}

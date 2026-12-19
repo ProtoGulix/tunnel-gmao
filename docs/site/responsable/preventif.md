@@ -30,7 +30,7 @@ son intervention :
 
 ### Créer un plan
 
-Cliquez sur **Nouveau**, puis renseignez :
+Cliquez sur **Nouveau plan**, en haut à droite de la page, puis renseignez :
 
 1. le **Code** : majuscules, chiffres et tirets bas. Il ne change plus ensuite ;
 2. le **Libellé** ;

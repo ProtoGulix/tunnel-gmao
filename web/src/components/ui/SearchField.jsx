@@ -41,12 +41,11 @@ export default function SearchField({
       placeholder={placeholder}
       value={value}
       onChange={onChange}
-      color={hasValue ? 'blue' : undefined}
     >
       <TextField.Slot>
         {isTyping
           ? <Loader2 size={iconSize} style={{ animation: 'spin 0.6s linear infinite' }} />
-          : <Search size={iconSize} color={hasValue ? 'var(--blue-9)' : undefined} />}
+          : <Search size={iconSize} color={hasValue ? 'var(--accent-9)' : undefined} />}
       </TextField.Slot>
       {hasValue && (
         <TextField.Slot>

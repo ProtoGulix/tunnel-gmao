@@ -1,5 +1,7 @@
 # Conventions - Tunnel GMAO
 
+> Apparence (couleurs, typographie, boutons, contrôle par capture) : docs/guides/design-web.md, qui prime sur ce document pour tout ce qui se voit.
+
 > **Document Maître** : Toutes les conventions de développement du projet
 >
 > **Dernière mise à jour**: 21 février 2026
@@ -142,7 +144,6 @@ src/
 │   └── useAuth.js
 │
 ├── config/                       # Config globale uniquement
-│   ├── colorPalette.js
 │   ├── units.js
 │   ├── interventionTypes.js
 │   ├── stockReferencePatterns.js

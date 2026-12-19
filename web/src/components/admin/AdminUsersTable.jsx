@@ -6,12 +6,13 @@
 import { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Button, Flex, Text, Select } from '@radix-ui/themes';
-import { Plus, Users, Pencil, Shield, Power, KeyRound } from 'lucide-react';
+import { Plus, Users } from 'lucide-react';
 import DataTable from '@/components/ui/DataTable';
 import { ROLE_COLORS } from '@/config/adminConfig';
 import { usePermissions } from '@/auth/usePermissions';
 import { PERM } from '@/auth/permissionCodes';
 import { toRoleOptions } from '@/components/admin/roleOptions';
+import UserRowActions from '@/components/admin/UserRowActions';
 
 const ACTIVE_OPTIONS = [
   { value: '__all__', label: 'Tous' },
@@ -87,37 +88,16 @@ export default function AdminUsersTable({
       key: 'actions',
       header: '',
       align: 'end',
-      width: 220,
+      width: 90,
       render: (u) => (
-        <Flex gap="1">
-          {can(PERM.users.update) && (
-            <Button size="3" variant="soft" onClick={() => onEditClick(u)} title="Modifier" style={{ minWidth: 40, minHeight: 40 }}>
-              <Pencil size={16} />
-            </Button>
-          )}
-          {can(PERM.users.changeRole) && (
-            <Button size="3" variant="soft" color="blue" onClick={() => onChangeRoleClick(u)} title="Changer le rôle" style={{ minWidth: 40, minHeight: 40 }}>
-              <Shield size={16} />
-            </Button>
-          )}
-          {can(PERM.users.setActive) && (
-          <Button
-            size="3"
-            variant="soft"
-            color={u.is_active ? 'red' : 'green'}
-            onClick={() => onToggleActiveClick(u)}
-            title={u.is_active ? 'Désactiver' : 'Activer'}
-            style={{ minWidth: 40, minHeight: 40 }}
-          >
-            <Power size={16} />
-          </Button>
-          )}
-          {can(PERM.users.resetPassword) && (
-            <Button size="3" variant="soft" color="orange" onClick={() => onResetPasswordClick(u)} title="Réinitialiser le mot de passe" style={{ minWidth: 40, minHeight: 40 }}>
-              <KeyRound size={16} />
-            </Button>
-          )}
-        </Flex>
+        <UserRowActions
+          user={u}
+          can={can}
+          onEdit={onEditClick}
+          onChangeRole={onChangeRoleClick}
+          onToggleActive={onToggleActiveClick}
+          onResetPassword={onResetPasswordClick}
+        />
       ),
     },
   ], [onEditClick, onChangeRoleClick, onToggleActiveClick, onResetPasswordClick, can]);

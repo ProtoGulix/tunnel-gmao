@@ -15,7 +15,7 @@ export default function RequestFormShell({ bare, error, children }) {
     <Flex direction="column" gap="3">
       {!bare && (
         <Flex align="center" gap="3">
-          <ClipboardList size={20} color="var(--blue-9)" />
+          <ClipboardList size={20} color="var(--accent-9)" />
           <Heading size="4" weight="bold">Nouvelle demande d&apos;intervention</Heading>
         </Flex>
       )}
@@ -37,7 +37,7 @@ export default function RequestFormShell({ bare, error, children }) {
       mt="4"
       mb="3"
       onKeyDownCapture={preventEnterSubmit}
-      style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}
+      style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}
     >
       {content}
     </Card>

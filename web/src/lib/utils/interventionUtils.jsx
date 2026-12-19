@@ -240,7 +240,7 @@ export const sanitizeDescription = (text) => {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            color: "var(--blue-9)",
+            color: "var(--accent-9)",
             textDecoration: "underline",
             wordBreak: "break-all",
           }}
@@ -256,7 +256,7 @@ export const sanitizeDescription = (text) => {
           key={`mail-${index}`}
           href={`mailto:${part}`}
           style={{
-            color: "var(--blue-9)",
+            color: "var(--accent-9)",
             textDecoration: "underline",
             wordBreak: "break-all",
           }}

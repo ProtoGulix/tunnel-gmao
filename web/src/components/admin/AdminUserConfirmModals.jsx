@@ -59,7 +59,7 @@ export function AdminChangeRoleModal({ open, onOpenChange, user, onSubmit, submi
             <AlertDialog.Cancel>
               <Button variant="soft" color="gray" type="button">Annuler</Button>
             </AlertDialog.Cancel>
-            <Button type="submit" disabled={submitting || !newRole} color="blue">
+            <Button type="submit" disabled={submitting || !newRole}>
               {submitting ? 'Modification...' : 'Confirmer'}
             </Button>
           </Flex>

@@ -92,7 +92,7 @@ export default function ManufacturerForm({
       <Flex direction="column" gap="3">
         {!embedded && (
           <Flex align="center" gap="2">
-            {isEdit ? <Edit2 size={20} color="var(--blue-9)" /> : <Factory size={20} color="var(--blue-9)" />}
+            {isEdit ? <Edit2 size={20} color="var(--accent-9)" /> : <Factory size={20} color="var(--accent-9)" />}
             <Text size="3" weight="bold">{isEdit ? 'Modifier le fabricant' : 'Nouveau fabricant'}</Text>
           </Flex>
         )}
@@ -112,7 +112,7 @@ export default function ManufacturerForm({
         {!noActions && (
           <Flex justify="end" gap="2">
             <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel} disabled={saving}>Annuler</Button>
-            <Button type="submit" color="blue" size="2" disabled={saving}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>
+            <Button type="submit" size="2" disabled={saving}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>
           </Flex>
         )}
       </Flex>
@@ -120,7 +120,7 @@ export default function ManufacturerForm({
   );
 
   if (embedded) return content;
-  return <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>{content}</Card>;
+  return <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>{content}</Card>;
 }
 
 ManufacturerForm.propTypes = {

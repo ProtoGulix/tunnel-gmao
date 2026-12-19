@@ -4,17 +4,16 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import { useSearchParams } from 'react-router-dom';
-import { Badge, Box, Button, Flex, Switch, Text } from '@radix-ui/themes';
+import { Box, Code, Flex, Switch, Text } from '@radix-ui/themes';
 import PlanInactiveBadge from '@/components/preventive/PlanInactiveBadge';
-import { ClipboardCheck, Plus } from 'lucide-react';
+import { ClipboardCheck } from 'lucide-react';
 import MasterDetailLayout from '@/components/ui/MasterDetailLayout';
 import ErrorState from '@/components/ui/ErrorState';
 import PlanDeactivateDialog from '@/components/preventive/PlanDeactivateDialog';
 import StatusCallout from '@/components/ui/StatusCallout';
 import { usePlanActionError } from '@/hooks/preventive/usePlanActionError';
-import { usePermissions } from '@/auth/usePermissions';
-import { PERM } from '@/auth/permissionCodes';
 import { usePreventivePlans } from '@/hooks/preventive/usePreventivePlans';
 import PreventivePlanForm from '@/components/preventive/PreventivePlanForm';
 import PreventivePlanDetail from '@/components/preventive/PreventivePlanDetail';
@@ -28,14 +27,14 @@ function PlanItem({ plan, isSelected, onClick }) {
       style={{
         cursor: 'pointer',
         borderBottom: '1px solid var(--gray-4)',
-        background: isSelected ? 'var(--blue-2)' : 'transparent',
-        borderLeft: isSelected ? '3px solid var(--blue-9)' : '3px solid transparent',
+        background: isSelected ? 'var(--accent-3)' : 'transparent',
+        boxShadow: isSelected ? 'inset 3px 0 0 var(--accent-9)' : 'none',
       }}
     >
       <Flex align="center" justify="between" gap="2">
         <Flex direction="column" gap="1" style={{ minWidth: 0 }}>
           <Flex align="center" gap="2">
-            <Badge variant="soft" color="blue" size="1" style={{ fontFamily: 'monospace', flexShrink: 0 }}>{plan.code}</Badge>
+            <Code size="1" style={{ flexShrink: 0 }}>{plan.code}</Code>
             <Text size="2" weight="medium" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{plan.label}</Text>
             <PlanInactiveBadge plan={plan} />
           </Flex>
@@ -47,8 +46,7 @@ function PlanItem({ plan, isSelected, onClick }) {
   );
 }
 
-export default function PreventivePlansView() {
-  const { can } = usePermissions();
+export default function PreventivePlansView({ createRequest = 0, onCreateHandled }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeOnly, setActiveOnly] = useState(true);
   const [search, setSearch] = useState('');
@@ -80,6 +78,14 @@ export default function PreventivePlansView() {
       return next;
     }, { replace: true });
   }, [setSearchParams]);
+
+  // « Nouveau plan » de l'en-tête de page (le droit y est contrôlé) : ouvre la création.
+  useEffect(() => {
+    if (createRequest === 0) return;
+    selectPlan(null);
+    setMode('create');
+    onCreateHandled?.();
+  }, [createRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleCreate = async (data) => {
     try { setSaving(true); await createPlan(data); setMode(null); } finally { setSaving(false); }
@@ -188,20 +194,13 @@ export default function PreventivePlansView() {
             loading,
             children: masterList,
             headerExtra: (
-              <Flex align="center" justify="between" mt="2">
-                <Flex align="center" gap="1">
-                  <Switch
-                    checked={activeOnly}
-                    onCheckedChange={(v) => { setActiveOnly(v); setSelectedPlan(null); }}
-                    size="1"
-                  />
-                  <Text size="1" color="gray">Actifs seulement</Text>
-                </Flex>
-                {can(PERM.preventive.createPlan) && (
-                  <Button size="1" color="blue" onClick={() => { selectPlan(null); setMode('create'); }}>
-                    <Plus size={12} />Nouveau
-                  </Button>
-                )}
+              <Flex align="center" gap="1" mt="2">
+                <Switch
+                  checked={activeOnly}
+                  onCheckedChange={(v) => { setActiveOnly(v); setSelectedPlan(null); }}
+                  size="1"
+                />
+                <Text size="1" color="gray">Actifs seulement</Text>
               </Flex>
             ),
           }}
@@ -214,3 +213,4 @@ export default function PreventivePlansView() {
     </Flex>
   );
 }
+PreventivePlansView.propTypes = { createRequest: PropTypes.number, onCreateHandled: PropTypes.func };

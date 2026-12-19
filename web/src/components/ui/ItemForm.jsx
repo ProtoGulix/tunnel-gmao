@@ -176,7 +176,7 @@ export default function ItemForm({
             )}
             {renderCreateForm({ registerSubmit, onCancel: () => handleTabChange('search') })}
             <Flex gap="2" mt="2">
-              <Button size="2" color="blue" type="button" loading={creating} onClick={handleCreate}>
+              <Button size="2" type="button" loading={creating} onClick={handleCreate}>
                 <Plus size={14} /> {createSubmitLabel}
               </Button>
               <Button size="2" variant="ghost" color="gray" type="button" onClick={() => handleTabChange('search')}>
@@ -195,7 +195,7 @@ export default function ItemForm({
           )}
           {renderCreateForm({ registerSubmit })}
           <Flex gap="2" mt="2">
-            <Button size="2" color="blue" type="button" loading={creating} onClick={handleCreate}>
+            <Button size="2" type="button" loading={creating} onClick={handleCreate}>
               <Plus size={14} /> {createSubmitLabel}
             </Button>
           </Flex>

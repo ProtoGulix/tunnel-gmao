@@ -503,3 +503,12 @@ aside::-webkit-scrollbar-thumb:hover {
   border-radius: 4px;
   transition: background-color 0.15s ease;
 }
+
+/* Menu latéral : une ombre en bas tant qu'il reste des entrées à faire défiler. La couche
+   « local » suit le contenu et masque l'ombre une fois le bas atteint. */
+.sidebar-nav {
+  background:
+    linear-gradient(var(--sidebar-bg), var(--sidebar-bg)) center bottom / 100% 20px no-repeat local,
+    linear-gradient(to top, rgba(255, 255, 255, 0.18), transparent) center bottom / 100% 20px no-repeat scroll,
+    var(--sidebar-bg);
+}

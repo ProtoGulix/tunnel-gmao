@@ -8,7 +8,7 @@
  * - Mode public : Sidebar sans auth (requiresAuth=false)
  * - Responsive mobile/desktop avec breakpoint 768px
  * - Sidebar 220px desktop, header 56px mobile
- * - Background var(--gray-1) conforme COLOR_PALETTE.md
+ * - Background var(--gray-1)
  * 
  * Utilisé dans :
  * - App.jsx : wrapper automatique pour toutes les routes via PAGES_CONFIG

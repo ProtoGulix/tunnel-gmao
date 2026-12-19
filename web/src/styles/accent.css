@@ -1,0 +1,40 @@
+/*
+ * Accent du front web : bleu industriel #1F3A5F (ADR 0048).
+ * Gamme sur mesure posée sur « iris », inutilisée ailleurs, pour garder « blue » à son sens
+ * d'état (en cours, ouvert). Même sélecteur que Radix et chargé après lui : ces valeurs
+ * l'emportent, y compris sur ses variantes display-p3. Mode clair seulement.
+ */
+:root,
+.light,
+.light-theme {
+  --iris-1: #fcfdfe;
+  --iris-2: #f7f9fd;
+  --iris-3: #edf2f9;
+  --iris-4: #e3ebf8;
+  --iris-5: #d4e1f3;
+  --iris-6: #c3d4eb;
+  --iris-7: #adc3e1;
+  --iris-8: #8eabd3;
+  --iris-9: #1f3a5f;
+  --iris-10: #2a476f;
+  --iris-11: #375c8d;
+  --iris-12: #122742;
+
+  --iris-a1: #0055aa03;
+  --iris-a2: #0040bf08;
+  --iris-a3: #0047aa12;
+  --iris-a4: #0049bf1c;
+  --iris-a5: #004db82b;
+  --iris-a6: #0048aa3c;
+  --iris-a7: #0044a252;
+  --iris-a8: #00419c71;
+  --iris-a9: #001f49e0;
+  --iris-a10: #002353d5;
+  --iris-a11: #002f6ec8;
+  --iris-a12: #001734ed;
+
+  --iris-contrast: white;
+  --iris-surface: #f7f9fdcc;
+  --iris-indicator: var(--iris-9);
+  --iris-track: var(--iris-9);
+}

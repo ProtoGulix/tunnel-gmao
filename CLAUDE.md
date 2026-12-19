@@ -45,7 +45,7 @@ Backend, dans backend/ (détail : docs/guides/conventions-backend.md) :
     api/audits/                  journal des décisions (reason_code obligatoire)
     alembic/                     migrations, seule source de vérité du schéma
 
-Fronts : architecture et conventions du front web dans docs/guides/architecture-web.md et conventions-web.md, celles du mobile dans docs/guides/conventions-mobile.md. Ne les charge que pour un travail sur le front concerné. Règle commune : les fronts sont des clients de l'API, ils ne contiennent aucune règle métier que le backend ne vérifie pas lui même.
+Fronts : architecture et conventions du front web dans docs/guides/architecture-web.md et conventions-web.md, celles du mobile dans docs/guides/conventions-mobile.md. Ne les charge que pour un travail sur le front concerné. Tout travail d'écran du front web suit docs/guides/design-web.md (apparence, contrôle par capture). Règle commune : les fronts sont des clients de l'API, ils ne contiennent aucune règle métier que le backend ne vérifie pas lui même.
 
 Dualité machine et équipement : la table s'appelle machine, l'API expose equipement. Ne mélange pas les deux dans un même contexte sans commentaire.
 

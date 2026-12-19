@@ -128,7 +128,7 @@ export default function StockTemplatesTab() {
         showSearchInput={false}
         showRefreshButton={false}
         rightActions={can(PERM.stock.createTemplate) ? (
-          <Button size="2" color="blue" onClick={() => { setSelected(null); setShowCreate(true); }}>
+          <Button size="2" onClick={() => { setSelected(null); setShowCreate(true); }}>
             <Plus size={14} /> Ajouter
           </Button>
         ) : null}

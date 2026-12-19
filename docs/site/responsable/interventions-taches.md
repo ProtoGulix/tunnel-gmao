@@ -10,9 +10,9 @@ créez, confiez, clôturez et rouvrez.
 
 Ouvrez **Interventions**. L'onglet « Interventions » est en deux parties.
 
-- **La liste**, à gauche, avec une recherche et des groupes : **À faire**, **Bloqué**,
-  **Projets**, **À archiver**, ou **Tout**. Le nombre d'interventions de chaque groupe est
-  entre parenthèses.
+- **La liste**, à gauche, avec une recherche et, dessous, une liste déroulante pour choisir
+  le groupe : **À faire**, **Bloqué**, **Projets**, **À archiver**, ou **Tout**. Le nombre
+  d'interventions de chaque groupe est entre parenthèses.
 - **Le détail**, à droite, avec en en-tête l'équipement, le code, le titre, le **Statut**,
   la **Priorité**, le type et un lien vers la demande liée. Les onglets sont **Actions**,
   **Tâches**, **Achats**, **Demande** (si une demande est liée), **Résumé**, **Fiche** et

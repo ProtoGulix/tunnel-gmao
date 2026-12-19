@@ -89,7 +89,7 @@ function StepIndicator({ step }) {
                 background: done
                   ? 'var(--green-9)'
                   : active
-                  ? 'var(--blue-9)'
+                  ? 'var(--accent-9)'
                   : 'var(--gray-5)',
                 flexShrink: 0,
               }}
@@ -105,7 +105,8 @@ function StepIndicator({ step }) {
             <Text
               size="2"
               weight={active ? 'bold' : 'regular'}
-              color={active ? 'blue' : done ? 'green' : 'gray'}
+              color={done ? 'green' : active ? undefined : 'gray'}
+              style={active ? { color: 'var(--accent-11)' } : undefined}
             >
               {label}
             </Text>
@@ -207,12 +208,12 @@ function Step1Upload({ onNext, initialIntervention = null }) {
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
           style={{
-            border: `2px dashed ${dragOver ? 'var(--blue-8)' : file ? 'var(--green-8)' : 'var(--gray-6)'}`,
+            border: `2px dashed ${dragOver ? 'var(--accent-8)' : file ? 'var(--green-8)' : 'var(--gray-6)'}`,
             borderRadius: 'var(--radius-3)',
             padding: '24px',
             textAlign: 'center',
             cursor: 'pointer',
-            background: dragOver ? 'var(--blue-2)' : file ? 'var(--green-2)' : 'var(--gray-2)',
+            background: dragOver ? 'var(--accent-2)' : file ? 'var(--green-2)' : 'var(--gray-2)',
             transition: 'all 0.15s',
           }}
         >
@@ -291,8 +292,8 @@ function Step1Upload({ onNext, initialIntervention = null }) {
             gap="2"
             style={{
               padding: '8px 12px',
-              background: 'var(--blue-2)',
-              border: '1px solid var(--blue-6)',
+              background: 'var(--accent-2)',
+              border: '1px solid var(--accent-6)',
               borderRadius: 'var(--radius-2)',
             }}
           >
@@ -345,7 +346,7 @@ function Step1Upload({ onNext, initialIntervention = null }) {
                       cursor: 'pointer',
                       borderBottom: '1px solid var(--gray-4)',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--blue-3)')}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--accent-3)')}
                     onMouseLeave={(e) => (e.currentTarget.style.background = '')}
                   >
                     <Flex align="center" gap="2">
@@ -510,7 +511,7 @@ function Step2Mapping({ file, preview, intervention, urgency, onBack, onNext }) 
                       textAlign: 'left',
                       background:
                         h === colRef
-                          ? 'var(--blue-4)'
+                          ? 'var(--accent-4)'
                           : h === colQty
                           ? 'var(--green-4)'
                           : 'var(--gray-4)',
@@ -536,7 +537,7 @@ function Step2Mapping({ file, preview, intervention, urgency, onBack, onNext }) 
                         fontFamily: 'monospace',
                         background:
                           headers[j] === colRef
-                            ? 'var(--blue-2)'
+                            ? 'var(--accent-2)'
                             : headers[j] === colQty
                             ? 'var(--green-2)'
                             : undefined,

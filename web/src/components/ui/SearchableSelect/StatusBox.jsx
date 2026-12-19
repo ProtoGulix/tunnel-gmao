@@ -35,13 +35,13 @@ export default function StatusBox({
   // Détermine le style de la bordure selon l'état
   const getBorderStyle = () => {
     if (hasSearch && !hasResults) return '2px solid var(--orange-7)';
-    if (hasSearch) return '2px solid var(--blue-7)';
+    if (hasSearch) return '2px solid var(--accent-7)';
     return '1px dashed var(--gray-6)';
   };
 
   const getBackgroundStyle = () => {
     if (hasSearch && !hasResults) return 'var(--orange-2)';
-    if (hasSearch) return 'var(--blue-2)';
+    if (hasSearch) return 'var(--accent-2)';
     return 'var(--gray-2)';
   };
 

@@ -27,7 +27,7 @@ function FamilyFilters({ facets, familyCode, onFamilyChange, subFamilyCode, onSu
   return (
     <Flex gap="2" wrap="wrap">
       <Select.Root value={familyCode || ALL} onValueChange={(v) => onFamilyChange(v === ALL ? '' : v)} size="1">
-        <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} color={familyCode ? 'blue' : undefined} />
+        <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value={ALL}>Toutes les familles</Select.Item>
           {facets.families.map((f) => (
@@ -218,7 +218,7 @@ export default function StockItemsTab() {
   return (
     <Box pt="3" style={{ height: '100%', minHeight: 400, display: 'flex', flexDirection: 'column' }}>
       <Flex justify="end" mb="2" style={{ flexShrink: 0 }}>
-        <Button size="2" color="blue" onClick={() => { setSelected(null); setMode('create'); }}>
+        <Button size="2" onClick={() => { setSelected(null); setMode('create'); }}>
           <Plus size={14} /> Ajouter
         </Button>
       </Flex>

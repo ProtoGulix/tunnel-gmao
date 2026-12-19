@@ -63,7 +63,7 @@ export default function StockSubFamiliesTable({ subFamilies, loading, onEdit, on
         showSearchInput: false,
         showRefreshButton: false,
         actions: (
-          <Button size="1" color="blue" onClick={onCreate}>
+          <Button size="1" onClick={onCreate}>
             <Plus size={12} /> Ajouter
           </Button>
         ),

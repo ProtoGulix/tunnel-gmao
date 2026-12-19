@@ -54,7 +54,7 @@ function GammeProgressBanner({ interventionId, refreshKey }) {
       padding: '0.5rem 0.75rem',
     }}>
       <Flex align="center" gap="2">
-        <ClipboardCheck size={14} color="var(--blue-9)" style={{ flexShrink: 0 }} />
+        <ClipboardCheck size={14} color="var(--accent-9)" style={{ flexShrink: 0 }} />
         <Text size="2" weight="bold" style={{ flexShrink: 0 }}>Gamme</Text>
         <Box style={{ flex: 1, height: 6, background: 'var(--gray-4)', borderRadius: 3, overflow: 'hidden' }}>
           <Box style={{ height: '100%', width: `${pct}%`, background: 'var(--green-9)', transition: 'width 0.3s' }} />
@@ -263,7 +263,7 @@ export default function ActionsTab({
               onClick={showNewActionForm ? () => setShowNewActionForm(false) : handleOpenNewActionForm}
               disabled={submitting}
               style={{
-                backgroundColor: showNewActionForm ? 'var(--gray-9)' : 'var(--blue-9)',
+                backgroundColor: showNewActionForm ? 'var(--gray-9)' : 'var(--accent-9)',
                 color: 'white'
               }}
             >

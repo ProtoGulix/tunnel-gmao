@@ -213,7 +213,7 @@ export function IvBody({
               size="2"
             />
           ) : (
-            <Button size="1" variant="soft" color="blue" onClick={() => onShowForm(true)} style={{ alignSelf: 'flex-start' }}>
+            <Button size="1" variant="soft" onClick={() => onShowForm(true)} style={{ alignSelf: 'flex-start' }}>
               <Plus size={13} /> Ajouter une tâche
             </Button>
           )}

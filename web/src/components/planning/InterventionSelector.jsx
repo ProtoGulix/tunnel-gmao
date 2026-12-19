@@ -319,7 +319,7 @@ export default function InterventionSelector({
         {!loading && <Badge color="gray" variant="soft" size="1">{interventions.length}</Badge>}
         <Box style={{ flex: 1 }} />
         {onCreateClick && (
-          <Button size="1" variant="soft" color="blue" type="button" onClick={onCreateClick}>
+          <Button size="1" variant="soft" type="button" onClick={onCreateClick}>
             <Plus size={12} /> Créer
           </Button>
         )}

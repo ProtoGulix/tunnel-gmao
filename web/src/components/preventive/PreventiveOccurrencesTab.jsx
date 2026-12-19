@@ -298,7 +298,7 @@ export default function PreventiveOccurrencesTab() {
           </AlertDialog.Description>
           <Flex gap="3" mt="4" justify="end">
             <AlertDialog.Action>
-              <Button color="blue" onClick={() => { setGenResult(null); refresh(); }}>OK</Button>
+              <Button onClick={() => { setGenResult(null); refresh(); }}>OK</Button>
             </AlertDialog.Action>
           </Flex>
         </AlertDialog.Content>
@@ -348,7 +348,7 @@ export default function PreventiveOccurrencesTab() {
           </AlertDialog.Description>
           <Flex gap="3" mt="4" justify="end">
             <AlertDialog.Action>
-              <Button color="blue" onClick={() => { setRepairResult(null); refresh(); }}>OK</Button>
+              <Button onClick={() => { setRepairResult(null); refresh(); }}>OK</Button>
             </AlertDialog.Action>
           </Flex>
         </AlertDialog.Content>

@@ -77,6 +77,9 @@ function normalizeSelectedTask(task) {
 
 /* ── Ligne de tâche ─────────────────────────────────────────────────────────── */
 
+// 'accent' n'est pas une couleur Radix : le défaut du thème s'applique.
+const radixColor = (c) => (c === 'accent' ? undefined : c);
+
 function TaskRow({ item, selectedTask, isSelected, isDisabled, onSelect, onTaskActionStatusChange, onSkipReasonChange, accentColor }) {
   const [hovered, setHovered] = useState(false);
   const { canSkipObligatory } = usePermissions();
@@ -135,7 +138,7 @@ function TaskRow({ item, selectedTask, isSelected, isDisabled, onSelect, onTaskA
         <Badge size="1" color="blue" variant="soft">En cours</Badge>
       )}
       {isSelected && !isSkipped && !isDone && (
-        <Badge size="1" color={accentColor} variant="soft">En cours</Badge>
+        <Badge size="1" color={accentColor === 'green' ? 'green' : 'blue'} variant="soft">En cours</Badge>
       )}
       {isDone && (
         <Badge size="1" color="green" variant="soft">Terminée</Badge>
@@ -208,7 +211,7 @@ function InlineInterventionSearch({ machineId: mId, value, onChange }) {
 
   if (value) {
     return (
-      <Flex align="center" gap="2" style={{ padding: '5px 8px', background: 'var(--blue-3)', borderRadius: 'var(--radius-2)', border: '1px solid var(--blue-6)' }}>
+      <Flex align="center" gap="2" style={{ padding: '5px 8px', background: 'var(--accent-3)', borderRadius: 'var(--radius-2)', border: '1px solid var(--accent-6)' }}>
         <Badge color="blue" variant="soft" size="1" style={{ fontFamily: 'monospace' }}>{value.code}</Badge>
         <Text size="1" style={{ flex: 1 }}>{value.title}</Text>
         <IconButton size="1" variant="ghost" color="gray" type="button" onClick={() => onChange(null)}><X size={11} /></IconButton>
@@ -314,7 +317,7 @@ function InlineCreateRow({ machineId, lockedInterventionId, createIv, setCreateI
       <Flex gap="1" align="center" style={{ flexShrink: 0 }}>
         {interventionReady && (
           <Button
-            type="button" size="1" color={accentColor}
+            type="button" size="1" color={radixColor(accentColor)}
             disabled={!formData.label.trim() || saving}
             onClick={onSubmit}
           >
@@ -350,7 +353,7 @@ InlineCreateRow.propTypes = {
 
 /* ── Composant principal ────────────────────────────────────────────────────── */
 
-export default function ActionTaskSection({ interventionId, machineId, value, onChange, accentColor = 'blue' }) {
+export default function ActionTaskSection({ interventionId, machineId, value, onChange, accentColor = 'accent' }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [showCreate, setShowCreate] = useState(false);

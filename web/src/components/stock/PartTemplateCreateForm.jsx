@@ -89,11 +89,11 @@ export default function PartTemplateCreateForm({ template, onSave, onCancel, sav
   const unknownKeys = usedKeys.filter((k) => !definedKeys.includes(k));
 
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)', overflow: 'visible' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)', overflow: 'visible' }}>
       <Flex direction="column" gap="3">
         <Flex align="center" gap="2">
-          {isEdit ? <Edit2 size={20} color="var(--blue-9)" /> : <Plus size={20} color="var(--blue-9)" />}
-          <Text size="3" weight="bold" color="blue">
+          {isEdit ? <Edit2 size={20} color="var(--accent-9)" /> : <Plus size={20} color="var(--accent-9)" />}
+          <Text size="3" weight="bold" style={{ color: 'var(--accent-11)' }}>
             {isEdit ? 'Modifier la trame' : 'Nouvelle trame de référence'}
           </Text>
           {isEdit && (
@@ -209,7 +209,7 @@ export default function PartTemplateCreateForm({ template, onSave, onCancel, sav
               <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel} disabled={saving}>
                 Annuler
               </Button>
-              <Button type="submit" color="blue" size="2" disabled={saving}>
+              <Button type="submit" size="2" disabled={saving}>
                 {saving
                   ? <><Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> {isEdit ? 'Publication...' : 'Création...'}</>
                   : <><Check size={14} /> {isEdit ? `Publier v${template.version + 1}` : 'Créer la trame'}</>

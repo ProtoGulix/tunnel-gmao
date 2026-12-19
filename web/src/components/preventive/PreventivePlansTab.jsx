@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useState } from 'react';
-import { Badge, Box, Button, Flex, Switch, Text } from '@radix-ui/themes';
+import { Badge, Box, Button, Code, Flex, Switch, Text } from '@radix-ui/themes';
 import PlanInactiveBadge from '@/components/preventive/PlanInactiveBadge';
 import PlanActivationButton from '@/components/preventive/PlanActivationButton';
 import { CheckCircle2, ClipboardCheck, Pencil, Plus } from 'lucide-react';
@@ -80,7 +80,7 @@ export default function PreventivePlansTab() {
   const columns = [
     {
       key: 'code', header: 'Code', width: 100,
-      render: (r) => <Badge variant="soft" color="blue" style={{ fontFamily: 'monospace' }}>{r.code}</Badge>,
+      render: (r) => <Code size="1">{r.code}</Code>,
     },
     {
       key: 'label', header: 'Libellé',
@@ -106,7 +106,7 @@ export default function PreventivePlansTab() {
       render: (r) => (
         <Flex gap="1" justify="end" onClick={(e) => e.stopPropagation()}>
           {can(PERM.preventive.updatePlan) && (
-            <Button size="1" variant="ghost" color="blue" title="Modifier"
+            <Button size="1" variant="ghost" title="Modifier"
               onClick={() => { setEditing(r); setMode(null); setStepsFor(null); }}>
               <Pencil size={12} />
             </Button>
@@ -146,7 +146,7 @@ export default function PreventivePlansTab() {
               <Text size="1" color="gray">Actifs</Text>
             </Flex>
             {can(PERM.preventive.createPlan) && (
-              <Button size="2" color="blue" onClick={() => { reset(); setMode('create'); }}>
+              <Button size="2" onClick={() => { reset(); setMode('create'); }}>
                 <Plus size={14} />Nouveau plan
               </Button>
             )}

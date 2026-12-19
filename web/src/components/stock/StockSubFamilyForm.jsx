@@ -55,7 +55,7 @@ export default function StockSubFamilyForm({ subFamily, onSubmit, onCancel, savi
   };
 
   return (
-    <Card style={{ backgroundColor: 'var(--blue-2)', border: '1px solid var(--blue-6)' }}>
+    <Card style={{ backgroundColor: 'var(--accent-2)', border: '1px solid var(--accent-6)' }}>
       <Box p="4">
         <Flex align="center" gap="2" mb="3">
           <Layers size={20} />
@@ -130,7 +130,7 @@ export default function StockSubFamilyForm({ subFamily, onSubmit, onCancel, savi
               <Button type="button" variant="soft" color="gray" size="2" onClick={onCancel}>
                 Annuler
               </Button>
-              <Button type="submit" color="blue" size="2" disabled={saving}>
+              <Button type="submit" size="2" disabled={saving}>
                 <Save size={14} />
                 Enregistrer
               </Button>

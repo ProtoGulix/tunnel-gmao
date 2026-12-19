@@ -6,6 +6,36 @@ une section `### [interne] ...` n'est pas affichée aux utilisateurs. Les histor
 des versions 1 à 4 restent dans backend/CHANGELOG.md, web/CHANGELOG.md et
 mobile/CHANGELOG.md.
 
+## [5.17.0] — 2026-12-19
+
+### Modifié
+- Couleur principale de l'application : bleu industriel (boutons, onglets, sélection).
+- Boutons, filtres actifs et page courante des tableaux : couleur principale au lieu du bleu vif, sur tous les écrans.
+- Sélections, liens et formulaires de création ou de modification : couleur principale au lieu du bleu vif ; le bleu ne marque plus que « en cours » et « ouvert ». Codes de plan préventif en police de code.
+- Chaque page affiche l'icône de son menu dans son en-tête.
+- Menu latéral : une ombre en bas signale les entrées à faire défiler.
+- Coordination : « Nouvelle intervention », « Aujourd'hui » et « Créer l'intervention » écrits en entier ; compteurs des équipements en icônes avec libellé au survol ; noms d'équipement sans italique ; le détail tient dans la largeur de l'écran.
+- Accueil direction : bouton « Demande d'intervention » mis en avant ; « En attente » en gris et « Rejeter » en rouge.
+- Achats : « Nouvelle demande » mis en avant ; code et quantité sur une ligne ; sur un écran étroit, la liste masque d'abord les colonnes secondaires ; cartes du détail en une colonne quand la place manque, valeurs entières ; statut et priorité de l'intervention liée par leur libellé ; « Confirmer le dispatch » à la couleur principale.
+- Interventions : le groupe se choisit dans une liste déroulante, dont aucun libellé n'est coupé ; groupe « Projets / Support » en violet.
+- Administration, utilisateurs : seul le crayon reste sur la ligne ; changer le rôle, réinitialiser le mot de passe, activer ou désactiver passent par le menu « … ».
+- Tableaux : « Rafraîchir » devient un bouton secondaire.
+- Fiche équipement : seules les propriétés renseignées s'affichent ; « Compléter la fiche » déplie les autres.
+- Préventif : « Nouveau plan » passe dans l'en-tête de la page ; plan sélectionné à la couleur principale.
+
+### Corrigé
+- Fil d'Ariane : plus de doublon sur Stock et Administration (« Accueil > Stock »).
+- Coordination : un second clic sur l'équipement sélectionné le désélectionne de nouveau.
+
+### [interne]
+- Contrôle visuel du front web : `npm run ecran -- <page>` (docs/site) capture le dev à 1440 × 900 et 1024 × 768 en Chromium headless, écritures vers l'API bloquées ; cadre visuel docs/guides/design-web.md.
+- Accent Radix redéfini sur la gamme `iris` (ADR 0048) ; `config/colorPalette.js` et `lib/utils/colorUtils.js` supprimés.
+- Coordination découpée en composants de moins de 200 lignes (835 lignes auparavant), sans couleur ni taille en dur.
+- Script de capture : option `--clic` répétable (texte visible, libellé accessible ou `onglet:Nom`).
+- En-tête de page : une action pleine sans couleur prend l'accent.
+- Détail d'une demande d'achat découpé (585 lignes auparavant).
+- Règle eslint `design-web/no-hardcoded-style` (avertissement) : couleur ou `fontSize` en dur dans un composant.
+
 ## [5.16.0] — 2026-11-30
 
 ### Ajouté

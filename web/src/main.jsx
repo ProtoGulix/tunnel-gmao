@@ -6,6 +6,7 @@ import packageJson from '../package.json';
 
 // 2. UI Libraries (Radix)
 import '@radix-ui/themes/styles.css';
+import '@/styles/accent.css';
 
 // 3. Custom Components
 import App from '@/App';

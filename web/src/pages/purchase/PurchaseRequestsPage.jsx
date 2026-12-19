@@ -22,6 +22,27 @@ import { PERM } from '@/auth/permissionCodes';
 // Params propres à un onglet donné — obsolètes dès qu'on quitte cet onglet.
 const TAB_OWNED_PARAMS = ['requestId', 'panier_status', 'order_id', 'orders'];
 
+// Actions d'en-tête selon l'onglet et les droits ; « Nouvelle demande » est l'action principale.
+function buildHeaderActions({ can, activeTab, pendingDispatchCount, dispatching, openPreview, openImport, openCreate }) {
+  const canDispatch = activeTab === 'requests' && pendingDispatchCount > 0 && can(PERM.purchaseRequests.dispatch);
+  return [
+    ...(canDispatch ? [{
+      label: (
+        <Button variant="soft" size="2" disabled={dispatching} onClick={openPreview}>
+          <Zap size={16} />
+          {dispatching ? 'Dispatch en cours...' : `Dispatcher (${pendingDispatchCount})`}
+        </Button>
+      ),
+    }] : []),
+    ...(can(PERM.purchaseRequests.importCsv)
+      ? [{ label: 'Import CSV', icon: FileUp, onClick: openImport }]
+      : []),
+    ...(can(PERM.purchaseRequests.create)
+      ? [{ label: 'Nouvelle demande', icon: ShoppingCart, onClick: openCreate, variant: 'solid' }]
+      : []),
+  ];
+}
+
 export default function PurchaseRequestsPage() {
   const { activeTab, setActiveTab } = useTabNavigation('requests', 'tab', TAB_OWNED_PARAMS);
   const { can } = usePermissions();
@@ -69,24 +90,12 @@ export default function PurchaseRequestsPage() {
     setPreviewOpen(false);
   }, [dispatchFn, loadFacets]);
 
-  const dispatchAction = activeTab === 'requests' && pendingDispatchCount > 0 && can(PERM.purchaseRequests.dispatch) ? {
-    label: (
-      <Button color="blue" size="2" disabled={dispatching} onClick={() => setPreviewOpen(true)}>
-        <Zap size={16} />
-        {dispatching ? 'Dispatch en cours...' : `Dispatcher (${pendingDispatchCount})`}
-      </Button>
-    ),
-  } : null;
-
-  const headerActions = [
-    ...(dispatchAction ? [dispatchAction] : []),
-    ...(can(PERM.purchaseRequests.importCsv)
-      ? [{ label: 'Import CSV', icon: FileUp, onClick: () => setImportOpen(true) }]
-      : []),
-    ...(can(PERM.purchaseRequests.create)
-      ? [{ label: 'Nouvelle demande', icon: ShoppingCart, onClick: () => setModalOpen(true) }]
-      : []),
-  ];
+  const headerActions = buildHeaderActions({
+    can, activeTab, pendingDispatchCount, dispatching,
+    openPreview: () => setPreviewOpen(true),
+    openImport: () => setImportOpen(true),
+    openCreate: () => setModalOpen(true),
+  });
 
   return (
     <Flex direction="column" style={{ height: '100%', minHeight: 0 }}>

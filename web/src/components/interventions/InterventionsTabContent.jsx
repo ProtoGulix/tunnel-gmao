@@ -5,7 +5,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Flex, SegmentedControl, Text } from '@radix-ui/themes';
+import { Box, Flex, Select, Text } from '@radix-ui/themes';
 import { Wrench } from 'lucide-react';
 import MasterDetailLayout from '@/components/ui/MasterDetailLayout';
 import ErrorState from '@/components/ui/ErrorState';
@@ -29,22 +29,26 @@ GroupHeader.propTypes = { label: PropTypes.string.isRequired, count: PropTypes.n
 const GROUPS = [
   { key: 'actionnable', short: 'À faire', label: 'À faire maintenant', color: 'var(--red-9)' },
   { key: 'bloque', short: 'Bloqué', label: 'Bloqué', color: 'var(--amber-9)' },
-  { key: 'projet', short: 'Projets', label: 'Projets / Support', color: 'var(--blue-9)' },
+  { key: 'projet', short: 'Projets', label: 'Projets / Support', color: 'var(--violet-9)' },
   { key: 'archive', short: 'À archiver', label: 'À archiver', color: 'var(--gray-6)' },
 ];
 const ALL = 'tout';
 
 /* ── Sélecteur de groupe, sous la recherche ─────────────────────────────── */
+// Liste déroulante plutôt que segments : cinq libellés ne tiennent pas dans le panneau.
 function GroupSelector({ value, onChange, blocks }) {
   return (
-    <SegmentedControl.Root size="1" value={value} onValueChange={onChange} style={{ width: '100%' }}>
-      {GROUPS.map((g) => (
-        <SegmentedControl.Item key={g.key} value={g.key}>
-          {g.short} ({blocks[g.key].length})
-        </SegmentedControl.Item>
-      ))}
-      <SegmentedControl.Item value={ALL}>Tout</SegmentedControl.Item>
-    </SegmentedControl.Root>
+    <Select.Root size="2" value={value} onValueChange={onChange}>
+      <Select.Trigger aria-label="Groupe d'interventions" />
+      <Select.Content>
+        {GROUPS.map((g) => (
+          <Select.Item key={g.key} value={g.key}>
+            {g.short} ({blocks[g.key].length})
+          </Select.Item>
+        ))}
+        <Select.Item value={ALL}>Tout</Select.Item>
+      </Select.Content>
+    </Select.Root>
   );
 }
 GroupSelector.propTypes = { value: PropTypes.string.isRequired, onChange: PropTypes.func.isRequired, blocks: PropTypes.object.isRequired };

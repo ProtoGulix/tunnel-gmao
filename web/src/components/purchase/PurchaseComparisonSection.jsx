@@ -244,7 +244,6 @@ export default function PurchaseComparisonSection({ orderLines, itemQuantity, it
                 <Button
                   size="1"
                   variant="soft"
-                  color="blue"
                   loading={!!saving[line.id]}
                   onClick={() => saveLine(line.id)}
                   style={{ width: '100%' }}

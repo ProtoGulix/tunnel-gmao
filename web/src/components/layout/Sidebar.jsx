@@ -30,7 +30,6 @@ import NotificationBellContainer from '@/components/layout/NotificationBellConta
 import { usePermissions } from '@/auth/usePermissions';
 import { getMenuSections, SECTION_LABELS } from '@/config/menuConfig';
 import { MOBILE_BREAKPOINT, SIDEBAR_WIDTH, MOBILE_HEADER_HEIGHT } from '@/config/layoutConfig';
-import COLOR_PALETTE from '@/config/colorPalette';
 import { version as APP_VERSION } from '@/../package.json';
 
 // 5. Hooks
@@ -45,7 +44,7 @@ const COLORS = {
   hoverBg: 'rgba(255,255,255,0.1)',
   activeBg: '#3B4F70',
   activeText: '#F8FAFD',
-  accent: COLOR_PALETTE.primary,
+  accent: 'var(--accent-9)',
   accentSoft: '#6D7F97',
   border: 'rgba(255,255,255,0.08)'
 };
@@ -218,7 +217,7 @@ export default function Sidebar({ isAuthenticated, user, onLogout, isMobile: isM
       }}>
         {renderDesktopHeader(isMobile, COLORS, notificationBell)}
 
-        <nav style={{ flex: 1, padding: '1rem 0', overflowY: 'auto' }}>
+        <nav className="sidebar-nav" style={{ flex: 1, padding: '1rem 0', overflowY: 'auto', '--sidebar-bg': COLORS.background }}>
           {/* Render main sections (maintenance, stock, production, admin) */}
           {Object.entries(menuSections).map(([sectionKey, items]) => {
             if (sectionKey === 'public' || !items || items.length === 0) return null;

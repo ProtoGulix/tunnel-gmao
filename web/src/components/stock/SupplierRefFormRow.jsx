@@ -140,7 +140,7 @@ export default function SupplierRefFormRow({ mfrRefId, initial, colSpan, onSaved
   };
 
   return (
-    <Table.Row style={{ background: 'var(--blue-2)' }}>
+    <Table.Row style={{ background: 'var(--accent-2)' }}>
       <Table.Cell colSpan={colSpan}>
         <form onSubmit={handleSubmit}>
           <Flex direction="column" gap="2" py="1">
@@ -172,7 +172,7 @@ export default function SupplierRefFormRow({ mfrRefId, initial, colSpan, onSaved
 
             <Flex justify="end" gap="2">
               <Button type="button" size="1" variant="soft" color="gray" onClick={onCancel} disabled={saving}>Annuler</Button>
-              <Button type="submit" size="1" color="blue" loading={saving}>{isEdit ? 'Enregistrer' : 'Lier'}</Button>
+              <Button type="submit" size="1" loading={saving}>{isEdit ? 'Enregistrer' : 'Lier'}</Button>
             </Flex>
           </Flex>
         </form>

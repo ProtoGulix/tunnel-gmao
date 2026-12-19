@@ -72,6 +72,10 @@ Les propriétés se modifient **sur place**, une à la fois, si votre rôle l'au
 **N° série**, **Mise en service**, **Nœud de regroupement** et **Notes**. Le code ne change
 pas : il est cité partout.
 
+Seules les propriétés renseignées s'affichent. Le bouton **Compléter la fiche (N)** déplie
+les autres pour les remplir ; **Masquer les champs vides** les replie. Sans le droit de
+modifier, les propriétés vides ne s'affichent pas.
+
 ![Section Fiche d'un équipement : classe, statut, rattachement et autres propriétés modifiables sur place](/captures/web-direction-equipement-fiche.webp)
 
 Le **Rattachement** (la mère) se choisit dans une recherche qui évite les boucles. Le

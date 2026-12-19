@@ -103,7 +103,7 @@ export default function StockFamiliesTab() {
         showSearchInput={false}
         showRefreshButton={false}
         rightActions={can(PERM.stock.createFamily) ? (
-          <Button size="2" color="blue" onClick={() => { setSelectedFamily(null); setMode('create'); }}>
+          <Button size="2" onClick={() => { setSelectedFamily(null); setMode('create'); }}>
             <Plus size={14} /> Ajouter
           </Button>
         ) : null}

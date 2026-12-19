@@ -119,7 +119,7 @@ export default function GammeStepsPanel({ plan, onSave, saving }) {
 
       {/* Enregistrer */}
       <Flex justify="end">
-        <Button size="2" color="blue" onClick={handleSave} disabled={saving || !dirty}>
+        <Button size="2" onClick={handleSave} disabled={saving || !dirty}>
           <Save size={13} />
           {saving ? 'Enregistrement…' : 'Enregistrer'}
         </Button>

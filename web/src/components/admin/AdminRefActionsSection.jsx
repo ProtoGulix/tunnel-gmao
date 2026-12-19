@@ -215,7 +215,7 @@ export function ActionCategoriesSection({ items, loading, onUpdate, onNotify }) 
               return (
                 <Fragment key={cat.id}>
                   <Table.Row
-                    style={{ cursor: 'pointer', background: isOpen ? 'var(--blue-2)' : undefined }}
+                    style={{ cursor: 'pointer', background: isOpen ? 'var(--accent-2)' : undefined }}
                     onClick={() => handleToggleExpand(cat.id)}
                   >
                     <Table.Cell>

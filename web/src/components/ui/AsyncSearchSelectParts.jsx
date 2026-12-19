@@ -93,14 +93,14 @@ export function SearchField({ search, onChange, onKeyDown, placeholder, busy, ar
       {busy
         ? <span style={{
             position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)',
-            color: 'var(--blue-9)', pointerEvents: 'none',
+            color: 'var(--accent-9)', pointerEvents: 'none',
             display: 'flex', alignItems: 'center',
           }}>
             <Loader2 size={14} style={{ animation: 'spin 0.6s linear infinite' }} />
           </span>
         : <Search size={14} style={{
             position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)',
-            color: search.length > 0 ? 'var(--blue-9)' : 'var(--gray-9)',
+            color: search.length > 0 ? 'var(--accent-9)' : 'var(--gray-9)',
             pointerEvents: 'none',
           }} />
       }

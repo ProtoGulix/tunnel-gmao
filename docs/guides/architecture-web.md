@@ -214,7 +214,6 @@ src/
 │   └── useAuth.js
 │
 ├── config/                       # Config globale uniquement
-│   ├── colorPalette.js
 │   ├── units.js
 │   ├── interventionTypes.js
 │   ├── stockReferencePatterns.js

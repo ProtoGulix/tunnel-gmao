@@ -68,7 +68,7 @@ demande déjà choisie.
 Le titre de l'intervention reprend la description de la demande, coupée à 200 caractères
 au besoin ; le texte complet reste sur la demande.
 
-1. Cliquez sur **Nouvelle intervention** (page Interventions) ou sur **Créer inter** dans
+1. Cliquez sur **Nouvelle intervention** (page Interventions) ou sur **Créer l'intervention** dans
    la [Coordination](/responsable/coordination).
 2. Cherchez l'équipement. La colonne de gauche liste ses **Demandes ouvertes**.
 3. Cliquez sur la demande à traiter. Son résumé remplace le formulaire de demande, et le

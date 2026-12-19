@@ -7,12 +7,13 @@ import { useThemeAppearance } from '@/hooks/shared/useThemeAppearance';
  * futur toggle clair/sombre puisse piloter `appearance` sans toucher au
  * bootstrap de l'app. Actuellement toujours 'light' tant qu'aucun toggle UI
  * n'appelle useThemeAppearance().setAppearance — aucun changement de rendu.
+ * Accent « iris » redéfini en bleu industriel dans styles/accent.css (ADR 0048).
  */
 export default function AppTheme({ children }) {
   const { appearance } = useThemeAppearance();
 
   return (
-    <Theme accentColor="blue" grayColor="slate" radius="medium" scaling="95%" appearance={appearance}>
+    <Theme accentColor="iris" grayColor="slate" radius="medium" scaling="95%" appearance={appearance}>
       {children}
     </Theme>
   );

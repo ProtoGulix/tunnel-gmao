@@ -213,7 +213,6 @@ export default function InterventionRequestsTab() {
             {mode !== 'create' && (
               <Button
                 size="2"
-                color="blue"
                 onClick={() => { setSelectedId(null); setMode('create'); }}
               >
                 <Plus size={14} />

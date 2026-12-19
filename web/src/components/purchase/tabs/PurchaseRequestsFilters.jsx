@@ -17,7 +17,6 @@ export function PrFilters({ status, setStatus, statuses, urgency, setUrgency }) 
           placeholder="Tous les statuts"
           aria-label="Filtrer par statut"
           variant={status ? 'soft' : 'surface'}
-          color={status ? 'blue' : undefined}
         />
         <Select.Content>
           <Select.Item value="__all__">Tous les statuts</Select.Item>

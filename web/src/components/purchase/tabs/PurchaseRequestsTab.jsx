@@ -5,6 +5,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Box } from '@radix-ui/themes';
+import PropTypes from 'prop-types';
 import ErrorState from '@/components/ui/ErrorState';
 import PurchaseRequestDetail from '@/components/purchase/PurchaseRequestDetail';
 import PurchaseRequestEditForm from '@/components/purchase-requests/PurchaseRequestEditForm';
@@ -33,8 +34,7 @@ export default function PurchaseRequestsTab({ refreshSignal, onDispatchStateChan
     status, setStatus,
     urgency, setUrgency,
     refresh, removeItem, removeItems,
-    dispatching, dispatchResult, setDispatchResult, dispatch,
-    readyToDispatch,
+    dispatching, dispatchResult, dispatch,
   } = usePurchaseRequests({ initialStatus: 'TO_QUALIFY' });
 
   useEffect(() => { if (refreshSignal) refresh(); }, [refreshSignal, refresh]);
@@ -207,3 +207,9 @@ export default function PurchaseRequestsTab({ refreshSignal, onDispatchStateChan
     </Box>
   );
 }
+
+PurchaseRequestsTab.propTypes = {
+  refreshSignal: PropTypes.number,
+  onDispatchStateChange: PropTypes.func,
+  facets: PropTypes.shape({ by_status: PropTypes.array }),
+};
