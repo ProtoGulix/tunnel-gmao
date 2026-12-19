@@ -14,6 +14,7 @@ from api.preventive_occurrences.cascade import (
     attach_tasks,
 )
 from api.settings import settings
+from api.utils.clock import today_utc
 from api.utils.status_log import skip_request_status_log
 
 logger = logging.getLogger(__name__)
@@ -374,7 +375,7 @@ class PreventiveOccurrenceRepository:
         scheduled_date = échéance glissante théorique, ou aujourd'hui si elle est passée ou sans
         historique. Retourne (occurrence créée, id de la demande système).
         """
-        today = date.today()
+        today = today_utc()
         plan = self._load_plan(plan_id)
         machine = self._load_machine(machine_id)
         validators.validate_anticipation(plan, machine)
@@ -521,7 +522,7 @@ class PreventiveOccurrenceRepository:
         Tout se passe dans la transaction de la requête : les cas prévisibles sont vérifiés
         avant d'écrire et comptés dans le rapport ; une erreur SQL remonte et annule tout.
         """
-        today = date.today()
+        today = today_utc()
         plans = self._load_active_plans()
 
         generated = 0

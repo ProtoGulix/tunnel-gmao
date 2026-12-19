@@ -10,7 +10,6 @@ select = ["E", "F", "W", "I", "B"]
 ignore = [
     "E501",  # la longueur de ligne est gérée par le formateur
     "B905",  # zip(cols, row) sur des curseurs de même longueur : strict= n'apporte rien ici
-    "B904",  # raise ... from e : 43 occurrences, reprise progressive (docs/backlog/raise-from.md)
 ]
 
 [lint.per-file-ignores]

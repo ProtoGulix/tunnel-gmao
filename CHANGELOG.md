@@ -13,6 +13,16 @@ mobile/CHANGELOG.md.
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
 - Icônes de titre, compteurs et quantités en gris ; jour courant du planning à la couleur principale.
 
+### Sécurité
+- Export CSV d'une commande fournisseur : nom de fichier assaini.
+- Mobile : plus aucune police chargée depuis Google.
+- Installation : base de données sans privilèges inutiles, API en système de fichiers en lecture seule.
+
+### [interne]
+- Migration 0031 : index sur `intervention_action.intervention_id`.
+- Date du jour de l'API en UTC, comme la base ; conversion des décimaux unique.
+- Exceptions chaînées (`raise … from e`), règle ruff B904 réactivée.
+
 ## [5.17.0] — 2026-12-19
 
 ### Modifié

@@ -1,6 +1,5 @@
 import logging
 from datetime import datetime, timezone
-from decimal import Decimal
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
@@ -9,6 +8,7 @@ from fastapi import HTTPException
 from api.db import get_connection, release_connection
 from api.errors.exceptions import NotFoundError, raise_db_error
 from api.supplier_orders.validators import SupplierOrderValidator
+from api.utils.decimals import decimals_to_float
 from api.utils.search import build_search_clause
 
 logger = logging.getLogger(__name__)
@@ -19,13 +19,6 @@ class SupplierOrderRepository:
 
     def _get_connection(self):
         return get_connection()
-
-    def _convert_decimals(self, data: Dict[str, Any]) -> Dict[str, Any]:
-        """Convertit les Decimal en float pour la sérialisation JSON"""
-        for key, value in data.items():
-            if isinstance(value, Decimal):
-                data[key] = float(value)
-        return data
 
     def _map_supplier(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """Mappe les colonnes supplier en objet imbriqué"""
@@ -188,7 +181,7 @@ class SupplierOrderRepository:
             cols = [desc[0] for desc in cur.description]
             results = []
             for row in rows:
-                line = self._convert_decimals(dict(zip(cols, row)))
+                line = decimals_to_float(dict(zip(cols, row)))
                 line['competing_order_lines'] = line.get('competing_order_lines') or []
                 line['competing_orders_count'] = len(line['competing_order_lines'])
                 line['linked_purchase_requests'] = line.get('linked_purchase_requests') or []
@@ -328,7 +321,7 @@ class SupplierOrderRepository:
 
             items = []
             for row in rows:
-                order = self._convert_decimals(dict(zip(cols, row)))
+                order = decimals_to_float(dict(zip(cols, row)))
                 order = self._map_supplier(order)
                 order = self._compute_age_fields(order)
                 items.append(order)
@@ -369,7 +362,7 @@ class SupplierOrderRepository:
                 raise NotFoundError(f"Commande {order_id} non trouvée")
 
             cols = [desc[0] for desc in cur.description]
-            result = self._convert_decimals(dict(zip(cols, row)))
+            result = decimals_to_float(dict(zip(cols, row)))
             result = self._map_supplier(result)
             result = self._compute_age_fields(result)
             result['lines'] = self._get_order_lines(order_id, conn)
@@ -408,7 +401,7 @@ class SupplierOrderRepository:
                 raise NotFoundError(f"Commande {order_number} non trouvée")
 
             cols = [desc[0] for desc in cur.description]
-            result = self._convert_decimals(dict(zip(cols, row)))
+            result = decimals_to_float(dict(zip(cols, row)))
             result = self._map_supplier(result)
             result = self._compute_age_fields(result)
             result['lines'] = self._get_order_lines(str(result['id']), conn)
@@ -601,7 +594,7 @@ class SupplierOrderRepository:
 
             results = []
             for row in rows:
-                line = self._convert_decimals(dict(zip(cols, row)))
+                line = decimals_to_float(dict(zip(cols, row)))
 
                 is_v4 = line.get('part_id') is not None
 
@@ -729,7 +722,7 @@ class SupplierOrderRepository:
                 raise NotFoundError(f"Commande {order_id} non trouvée")
 
             cols = [desc[0] for desc in cur.description]
-            result = self._convert_decimals(dict(zip(cols, row)))
+            result = decimals_to_float(dict(zip(cols, row)))
             result = self._map_supplier(result)
             result['lines'] = self._get_export_lines(order_id, conn)
 

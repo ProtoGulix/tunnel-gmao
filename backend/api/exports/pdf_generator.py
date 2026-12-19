@@ -7,6 +7,7 @@ from weasyprint import HTML
 
 from api.errors.exceptions import RenderError
 from api.settings import settings
+from api.utils.clock import now_utc
 
 
 class PDFGenerator:
@@ -27,7 +28,7 @@ class PDFGenerator:
         """Rend le template Jinja2 avec les données"""
         try:
             template = self.env.get_template(template_file or settings.EXPORT_TEMPLATE_FILE)
-            data['now'] = datetime.now().strftime('%Y-%m-%d')
+            data['now'] = now_utc().strftime('%Y-%m-%d')
 
             # Add version information
             data['api_version'] = settings.API_VERSION
@@ -46,7 +47,7 @@ class PDFGenerator:
                 data['logo_path'] = ""
             return template.render(**data)
         except Exception as e:
-            raise RenderError(f"Erreur rendu template: {str(e)}")
+            raise RenderError(f"Erreur rendu template: {str(e)}") from e
 
     def generate_pdf(self, html_content: str) -> bytes:
         """Convertit HTML en PDF avec WeasyPrint"""
@@ -54,7 +55,7 @@ class PDFGenerator:
             pdf_bytes = HTML(string=html_content).write_pdf()
             return pdf_bytes
         except Exception as e:
-            raise RenderError(f"Erreur génération PDF: {str(e)}")
+            raise RenderError(f"Erreur génération PDF: {str(e)}") from e
 
     def _format_date(self, date_value) -> str:
         """Filtre Jinja2: formate date ISO en YYYY-MM-DD"""

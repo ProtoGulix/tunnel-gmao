@@ -20,6 +20,7 @@ from api.exports.qr_generator import QRGenerator
 from api.exports.repo import ExportRepository
 from api.exports.schemas import MarkPrintedRequest
 from api.limiter import limiter
+from api.utils.clock import now_utc
 from api.utils.response import single
 
 logger = logging.getLogger(__name__)
@@ -37,8 +38,8 @@ def _parse_period(date_from: str, date_to: str):
     try:
         start = date.fromisoformat(date_from)
         end = date.fromisoformat(date_to)
-    except ValueError:
-        raise ValidationError("Format de date invalide. Attendu AAAA-MM-JJ")
+    except ValueError as e:
+        raise ValidationError("Format de date invalide. Attendu AAAA-MM-JJ") from e
     if start > end:
         raise ValidationError("date_from doit être antérieure ou égale à date_to")
     return start, end
@@ -64,7 +65,7 @@ def _merge_pdf(htmls: List[str]) -> bytes:
         return docs[0].copy(pages).write_pdf()
     except Exception as e:
         logger.error("Erreur assemblage PDF : %s", e, exc_info=e)
-        raise RenderError("Erreur génération PDF")
+        raise RenderError("Erreur génération PDF") from e
 
 
 def _read_closed(date_from: str, date_to: str, equipement_id: Optional[str], include_printed: bool):
@@ -77,8 +78,8 @@ def _read_closed(date_from: str, date_to: str, equipement_id: Optional[str], inc
     if equipement_id:
         try:
             UUID(equipement_id)
-        except ValueError:
-            raise ValidationError("Format UUID invalide pour equipement_id")
+        except ValueError as e:
+            raise ValidationError("Format UUID invalide pour equipement_id") from e
 
     rows = ExportRepository().list_closed_interventions(
         start, end, equipement_id, MAX_BULK_SHEETS + 1, include_printed
@@ -224,8 +225,8 @@ def export_intervention_pdf(intervention_id: str, request: Request):
     # Validate UUID format
     try:
         UUID(intervention_id)
-    except ValueError:
-        raise ValidationError("Format UUID invalide")
+    except ValueError as e:
+        raise ValidationError("Format UUID invalide") from e
 
     # Fetch intervention data
     repo = ExportRepository()
@@ -269,8 +270,8 @@ def export_intervention_qrcode(intervention_id: str):
     # Validate UUID format
     try:
         UUID(intervention_id)
-    except ValueError:
-        raise ValidationError("Format UUID invalide")
+    except ValueError as e:
+        raise ValidationError("Format UUID invalide") from e
 
     # Get intervention code for filename
     repo = ExportRepository()
@@ -319,17 +320,17 @@ def _parse_iso_week(week_iso: str):
     """Retourne (monday, friday, week_number, year) depuis 'YYYY-Www'."""
     try:
         monday = datetime.strptime(f"{week_iso}-1", "%G-W%V-%u").date()
-    except ValueError:
+    except ValueError as e:
         raise ValidationError(
             f"Format de semaine invalide : '{week_iso}'. Attendu YYYY-Www (ex: 2026-W24)"
-        )
+        ) from e
     friday = monday + timedelta(days=4)
     iso_cal = monday.isocalendar()
     return monday, friday, iso_cal[1], iso_cal[0]
 
 
 def _current_iso_week() -> str:
-    iso = datetime.now().isocalendar()
+    iso = now_utc().isocalendar()
     return f"{iso[0]}-W{iso[1]:02d}"
 
 
@@ -372,8 +373,8 @@ def export_planning_semaine(
     """
     try:
         UUID(tech_id)
-    except ValueError:
-        raise ValidationError("Format UUID invalide pour tech_id")
+    except ValueError as e:
+        raise ValidationError("Format UUID invalide pour tech_id") from e
 
     week_iso = week or _current_iso_week()
     monday, friday, week_number, year = _parse_iso_week(week_iso)
@@ -445,7 +446,7 @@ def export_planning_semaine(
         "tasks_by_day": tasks_by_day,
         "extras": extras,
         "extras_week_label": extras_week_label,
-        "now": datetime.now().strftime("%d/%m/%Y"),
+        "now": now_utc().strftime("%d/%m/%Y"),
     }
 
     generator = PDFGenerator()

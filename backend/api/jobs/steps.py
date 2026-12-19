@@ -12,6 +12,7 @@ from api.jobs.repo import JobsRepository
 from api.notifications.repo import NotificationRepository
 from api.preventive_occurrences.repo import PreventiveOccurrenceRepository
 from api.settings import settings
+from api.utils.clock import today_utc
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +42,7 @@ def notify_preventive_overdue(today: Optional[date] = None) -> Dict[str, int]:
     pour une même occurrence. Une occurrence close (terminée, ignorée, annulée) n'est plus
     lue : plus rien n'est émis.
     """
-    today = today or date.today()
+    today = today or today_utc()
     notifications = NotificationRepository()
     notified = 0
     for occ in JobsRepository().list_overdue_occurrences(today):
@@ -87,7 +88,7 @@ def notify_idle_interventions(today: Optional[date] = None) -> Dict[str, int]:
     Une nouvelle action déplace la dernière activité donc remet le compte à zéro ; une
     intervention fermée n'est plus lue.
     """
-    today = today or date.today()
+    today = today or today_utc()
     notifications = NotificationRepository()
     notified = 0
     for inter in JobsRepository().list_open_interventions_activity():

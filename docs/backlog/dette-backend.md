@@ -13,9 +13,6 @@ Règles à trancher :
   test d'idempotence de repair.
 
 Ménage :
-- `datetime.now()` sans fuseau (intervention_tasks/repo.py:717, purchase_requests/repo.py:115,177,
-  intervention_actions/repo.py:653,872, validators.py:121, exports/routes.py, pdf_generator.py:30,
-  jobs/scheduler.py:102) : voir coherence-decimal-et-timezone.md.
 - Seuils en dur (supplier_orders/repo.py:67-68, constants.py:9, equipements/routes.py:34) :
   voir magic-numbers-en-config.md.
 - 108 `class Config` Pydantic à convertir en `model_config`.

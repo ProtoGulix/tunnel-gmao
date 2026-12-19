@@ -1,10 +1,10 @@
-from decimal import Decimal
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
 from api.audits.events import record_audit_event
 from api.db import get_connection, release_connection
 from api.errors.exceptions import NotFoundError, raise_db_error
+from api.utils.decimals import decimals_to_float
 
 
 class StockItemSupplierRepository:
@@ -12,13 +12,6 @@ class StockItemSupplierRepository:
 
     def _get_connection(self):
         return get_connection()
-
-    def _convert_decimals(self, data: Dict[str, Any]) -> Dict[str, Any]:
-        """Convertit les Decimal en float pour la sérialisation JSON"""
-        for key, value in data.items():
-            if isinstance(value, Decimal):
-                data[key] = float(value)
-        return data
 
     def _map_manufacturer(self, row: Dict[str, Any]) -> Dict[str, Any]:
         """Extrait les colonnes mi_* en objet manufacturer_item imbriqué"""
@@ -89,9 +82,7 @@ class StockItemSupplierRepository:
             rows = cur.fetchall()
             cols = [desc[0] for desc in cur.description]
 
-            return [
-                self._map_manufacturer(self._convert_decimals(dict(zip(cols, row)))) for row in rows
-            ]
+            return [self._map_manufacturer(decimals_to_float(dict(zip(cols, row)))) for row in rows]
         except Exception as e:
             raise_db_error(e, "opération")
         finally:
@@ -124,7 +115,7 @@ class StockItemSupplierRepository:
                 raise NotFoundError(f"Référence fournisseur {ref_id} non trouvée")
 
             cols = [desc[0] for desc in cur.description]
-            return self._map_manufacturer(self._convert_decimals(dict(zip(cols, row))))
+            return self._map_manufacturer(decimals_to_float(dict(zip(cols, row))))
         except NotFoundError:
             raise
         except Exception as e:
@@ -157,9 +148,7 @@ class StockItemSupplierRepository:
             rows = cur.fetchall()
             cols = [desc[0] for desc in cur.description]
 
-            return [
-                self._map_manufacturer(self._convert_decimals(dict(zip(cols, row)))) for row in rows
-            ]
+            return [self._map_manufacturer(decimals_to_float(dict(zip(cols, row)))) for row in rows]
         except Exception as e:
             raise_db_error(e, "opération")
         finally:
@@ -190,9 +179,7 @@ class StockItemSupplierRepository:
             rows = cur.fetchall()
             cols = [desc[0] for desc in cur.description]
 
-            return [
-                self._map_manufacturer(self._convert_decimals(dict(zip(cols, row)))) for row in rows
-            ]
+            return [self._map_manufacturer(decimals_to_float(dict(zip(cols, row)))) for row in rows]
         except Exception as e:
             raise_db_error(e, "opération")
         finally:
