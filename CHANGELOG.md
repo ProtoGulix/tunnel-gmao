@@ -8,6 +8,9 @@ mobile/CHANGELOG.md.
 
 ## Non publié
 
+### Corrigé
+- Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
+
 ### Modifié
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
