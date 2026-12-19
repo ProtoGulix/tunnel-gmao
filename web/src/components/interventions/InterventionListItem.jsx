@@ -30,7 +30,8 @@ function getBlockMarker(interv) {
     return { color: 'var(--amber-9)', label: STATUS_CONFIG[status]?.label };
   }
   const cfg = PRIORITY_CONFIG[interv.priority?.toLowerCase()] ?? PRIORITY_CONFIG.normal;
-  return { color: `var(--${cfg.color}-9)`, label: `Priorité : ${cfg.label}` };
+  const color = cfg.variant === 'outline' ? 'var(--gray-6)' : `var(--${cfg.color}-9)`;
+  return { color, label: `Priorité : ${cfg.label}` };
 }
 
 /* Badges de droite de la ligne 1 : statut s'il apporte une information, échéance si encore ouverte */

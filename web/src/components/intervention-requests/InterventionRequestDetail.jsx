@@ -341,7 +341,7 @@ function RequestPriority({ detail, editable, onChange }) {
           </Select.Content>
         </Select.Root>
       ) : (
-        <Badge color={PRIORITY_CONFIG[current.code].color} variant="soft" size="1">{current.label}</Badge>
+        <Badge color={PRIORITY_CONFIG[current.code].color} variant={PRIORITY_CONFIG[current.code].variant} size="1">{current.label}</Badge>
       )}
       {error && <Text size="1" color="red">{error}</Text>}
     </Flex>

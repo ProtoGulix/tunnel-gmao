@@ -12,10 +12,11 @@ export const STATUS_CONFIG = {
 };
 
 export const PRIORITY_CONFIG = {
-  urgent:    { color: 'red',    border: 'var(--red-7)',    bg: 'var(--red-2)',    label: 'Urgent'    },
-  important: { color: 'orange', border: 'var(--orange-7)', bg: 'var(--orange-2)', label: 'Important' },
-  normal:    { color: 'gray',   border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Normale'   },
-  faible:    { color: 'gray',   border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Faible'    },
+  // Normale et Faible en gris : Faible se distingue par un badge au trait (variant outline)
+  urgent:    { color: 'red',    variant: 'soft',    border: 'var(--red-7)',    bg: 'var(--red-2)',    label: 'Urgent'    },
+  important: { color: 'orange', variant: 'soft',    border: 'var(--orange-7)', bg: 'var(--orange-2)', label: 'Important' },
+  normal:    { color: 'gray',   variant: 'soft',    border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Normale'   },
+  faible:    { color: 'gray',   variant: 'outline', border: 'var(--gray-4)',   bg: 'var(--gray-2)',   label: 'Faible'    },
 };
 
 /**
@@ -86,8 +87,8 @@ export const PRIORITY_COLORS = {
   },
   normal: {
     label: PRIORITY_CONFIG.normal.label,
-    activeBg: 'var(--gray-9)',
-    hoverBg: 'var(--gray-7)',
+    activeBg: 'var(--gray-11)',
+    hoverBg: 'var(--gray-9)',
     inactiveBg: 'var(--gray-3)',
     textActive: 'white',
     textInactive: 'var(--gray-10)',

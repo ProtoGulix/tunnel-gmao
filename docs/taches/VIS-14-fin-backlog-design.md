@@ -21,7 +21,9 @@ préventifs, Bilan, accueil acheteur) reçoivent `px="5"` (24 px, celle de `Page
 
 Priorité « Normale » : `gray` dans `PRIORITY_CONFIG`, `PRIORITY_BADGE_COLORS`,
 `PRIORITY_BADGES`, le choix de priorité du formulaire et le bouton actif (`PRIORITY_COLORS`).
-Seules « Urgent » et « Important » restent colorées. Mobile non touché (accent `#1F3A5F`,
+Seules « Urgent » et « Important » restent colorées. Pour ne pas confondre « Normale » et
+« Faible » (remarque de l'utilisateur à la relecture) : « Faible » en badge au trait (`variant`
+dans `PRIORITY_CONFIG`), repère de ligne en gris clair, bouton actif « Normale » plus foncé. Mobile non touché (accent `#1F3A5F`,
 hors périmètre).
 
 Bleus 5e :
