@@ -34,7 +34,7 @@ def _machine(instance, parent=None):
 def _intervention(instance, machine, type_inter, reported, status, printed=False, closed_on=None):
     """Insère une intervention ; closed_on pose le passage à 'ferme' dans le journal."""
     iid = str(
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "status_actual, reported_date) VALUES ('TDB', %s, %s, %s, %s, %s) RETURNING id",
             (machine, type_inter, secrets.token_hex(3).upper(), status, reported),

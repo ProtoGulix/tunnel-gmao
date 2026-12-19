@@ -213,7 +213,7 @@ def test_intervention_ancienne_sans_demande_se_supprime_sans_issue(client, admin
     """Données d'avant la séparation (ADR 0019 point 3) : aucune issue à choisir."""
     pilote = admin.id
     intervention_id = str(
-        instance.sql(
+        instance.sql_without_request_check(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
             "VALUES ('Ancienne', %s, 'CUR', %s, 'AN') RETURNING id",
             (machine(instance), pilote),

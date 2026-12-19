@@ -35,7 +35,7 @@ def _machine(instance):
 
 def _intervention(instance, machine, type_inter, reported, priority="normal", status="ouvert"):
     return str(
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "status_actual, reported_date, priority) VALUES ('ORG', %s, %s, %s, %s, %s, %s) "
             "RETURNING id",

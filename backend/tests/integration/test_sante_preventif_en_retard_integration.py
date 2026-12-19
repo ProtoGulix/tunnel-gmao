@@ -52,7 +52,7 @@ def test_urgence_garde_sa_raison_malgre_le_preventif_en_retard(instance, client,
     plan = _plan(instance, classe, jours=30)
     di = _demande(instance, machine, f"{date.today() - timedelta(days=40)} 10:00+00")
     _occurrence(instance, plan, machine, date.today() - timedelta(days=40), "completed", di)
-    instance.sql(
+    instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, priority) "
         "VALUES ('Urgence', %s, 'CUR', 'IT', 'urgent')",
         (machine,),

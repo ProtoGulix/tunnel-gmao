@@ -46,7 +46,7 @@ def _demande_nulle(instance, tag):
     machine = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, %s) RETURNING id::text", (tag, tag)
     )[0][0]
-    intervention = instance.sql(
+    intervention = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials) "
         "VALUES (%s, %s, 'CUR', 'IT') RETURNING id::text",
         (tag, machine),

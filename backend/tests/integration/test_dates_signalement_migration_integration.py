@@ -41,7 +41,7 @@ def _intervention(instance, code, reported_date=None, log_date=None):
     else:
         machine_id = str(machine[0][0])
     intervention_id = str(uuid.uuid4())
-    instance.sql(
+    instance.insert_intervention(
         "INSERT INTO intervention (id, title, machine_id, type_inter, tech_initials, "
         "reported_date) VALUES (%s, 'Reprise', %s, 'CUR', 'IB', %s)",
         (intervention_id, machine_id, reported_date),

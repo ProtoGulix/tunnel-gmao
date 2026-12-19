@@ -59,7 +59,7 @@ def test_base_neuve_a_les_huit_types_et_les_cles_etrangeres(instance):
     assert instance.sql(_FKS) == _NOMS_FK
     machine = _machine(instance, "TYP-NEUVE")
     with pytest.raises(psycopg2.errors.ForeignKeyViolation):
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials) "
             "VALUES ('Inconnu', %s, 'ZZZ', 'IT')",
             (machine,),
@@ -94,7 +94,7 @@ def test_code_orphelin_preexistant_rattrape(instance):
     machine = _machine(instance, "TYP-ORPHELIN")
     for statement in module.downgrade_statements():
         instance.sql(statement)
-    instance.sql(
+    instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials) "
         "VALUES ('Ancien', %s, 'ZZ1', 'IT')",
         (machine,),
