@@ -26,6 +26,7 @@ mobile/CHANGELOG.md.
 - Dépendances mises à jour sans changement majeur : PyJWT 2.15.1, Pillow 12.3.0, python-dotenv 1.2.4, psycopg2-binary 2.9.13, FastAPI 0.109.1, `npm audit fix` du web et du mobile (spike 0006).
 - FastAPI 0.136.3, Starlette 1.11.2, python-multipart 0.0.37, uvicorn 0.58.0 (failles connues de déni de service corrigées).
 - WeasyPrint 70.0 (fiches PDF inchangées).
+- Mobile : react-router 7 (redirection ouverte corrigée).
 
 ## [5.17.0] — 2026-12-19
 

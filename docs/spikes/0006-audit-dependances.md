@@ -33,7 +33,7 @@ Par ordre de priorité :
    par les utilisateurs : exposition modérée. Contrôle visuel des PDF nécessaire.
 3. **Pillow 12 → 13.** ~20 avis de plus ; exposition faible (aucune image envoyée par un
    utilisateur n'est ouverte).
-4. **Mobile : react-router 6 → 7** (redirection ouverte par `\` dans `<Link>`, part au
+4. **Fait pour react-router (INS-07)** : react-router-dom 7.18.8 sur le mobile. Proposition initiale : **Mobile : react-router 6 → 7** (redirection ouverte par `\` dans `<Link>`, part au
    navigateur), **vite 5 → 8**, `@vitejs/plugin-react`, `vite-plugin-pwa` (serveur de dev
    seulement : la production sert des fichiers statiques). Le web est déjà en react-router 7.
 5. **Outillage** sans effet en production : eslint 10, vite 8 et vite-plugin-pwa 2 côté web,
