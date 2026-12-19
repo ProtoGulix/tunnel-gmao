@@ -153,7 +153,7 @@ class AdminUserRepository:
             if conn:
                 conn.rollback()
             if "unique" in str(e).lower():
-                raise ConflictError(f"Email déjà utilisé : {email}")
+                raise ConflictError(f"Email déjà utilisé : {email}") from e
             _raise(e, "création utilisateur")
         finally:
             if conn:

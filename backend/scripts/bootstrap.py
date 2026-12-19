@@ -8,6 +8,8 @@ Variables d'environnement :
     DATABASE_URL_OWNER  rôle propriétaire (migrations, rôles, seeds)
     DATABASE_URL        rôle applicatif, créé ou mis à jour (mot de passe) ici
     ADMIN_EMAIL         email du premier admin (requis tant qu'aucun admin actif n'existe)
+    ADMIN_INITIAL_PASSWORD  mot de passe du premier admin (install.sh) ; jamais affiché.
+                        Absent : mot de passe aléatoire affiché une fois dans les journaux.
 
 Code de sortie 0 si la base est prête, 1 sinon. Relancé sur une base déjà
 installée, il ne change rien d'important : pas de nouvel admin, aucune permission modifiée
@@ -261,10 +263,19 @@ def ensure_admin_email_is_free(conn, email: str) -> None:
             )
 
 
-def create_first_admin(conn, email: str) -> str:
-    """Crée l'admin avec un mot de passe aléatoire haché en bcrypt (comme api/admin/repo.py)."""
-    alphabet = string.ascii_letters + string.digits
-    password = "".join(secrets.choice(alphabet) for _ in range(20))
+def initial_password_from_env() -> str | None:
+    """Mot de passe fourni par deploy/.env, ou None pour en tirer un au hasard."""
+    value = os.environ.get("ADMIN_INITIAL_PASSWORD", "").strip()
+    if value and len(value) < 12:
+        raise BootstrapError("ADMIN_INITIAL_PASSWORD trop court : 12 caractères au moins")
+    return value or None
+
+
+def create_first_admin(conn, email: str, password: str | None = None) -> str:
+    """Crée l'admin, mot de passe haché en bcrypt (comme api/admin/repo.py)."""
+    if password is None:
+        alphabet = string.ascii_letters + string.digits
+        password = "".join(secrets.choice(alphabet) for _ in range(20))
     password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
     with conn.cursor() as cur:
         cur.execute("SELECT id FROM tunnel_role WHERE code = 'ADMIN'")
@@ -282,7 +293,19 @@ def create_first_admin(conn, email: str) -> str:
     return password
 
 
-def announce_admin(email: str, password: str) -> None:
+def announce_admin(email: str, password: str | None) -> None:
+    """Sans mot de passe à montrer (fourni par deploy/.env), seul son emplacement est écrit."""
+    if password is None:
+        sys.stdout.write(
+            "\n"
+            "==============================================================\n"
+            " PREMIER ADMINISTRATEUR CRÉÉ. Changez le mot de passe après la connexion.\n"
+            f"   email                : {email}\n"
+            "   mot de passe initial : ADMIN_INITIAL_PASSWORD dans deploy/.env\n"
+            "==============================================================\n\n"
+        )
+        sys.stdout.flush()
+        return
     sys.stdout.write(
         "\n"
         "==============================================================\n"
@@ -313,8 +336,10 @@ def main() -> int:
                 ensure_admin_email_is_free(conn, email)
             sync_and_apply_default_permissions(conn)
             if email:
+                initial = initial_password_from_env()
                 seed_first_install(conn)
-                announce_admin(email, create_first_admin(conn, email))
+                password = create_first_admin(conn, email, initial)
+                announce_admin(email, None if initial else password)
         finally:
             conn.close()
     except BootstrapError as exc:

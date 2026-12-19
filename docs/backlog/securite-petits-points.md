@@ -1,15 +1,12 @@
 # Petits points de sécurité (tri du 2026-11-19)
 
 Réserves des étapes 2, 3c, 3d, 5 et de la bascule, toujours vraies. Gravité faible.
+Traités le 2026-12-19 (INS-02) : nom du CSV fournisseur assaini, Compose durci (`db` sans
+capacités inutiles, `api` en lecture seule), polices Google retirées du mobile et de la CSP, mot de passe du premier admin
+hors des journaux (`ADMIN_INITIAL_PASSWORD` dans deploy/.env).
 
-- Nom du CSV des commandes fournisseur non assaini dans Content-Disposition :
-  backend/api/supplier_orders/routes.py:167, backend/config/export_templates.py:241-262.
-- Compose : `db` sans no-new-privileges ni cap_drop ; `api` sans read_only
-  (deploy/docker-compose.yml:8-27).
-- Mobile : polices Google chargées depuis l'extérieur (mobile/index.html:11-13), autorisées
-  par la CSP (deploy/nginx/tunnel.conf.template:26). Contraire au principe 5.
-- Mot de passe du premier admin affiché dans les logs (backend/scripts/bootstrap.py:279-290),
-  sans changement forcé ni consigne de purge (deploy/README.md:20-31).
+- Premier admin : pas de changement de mot de passe forcé à la première connexion
+  (le mot de passe n'est plus dans les journaux depuis INS-02).
 - Aucun test ne fige la liste des routes publiques (backend/api/auth/middleware.py:15-24).
 - deploy/web.Dockerfile.dockerignore ne liste ni archives-bascule ni bascule.conf.
 - Bascule : `inspect.json` d'archive écrit sans chmod (deploy/basculer-production.sh:276).

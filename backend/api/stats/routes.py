@@ -24,6 +24,7 @@ from api.stats.schemas import (
     QualiteDonneesResponse,
     ServiceStatusResponse,
 )
+from api.utils.clock import today_utc
 
 router = APIRouter(prefix="/stats", tags=["stats"], dependencies=[Depends(require_authenticated)])
 
@@ -37,7 +38,7 @@ def get_service_status(
 ):
     """Calcule les métriques de santé du service de maintenance."""
     if not end_date:
-        end_date = date.today()
+        end_date = today_utc()
     if not start_date:
         start_date = end_date - timedelta(days=90)
     repo = StatsRepository()
@@ -54,7 +55,7 @@ def get_charge_technique(
 ):
     """[BETA] Analyse de la charge technique: où va le temps de maintenance et quelle part est évitable."""
     if not end_date:
-        end_date = date.today()
+        end_date = today_utc()
     if not start_date:
         start_date = end_date - timedelta(days=90)
 
@@ -75,7 +76,7 @@ def get_anomalies_saisie(
 ):
     """[BETA] Détecte les anomalies de saisie des actions d'intervention."""
     if not end_date:
-        end_date = date.today()
+        end_date = today_utc()
     if not start_date:
         start_date = end_date - timedelta(days=90)
     repo = StatsRepository()
@@ -183,7 +184,7 @@ def get_audit_synthese(
     """Synthèse de l'audit et du partage des tâches (ADR 0032) : chiffres d'équipe, jamais par personne."""
     if not 1 <= months <= AUDIT_SYNTHESE_MAX_MONTHS:
         raise ValidationError(f"months doit être compris entre 1 et {AUDIT_SYNTHESE_MAX_MONTHS}")
-    end = date.today()
+    end = today_utc()
     index = end.year * 12 + (end.month - 1) - (months - 1)
     start = date(index // 12, index % 12 + 1, 1)
     return AuditSyntheseRepository().get_synthese(start, end)

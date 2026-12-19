@@ -19,6 +19,7 @@ from api.supplier_orders.schemas import (
 from api.supplier_orders.validators import SupplierOrderValidator
 from api.utils.csv_safety import neutralize_csv_row
 from api.utils.response import paginated, referentiel, single
+from api.utils.sanitizer import safe_filename
 from config.export_templates import (
     format_csv_row,
     get_csv_filename,
@@ -159,12 +160,12 @@ def export_supplier_order_csv(order_id: str):
         writer.writerow(neutralize_csv_row(format_csv_row(line)))
 
     output.seek(0)
-    filename = get_csv_filename(data.get('order_number', order_id))
+    filename = safe_filename(get_csv_filename(data.get('order_number', order_id)), "commande.csv")
 
     return StreamingResponse(
         iter([output.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": f"attachment; filename={filename}"},
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 
 

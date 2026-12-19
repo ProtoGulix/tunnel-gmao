@@ -20,6 +20,7 @@ from api.preventive_occurrences.schemas import (
 from api.preventive_occurrences.validators import skip_reason_from_choice
 from api.settings import settings
 from api.utils.audit import list_entity_reasons
+from api.utils.clock import today_utc
 from api.utils.response import single
 
 router = APIRouter(
@@ -67,7 +68,7 @@ def get_schedule(
     if state is not None and state not in SCHEDULE_STATES:
         raise ValidationError(f"state invalide : {', '.join(SCHEDULE_STATES)}")
     return PreventiveOccurrenceRepository().get_schedule(
-        today=date.today(),
+        today=today_utc(),
         lead_days=settings.PREVENTIVE_LEAD_DAYS,
         machine_id=machine_id,
         include_descendants=include_descendants,

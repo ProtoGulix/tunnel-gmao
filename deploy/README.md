@@ -20,16 +20,18 @@ prend quelques minutes. Ensuite, ouvrir <http://127.0.0.1:8080> (front web) ou
 ## Premier administrateur
 
 Au premier démarrage, l'installation de la base crée le compte de l'adresse
-`ADMIN_EMAIL` avec un mot de passe aléatoire, affiché une seule fois dans les
-journaux de l'API :
+`ADMIN_EMAIL` avec le mot de passe saisi pendant `install.sh` (deux fois, masqué,
+12 caractères au moins), rangé dans `deploy/.env` (`ADMIN_INITIAL_PASSWORD`) et jamais
+écrit dans les journaux. Sans terminal, il vient de la variable `ADMIN_PASSWORD`, ou
+il est tiré au hasard :
 
 ```sh
-docker compose logs api
+grep ADMIN_INITIAL_PASSWORD .env
 ```
 
-Le mot de passe est à changer à la première connexion. S'il a été perdu avant la
-première connexion, supprimer la base (`docker compose down -v`, **efface toutes les
-données**) et recommencer, uniquement sur une installation vide.
+Après le premier démarrage, cette ligne peut être retirée de `.env`. Sans cette ligne (`.env`
+antérieur), un mot de passe aléatoire est affiché une seule fois dans
+`docker compose logs api`.
 
 ## HTTPS obligatoire hors réseau interne
 

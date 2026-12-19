@@ -41,6 +41,6 @@ Options de mise au point : `CAPTURES_ONLY=id1,id2` ne prend que ces captures,
   supprimée : `docker-compose.demo.yml` fixe les étiquettes `tunnel-demo-api:local` et
   `tunnel-demo-web:local`, partagées avec la démonstration publique.
 - Compte administrateur (`compte` : `admin` dans le manifeste) : il n'existe que sur cette
-  instance jetable (`admin@guide.example.com`), son mot de passe aléatoire est lu dans les
-  journaux de son API. Aucun accès à la démonstration publique ni à la base de dev.
+  instance jetable (`admin@guide.example.com`), son mot de passe aléatoire est écrit dans
+  son fichier d'environnement. Aucun accès à la démonstration publique ni à la base de dev.
 - Les données sont celles du scénario fictif : relire chaque capture avant publication.

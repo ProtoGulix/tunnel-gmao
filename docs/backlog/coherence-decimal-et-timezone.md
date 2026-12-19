@@ -1,10 +1,10 @@
 # Cohérence Decimal et fuseaux horaires
 
-- supplier_orders/repo.py convertit Decimal en float, purchase_requests/repo.py non. Uniformiser.
-- Certains repos utilisent datetime.now() sans fuseau. Standardiser sur UTC.
+Traité le 2026-12-19 (INS-03) : une seule conversion des Decimal (`api/utils/decimals.py`),
+une seule date du jour de l'API, en UTC comme la base (`api/utils/clock.py`, plus aucun
+`datetime.now()` sans fuseau ni `date.today()` dans api/).
 
-Constat du 2026-11-14 (AUDC) : la génération préventive date ses occurrences avec
-`date.today()` (heure locale du processus de l'API, preventive_occurrences/repo.py:207)
-alors que la base est en UTC (`CURRENT_DATE`). Juste après minuit, les deux dates
-diffèrent ; un test en dépendait (corrigé pour utiliser date.today()). Fixer une seule
-source de « date du jour » (fuseau de l'usine) pour l'API et la base.
+Reste ouvert, décision de l'utilisateur : la date du jour suit l'UTC, pas le fuseau de
+l'usine. Entre minuit et 1 h (2 h l'été) heure française, « aujourd'hui » vaut encore la
+veille pour l'API comme pour la base (génération préventive, retards, dates par défaut). Le
+corriger demande de fixer le fuseau de l'usine pour l'API et pour la session PostgreSQL.

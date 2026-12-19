@@ -4,6 +4,7 @@ import re
 from datetime import date
 
 from api.errors.exceptions import ValidationError
+from api.utils.clock import today_utc
 
 _DEFAULT_CODE_PATTERN = re.compile(r"^EQ(\d+)$")
 
@@ -94,7 +95,7 @@ def resolve_dashboard_period(
     Défaut : du 1er jour du mois d'il y a 11 mois jusqu'à aujourd'hui (12 mois calendaires,
     mois courant inclus). Refuse une période inversée ou de plus de 10 ans (400).
     """
-    today = today or date.today()
+    today = today or today_utc()
     if end is None:
         end = today
     if start is None:

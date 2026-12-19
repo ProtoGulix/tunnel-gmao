@@ -1,6 +1,5 @@
 import logging
 from datetime import date, datetime, timedelta
-from decimal import Decimal
 from typing import Any, Dict, List, Literal, Optional
 from uuid import uuid4
 
@@ -17,6 +16,8 @@ from api.constants import (
 )
 from api.db import get_connection, release_connection
 from api.errors.exceptions import NotFoundError, ValidationError, raise_db_error
+from api.utils.clock import now_utc, today_utc
+from api.utils.decimals import decimals_to_float
 from api.utils.search import build_search_clause
 
 logger = logging.getLogger(__name__)
@@ -113,7 +114,7 @@ class PurchaseRequestRepository:
                     )
 
             request_id = str(uuid4())
-            now = datetime.now()
+            now = now_utc()
 
             cur.execute(
                 """
@@ -173,7 +174,7 @@ class PurchaseRequestRepository:
             cur = conn.cursor()
             self._ensure_request_intervention_editable(cur, request_id)
 
-            now = datetime.now()
+            now = now_utc()
 
             # Champs modifiables (status supprimé car calculé automatiquement)
             updatable_fields = [
@@ -778,10 +779,7 @@ class PurchaseRequestRepository:
             for row in rows:
                 line = dict(zip(cols, row))
 
-                # Convertit Decimal en float
-                for key in ['unit_price', 'total_price', 'quote_price']:
-                    if line.get(key) is not None and isinstance(line[key], Decimal):
-                        line[key] = float(line[key])
+                decimals_to_float(line)
 
                 # Consultation multi-fournisseurs : même logique que côté panier fournisseur
                 # (isConsultationLost côté front) — permet de griser la ligne perdante.
@@ -933,7 +931,7 @@ class PurchaseRequestRepository:
         Statistiques agrégées pour dashboards.
         """
         if not end_date:
-            end_date = date.today()
+            end_date = today_utc()
         if not start_date:
             start_date = end_date - timedelta(days=90)
 

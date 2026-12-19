@@ -1,9 +1,9 @@
-from datetime import datetime
 from typing import Any, Dict, List
 
 from api.complexity_factors.repo import ComplexityFactorRepository
 from api.constants import NON_DISPATCHED_PR_STATUSES
 from api.errors.exceptions import NotFoundError, ValidationError
+from api.utils.clock import now_utc
 from api.utils.sanitizer import strip_html
 from api.utils.validators import validate_date
 
@@ -82,10 +82,10 @@ class InterventionActionValidator:
         repo = ComplexityFactorRepository()
         try:
             repo.get_by_code(code)
-        except NotFoundError:
+        except NotFoundError as e:
             raise ValidationError(
                 f"complexity_factor '{code}' est inconnu. Vérifiez les facteurs disponibles."
-            )
+            ) from e
 
         return code
 
@@ -135,7 +135,7 @@ class InterventionActionValidator:
         # Valide et normalise created_at (utilise now() si None)
         created_at = action_data.get('created_at')
         if created_at is None:
-            action_data['created_at'] = datetime.now()
+            action_data['created_at'] = now_utc()
         else:
             action_data['created_at'] = validate_date(created_at, 'created_at')
 

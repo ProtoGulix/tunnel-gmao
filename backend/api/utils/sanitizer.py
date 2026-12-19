@@ -32,3 +32,13 @@ def strip_html(text: str) -> str:
     text = re.sub(r'\s+', ' ', text).strip()
 
     return text
+
+
+def safe_filename(name: str, default: str = "export") -> str:
+    """Nom de fichier sûr pour Content-Disposition : ASCII [A-Za-z0-9._-], 150 caractères au plus.
+
+    Empêche l'injection d'en-tête (guillemet, retour à la ligne) et les caractères hors latin-1.
+    """
+    cleaned = re.sub(r"[^A-Za-z0-9._-]", "_", str(name or ""), flags=re.ASCII)
+    cleaned = cleaned.strip("._")[:150]
+    return cleaned or default

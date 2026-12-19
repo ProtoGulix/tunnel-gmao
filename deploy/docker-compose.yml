@@ -24,6 +24,12 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+    # L'entrypoint de l'image change le propriétaire des données puis passe à l'utilisateur
+    # postgres : seules ces capacités restent.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     networks: [tunnel]
 
   api:
@@ -38,6 +44,7 @@ services:
       DATABASE_URL_OWNER: postgresql://tunnel_owner:${DB_OWNER_PASSWORD}@db:5432/tunnel
       DATABASE_URL: postgresql://tunnel_app:${DB_APP_PASSWORD:?DB_APP_PASSWORD manquant, lancer deploy/install.sh}@db:5432/tunnel
       ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL manquant, lancer deploy/install.sh}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY manquant, lancer deploy/install.sh}
       API_ENV: production
       # Adresse interne du front : l'API y lit CHANGELOG.md. Même origine pour les
@@ -65,6 +72,9 @@ services:
       # tant que le jeton de rafraîchissement (heures, une journée de poste) est valide.
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
       REFRESH_TOKEN_EXPIRE_HOURS: ${REFRESH_TOKEN_EXPIRE_HOURS:-8}
+    # Système de fichiers en lecture seule : l'API n'écrit que dans /tmp.
+    read_only: true
+    tmpfs: [/tmp]
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
