@@ -1,17 +1,17 @@
 # INS-02. Petits points de sécurité
 
-- Statut : faite (2026-12-19), sauf le mot de passe du premier admin (choix de l'utilisateur attendu)
+- Statut : faite (2026-12-19)
 - Agent : principal
 - Branche : fix/integrite-securite
 - Dépend de : backlog securite-petits-points.md
-- Périmètre d'écriture : backend/api/utils/sanitizer.py, backend/api/supplier_orders/routes.py, deploy/docker-compose.yml, deploy/nginx/tunnel.conf.template, mobile/index.html, backend/tests
+- Périmètre d'écriture : backend/api/utils/sanitizer.py, backend/scripts/bootstrap.py, deploy/install.sh, deploy/.env.example, deploy/demo/.env.demo.example, deploy/README.md, docs/site (installation, script de captures), backend/api/supplier_orders/routes.py, deploy/docker-compose.yml, deploy/nginx/tunnel.conf.template, mobile/index.html, backend/tests
 
 ## Critères d'acceptation
 
 - [x] Nom du CSV fournisseur assaini et entre guillemets : test_safe_filename.py
 - [x] `db` : no-new-privileges, cap_drop ALL et les cinq capacités de l'entrypoint ; `api` : read_only, tmpfs /tmp
 - [x] Polices Google retirées du mobile (Inter chargée, jamais utilisée) et de la CSP
-- [ ] Mot de passe du premier admin hors des journaux : en attente du choix de l'utilisateur
+- [x] Mot de passe du premier admin hors des journaux : `ADMIN_INITIAL_PASSWORD` tiré par install.sh dans deploy/.env, jamais affiché (option proposée le 2026-12-19, sans objection) ; repli sur l'ancien affichage sans la variable ; test_bootstrap_mot_de_passe.py, tests d'intégration connectés avec la variable
 
 ## Compte rendu final
 

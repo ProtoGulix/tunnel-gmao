@@ -2,10 +2,11 @@
 
 Réserves des étapes 2, 3c, 3d, 5 et de la bascule, toujours vraies. Gravité faible.
 Traités le 2026-12-19 (INS-02) : nom du CSV fournisseur assaini, Compose durci (`db` sans
-capacités inutiles, `api` en lecture seule), polices Google retirées du mobile et de la CSP.
+capacités inutiles, `api` en lecture seule), polices Google retirées du mobile et de la CSP, mot de passe du premier admin
+hors des journaux (`ADMIN_INITIAL_PASSWORD` dans deploy/.env).
 
-- Mot de passe du premier admin affiché dans les logs (backend/scripts/bootstrap.py:279-290),
-  sans changement forcé ni consigne de purge (deploy/README.md:20-31).
+- Premier admin : pas de changement de mot de passe forcé à la première connexion
+  (le mot de passe n'est plus dans les journaux depuis INS-02).
 - Aucun test ne fige la liste des routes publiques (backend/api/auth/middleware.py:15-24).
 - deploy/web.Dockerfile.dockerignore ne liste ni archives-bascule ni bascule.conf.
 - Bascule : `inspect.json` d'archive écrit sans chmod (deploy/basculer-production.sh:276).

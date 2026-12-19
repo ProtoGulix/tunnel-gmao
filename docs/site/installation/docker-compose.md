@@ -40,25 +40,18 @@ la section suivante.
 
 ## Premier administrateur
 
-Au premier démarrage, Tunnel crée le compte de l'adresse `ADMIN_EMAIL` avec un mot de passe
-aléatoire. Il est affiché **une seule fois** dans les journaux de l'API :
+Au premier démarrage, Tunnel crée le compte de l'adresse `ADMIN_EMAIL` avec le mot de passe
+`ADMIN_INITIAL_PASSWORD`, tiré au hasard par `install.sh` et écrit dans `deploy/.env` :
 
 ```sh
-docker compose logs api
+grep ADMIN_INITIAL_PASSWORD .env
 ```
 
-Connectez-vous avec ce courriel et ce mot de passe, puis changez le mot de passe.
+Connectez-vous avec ce courriel et ce mot de passe, puis changez le mot de passe : la
+valeur de `.env` ne sert plus ensuite.
 
-Si vous avez perdu ce mot de passe avant la première connexion, la seule solution est de
-supprimer la base et de recommencer :
-
-```sh
-docker compose down -v
-```
-
-::: danger Efface toutes les données
-Cette commande supprime la base. Ne l'utilisez que sur une installation vide.
-:::
+Une installation antérieure, sans cette ligne dans `.env`, affiche le mot de passe une seule
+fois dans les journaux de l'API (`docker compose logs api`).
 
 Ensuite, créez les autres comptes : voir [Utilisateurs](../administrateur/utilisateurs).
 

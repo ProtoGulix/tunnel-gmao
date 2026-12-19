@@ -44,6 +44,7 @@ services:
       DATABASE_URL_OWNER: postgresql://tunnel_owner:${DB_OWNER_PASSWORD}@db:5432/tunnel
       DATABASE_URL: postgresql://tunnel_app:${DB_APP_PASSWORD:?DB_APP_PASSWORD manquant, lancer deploy/install.sh}@db:5432/tunnel
       ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL manquant, lancer deploy/install.sh}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY manquant, lancer deploy/install.sh}
       API_ENV: production
       # Adresse interne du front : l'API y lit CHANGELOG.md. Même origine pour les

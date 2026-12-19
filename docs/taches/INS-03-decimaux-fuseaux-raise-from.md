@@ -15,6 +15,6 @@
 
 ## Compte rendu final
 
-Comportement inchangé dans les conteneurs (déjà en UTC) ; seul un poste de développement
+Comportement inchangé dans les conteneurs (API et base en UTC, vérifié : `show timezone` = Etc/UTC) ; `SCHEDULED_JOBS_HOUR` s'entend désormais en UTC (c'était déjà le cas en conteneur). La ligne d'achat (`purchase_requests/repo.py`) convertit tous ses Decimal, plus seulement les trois prix. Relecture : APPROUVÉ AVEC RÉSERVES, réserves traitées ou notées ici ; seul un poste de développement
 hors UTC voyait une autre date que la base. Reste ouvert (backlog) : date du jour au fuseau
 de l'usine plutôt qu'en UTC, décision de l'utilisateur.

@@ -9,7 +9,6 @@ test_bootstrap_integration.py, qui supprime tunnel_app sur le même serveur.
 """
 
 import os
-import re
 import secrets
 import subprocess
 import sys
@@ -61,6 +60,7 @@ def instance():
         pytest.skip("TEST_DATABASE_URL_OWNER absent")
     dbname = f"tunnel_it_{secrets.token_hex(4)}"
     app_password = secrets.token_hex(12)
+    admin_password = secrets.token_hex(12)
     conn = psycopg2.connect(OWNER_URL)
     conn.autocommit = True
     with conn.cursor() as cur:
@@ -72,6 +72,7 @@ def instance():
         "DATABASE_URL_OWNER": owner_url,
         "DATABASE_URL": app_url,
         "ADMIN_EMAIL": ADMIN_EMAIL,
+        "ADMIN_INITIAL_PASSWORD": admin_password,
         "API_ENV": "test",
         "JWT_SECRET_KEY": os.environ["JWT_SECRET_KEY"],
     }
@@ -85,9 +86,10 @@ def instance():
             timeout=300,
         )
         assert done.returncode == 0, done.stdout + done.stderr
-        found = re.search(r"mot de passe : (\S+)", done.stdout)
-        assert found, "mot de passe du premier admin introuvable dans la sortie du bootstrap"
-        yield Instance(owner_url, app_url, ADMIN_EMAIL, found.group(1))
+        # Fourni par l'environnement (deploy/.env) : jamais écrit dans les journaux.
+        assert admin_password not in done.stdout + done.stderr
+        assert "ADMIN_INITIAL_PASSWORD dans deploy/.env" in done.stdout
+        yield Instance(owner_url, app_url, ADMIN_EMAIL, admin_password)
     finally:
         with conn.cursor() as cur:
             cur.execute(f'DROP DATABASE IF EXISTS "{dbname}" WITH (FORCE)')

@@ -39,6 +39,7 @@ sed \
     -e "s|^DB_APP_PASSWORD=.*|DB_APP_PASSWORD=$(random 32)|" \
     -e "s|^JWT_SECRET_KEY=.*|JWT_SECRET_KEY=$(random 64)|" \
     -e "s|^ADMIN_EMAIL=.*|ADMIN_EMAIL=$email|" \
+    -e "s|^ADMIN_INITIAL_PASSWORD=.*|ADMIN_INITIAL_PASSWORD=$(random 20)|" \
     "$DIR/.env.example" > "$tmp"
 
 if [ -n "${PUBLIC_URL:-}" ]; then
@@ -52,4 +53,5 @@ chmod 600 "$tmp"
 # ln refuse d'écraser : protège d'un .env créé entre-temps.
 ln "$tmp" "$ENV_FILE"
 echo "Créé : $ENV_FILE (lisible par vous seul)."
+echo "Mot de passe du premier administrateur : ADMIN_INITIAL_PASSWORD dans ce fichier."
 echo "Étape suivante : cd $DIR && docker compose up -d --build"
