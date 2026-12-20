@@ -6,8 +6,7 @@
 import PropTypes from 'prop-types';
 import { Flex, Select, SegmentedControl } from '@radix-ui/themes';
 import { Layers } from 'lucide-react';
-
-const ALL_CLASSES = '__all__';
+import FacetSelect from '@/components/ui/FacetSelect';
 
 export default function EquipementListFilters({
   mode, onModeChange, treeDisabled,
@@ -27,22 +26,16 @@ export default function EquipementListFilters({
           <Select.Item value="code">Tri : Code</Select.Item>
         </Select.Content>
       </Select.Root>
-      <Select.Root
-        value={classFilter || ALL_CLASSES}
-        onValueChange={(v) => onClassChange(v === ALL_CLASSES ? '' : v)}
+      <FacetSelect
+        value={classFilter}
+        onChange={onClassChange}
+        options={classOptions.map((f) => ({ code: f.code, label: f.label ?? f.code, count: f.count }))}
+        allLabel="Toutes les classes"
+        ariaLabel="Classe"
         size="1"
-        disabled={classOptions.length === 0}
-      >
-        <Select.Trigger variant="soft" aria-label="Classe">
-          <Layers size={12} style={{ marginRight: 4 }} />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value={ALL_CLASSES}>Toutes les classes</Select.Item>
-          {classOptions.map((f) => (
-            <Select.Item key={f.code} value={f.code}>{f.label ?? f.code} ({f.count})</Select.Item>
-          ))}
-        </Select.Content>
-      </Select.Root>
+        variant="soft"
+        icon={<Layers size={12} style={{ marginRight: 4 }} />}
+      />
     </Flex>
   );
 }
