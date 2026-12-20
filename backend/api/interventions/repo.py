@@ -20,6 +20,7 @@ from api.errors.exceptions import (
 from api.intervention_actions.repo import InterventionActionRepository
 from api.intervention_status_log.repo import InterventionStatusLogRepository
 from api.intervention_tasks.validators import task_delete_blocker
+from api.interventions.groups import GROUP_RANK_SQL, GROUP_SQL, GROUPS
 from api.interventions.types import check_allowed_for_machine, check_assignable, check_known
 from api.interventions.validators import is_intervention_locked, is_reopening
 from api.jobs.repo import LAST_ACTIVITY_SQL, OPEN_INTERVENTION_SQL
@@ -143,17 +144,13 @@ class InterventionRepository:
         else:
             row['days_without_action'] = (today_utc() - last).days
 
-    def get_all(
-        self,
-        limit: int = 100,
-        offset: int = 0,
+    @classmethod
+    def _where(
+        cls,
         search: str | None = None,
         equipement_id: str | None = None,
         statuses: List[str] | None = None,
         priorities: List[str] | None = None,
-        sort: str | None = None,
-        include_stats: bool = True,
-        include_tasks: bool = False,
         printed: bool | None = None,
         tech_id: str | None = None,
         include_descendants: bool = False,
@@ -161,21 +158,17 @@ class InterventionRepository:
         reported_from: date | None = None,
         reported_to: date | None = None,
         idle: bool = False,
-    ) -> List[Dict[str, Any]]:
-        """Récupère interventions avec filtres/sort et stats calculées en SQL (sans actions)"""
-        # Garde-fou: limit max 1000
-        limit = min(limit, 1000)
-
+        group: str | None = None,
+    ) -> tuple[str, List[Any]]:
+        """WHERE commun à la liste, au comptage et aux facettes (alias i, m)."""
         # Valider priorités via PRIORITY_TYPES (source de vérité unique)
         priorities_norm = None
         if priorities:
             allowed_ids = {p['id'] for p in PRIORITY_TYPES}
             priorities_norm = [p for p in priorities if p in allowed_ids]
 
-        # Construire SQL
         where_clauses = []
         params: List[Any] = []
-        joins = []
 
         if search:
             clause, search_params = build_search_clause(
@@ -211,12 +204,57 @@ class InterventionRepository:
             where_clauses.append("i.tech_id = %s")
             params.append(tech_id)
 
-        extra_clauses, extra_params = self._type_and_date_filters(types, reported_from, reported_to)
+        extra_clauses, extra_params = cls._type_and_date_filters(types, reported_from, reported_to)
         where_clauses.extend(extra_clauses)
         params.extend(extra_params)
-        self._add_idle_filter(where_clauses, params, idle)
+        cls._add_idle_filter(where_clauses, params, idle)
+
+        if group:
+            where_clauses.append(f"{GROUP_SQL} = %s")
+            params.append(group)
 
         where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
+        return where_sql, params
+
+    def get_all(
+        self,
+        limit: int = 100,
+        offset: int = 0,
+        search: str | None = None,
+        equipement_id: str | None = None,
+        statuses: List[str] | None = None,
+        priorities: List[str] | None = None,
+        sort: str | None = None,
+        include_stats: bool = True,
+        include_tasks: bool = False,
+        printed: bool | None = None,
+        tech_id: str | None = None,
+        include_descendants: bool = False,
+        types: List[str] | None = None,
+        reported_from: date | None = None,
+        reported_to: date | None = None,
+        idle: bool = False,
+        group: str | None = None,
+    ) -> List[Dict[str, Any]]:
+        """Récupère interventions avec filtres/sort et stats calculées en SQL (sans actions)"""
+        # Garde-fou: limit max 1000
+        limit = min(limit, 1000)
+
+        where_sql, params = self._where(
+            search=search,
+            equipement_id=equipement_id,
+            statuses=statuses,
+            priorities=priorities,
+            printed=printed,
+            tech_id=tech_id,
+            include_descendants=include_descendants,
+            types=types,
+            reported_from=reported_from,
+            reported_to=reported_to,
+            idle=idle,
+            group=group,
+        )
+        joins: List[str] = []
 
         # Tri
         order_sql_parts = []
@@ -244,6 +282,9 @@ class InterventionRepository:
                     )
         if not order_sql_parts:
             order_sql_parts.append("i.reported_date DESC")
+        if not group:
+            # Sans groupe demandé, les groupes s'empilent dans l'ordre d'affichage
+            order_sql_parts.insert(0, GROUP_RANK_SQL)
         order_sql = " ORDER BY " + ", ".join(order_sql_parts)
 
         conn = self._get_connection()
@@ -253,6 +294,7 @@ class InterventionRepository:
                 SELECT
                     i.*,
                     {LAST_ACTIVITY_SQL} AS last_activity_date,
+                    {GROUP_SQL} AS list_group,
                     ir.id        AS req_id,
                     ir.code      AS req_code,
                     ir.demandeur_nom, ir.demandeur_service_legacy AS demandeur_service, ir.description AS req_description,
@@ -543,56 +585,23 @@ class InterventionRepository:
         reported_from: date | None = None,
         reported_to: date | None = None,
         idle: bool = False,
+        group: str | None = None,
     ) -> int:
         """Compte le nombre total d'interventions correspondant aux filtres de get_all()"""
-        priorities_norm = None
-        if priorities:
-            allowed_ids = {p['id'] for p in PRIORITY_TYPES}
-            priorities_norm = [p for p in priorities if p in allowed_ids]
-
-        where_clauses = []
-        params: List[Any] = []
-
-        if search:
-            clause, search_params = build_search_clause(
-                search,
-                ["i.code ILIKE %s", "i.title ILIKE %s", "m.code ILIKE %s", "m.name ILIKE %s"],
-            )
-            where_clauses.append(clause)
-            params.extend(search_params)
-
-        if equipement_id:
-            # include_descendants : l'équipement et toutes ses filles (ADR 0011, 2.4)
-            scope_sql, scope_params = EquipementRepository().machine_scope(
-                "i.machine_id", equipement_id, include_descendants
-            )
-            where_clauses.append(scope_sql)
-            params.extend(scope_params)
-
-        if statuses and len(statuses) > 0:
-            placeholders = ",".join(["%s"] * len(statuses))
-            where_clauses.append(f"LOWER(i.status_actual) IN ({placeholders})")
-            params.extend([s.lower() for s in statuses])
-
-        if priorities_norm and len(priorities_norm) > 0:
-            placeholders = ",".join(["%s"] * len(priorities_norm))
-            where_clauses.append(f"i.priority IN ({placeholders})")
-            params.extend(priorities_norm)
-
-        if printed is not None:
-            where_clauses.append("i.printed_fiche = %s")
-            params.append(printed)
-
-        if tech_id:
-            where_clauses.append("i.tech_id = %s")
-            params.append(tech_id)
-
-        extra_clauses, extra_params = self._type_and_date_filters(types, reported_from, reported_to)
-        where_clauses.extend(extra_clauses)
-        params.extend(extra_params)
-        self._add_idle_filter(where_clauses, params, idle)
-
-        where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
+        where_sql, params = self._where(
+            search=search,
+            equipement_id=equipement_id,
+            statuses=statuses,
+            priorities=priorities,
+            printed=printed,
+            tech_id=tech_id,
+            include_descendants=include_descendants,
+            types=types,
+            reported_from=reported_from,
+            reported_to=reported_to,
+            idle=idle,
+            group=group,
+        )
 
         conn = self._get_connection()
         try:
@@ -608,6 +617,54 @@ class InterventionRepository:
             return int(row[0]) if row else 0
         except Exception as e:
             raise_db_error(e, "comptage interventions")
+        finally:
+            release_connection(conn)
+
+    def get_facets(
+        self,
+        search: str | None = None,
+        equipement_id: str | None = None,
+        statuses: List[str] | None = None,
+        priorities: List[str] | None = None,
+        printed: bool | None = None,
+        tech_id: str | None = None,
+        include_descendants: bool = False,
+        types: List[str] | None = None,
+        reported_from: date | None = None,
+        reported_to: date | None = None,
+        idle: bool = False,
+    ) -> List[Dict[str, Any]]:
+        """Comptage par groupe (mêmes filtres que la liste, groupe exclu), groupes vides à 0."""
+        where_sql, params = self._where(
+            search=search,
+            equipement_id=equipement_id,
+            statuses=statuses,
+            priorities=priorities,
+            printed=printed,
+            tech_id=tech_id,
+            include_descendants=include_descendants,
+            types=types,
+            reported_from=reported_from,
+            reported_to=reported_to,
+            idle=idle,
+        )
+        conn = self._get_connection()
+        try:
+            cur = conn.cursor()
+            cur.execute(
+                f"""
+                SELECT {GROUP_SQL} AS grp, COUNT(*)
+                FROM intervention i
+                LEFT JOIN machine m ON i.machine_id = m.id
+                {where_sql}
+                GROUP BY grp
+                """,
+                params,
+            )
+            counts = {row[0]: int(row[1]) for row in cur.fetchall()}
+            return [{**g, "count": counts.get(g["code"], 0)} for g in GROUPS]
+        except Exception as e:
+            raise_db_error(e, "facettes interventions")
         finally:
             release_connection(conn)
 
