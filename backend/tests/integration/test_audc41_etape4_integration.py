@@ -191,7 +191,7 @@ def test_changement_de_son_mot_de_passe_trace_par_l_utilisateur_sans_empreinte(
 
 def test_cle_d_api_creee_puis_supprimee_sans_empreinte_ni_secret(instance, client, admin):
     resp = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"E4-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"E4-{secrets.token_hex(6)}"}
     )
     assert resp.status_code == 201, resp.text
     cle = resp.json()
@@ -223,7 +223,7 @@ def test_type_d_intervention_trace_sous_son_uuid5(instance, client, admin):
     resp = client.post(
         "/admin/intervention-types",
         headers=admin.headers,
-        json={"code": f"T{secrets.token_hex(3)}"[:10], "label": "Type étape 4"},
+        json={"code": f"T{secrets.token_hex(6)}"[:10], "label": "Type étape 4"},
     )
     assert resp.status_code == 201, resp.text
     type_id = resp.json()["id"]
@@ -250,7 +250,7 @@ def test_categorie_d_action_modifiee_sous_son_uuid5(instance, client, admin):
 
     categorie = instance.sql(
         "INSERT INTO action_category (name, code) VALUES ('Catégorie étape 4', %s) RETURNING id",
-        (f"C4-{secrets.token_hex(3)}",),
+        (f"C4-{secrets.token_hex(6)}",),
     )[0][0]
     resp = client.patch(
         f"/admin/action-categories/{categorie}",
@@ -270,13 +270,13 @@ def test_sous_categorie_d_action_creee_et_modifiee_sous_son_uuid5(instance, clie
 
     categorie = instance.sql(
         "INSERT INTO action_category (name, code) VALUES ('Parent étape 4', %s) RETURNING id",
-        (f"P4-{secrets.token_hex(3)}",),
+        (f"P4-{secrets.token_hex(6)}",),
     )[0][0]
     resp = client.post(
         "/admin/action-subcategories",
         headers=admin.headers,
         json={
-            "code": f"S4-{secrets.token_hex(3)}",
+            "code": f"S4-{secrets.token_hex(6)}",
             "label": "Sous-catégorie",
             "category_id": categorie,
         },
@@ -330,7 +330,7 @@ def test_motif_d_audit_cree_et_modifie_sous_son_uuid5(instance, client, admin):
     resp = client.post(
         "/admin/audit-reasons",
         headers=admin.headers,
-        json={"code": f"E4_{secrets.token_hex(3)}", "label": "Motif étape 4", "category": "manual"},
+        json={"code": f"E4_{secrets.token_hex(6)}", "label": "Motif étape 4", "category": "manual"},
     )
     assert resp.status_code == 201, resp.text
     motif_id = resp.json()["id"]
@@ -357,7 +357,7 @@ def test_regle_d_audit_creee_et_modifiee_sous_son_uuid5(instance, client, admin)
         headers=admin.headers,
         json={
             "entity_type": "intervention",
-            "field": f"champ_e4_{secrets.token_hex(3)}",
+            "field": f"champ_e4_{secrets.token_hex(6)}",
             "is_routine": True,
             "default_reason_code": MOTIF,
         },
@@ -467,7 +467,7 @@ def test_description_d_endpoint_modifiee_est_tracee(instance, client, admin):
     resp = client.patch(
         f"/admin/endpoints/{endpoint_id}",
         headers=admin.headers,
-        json={"description": f"Étape 4 {secrets.token_hex(3)}"},
+        json={"description": f"Étape 4 {secrets.token_hex(6)}"},
     )
     assert resp.status_code == 200, resp.text
 
@@ -480,7 +480,7 @@ def test_description_d_endpoint_modifiee_est_tracee(instance, client, admin):
 
 def test_cle_d_api_desactivee_est_tracee(instance, client, admin):
     resp = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"E4-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"E4-{secrets.token_hex(6)}"}
     )
     assert resp.status_code == 201, resp.text
     cle_id = resp.json()["id"]
@@ -503,7 +503,7 @@ def ip_de_test(instance):
 def domaine_de_test(instance):
     """Domaine de test retiré en fin de test, même en échec : une seule règle de domaine
     restante restreint la connexion de tous les comptes aux domaines listés."""
-    domaine = f"e4-{secrets.token_hex(3)}.example.org"
+    domaine = f"e4-{secrets.token_hex(6)}.example.org"
     yield domaine
     instance.sql("DELETE FROM email_domain_rule WHERE domain = %s", (domaine,))
 
@@ -590,7 +590,7 @@ def test_classe_d_equipement_creee_modifiee_supprimee(instance, client, admin):
     resp = client.post(
         "/equipement-class",
         headers=admin.headers,
-        json={"code": f"E4-{secrets.token_hex(3)}", "label": "Classe étape 4"},
+        json={"code": f"E4-{secrets.token_hex(6)}", "label": "Classe étape 4"},
     )
     assert resp.status_code == 201, resp.text
     classe_id = _data(resp)["id"]
@@ -617,7 +617,7 @@ def test_service_cree_et_modifie_est_trace(instance, client, admin):
     resp = client.post(
         "/services",
         headers=admin.headers,
-        json={"code": f"E4{secrets.token_hex(3)}", "label": "Service étape 4"},
+        json={"code": f"E4{secrets.token_hex(6)}", "label": "Service étape 4"},
     )
     assert resp.status_code == 201, resp.text
     service_id = _data(resp)["id"]

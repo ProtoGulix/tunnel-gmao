@@ -101,7 +101,7 @@ def test_l_acceptation_refuse_normale(client, admin, instance):
 
 
 def test_le_tri_de_severite_range_normal_entre_important_et_faible(client, admin, instance):
-    marque = f"Tri{secrets.token_hex(3)}"
+    marque = f"Tri{secrets.token_hex(6)}"
     ids = {}
     for priorite in ("faible", "normal", "urgent", "important"):
         # Une machine par intervention : le code (machine, type, jour, initiales) est unique.

@@ -14,7 +14,7 @@ pytestmark = pytest.mark.integration
 def _nettoyage_du_referentiel(instance):
     """Retire choix et questions créés par les tests (codes T + 6 hex) : base partagée."""
     yield
-    instance.sql("DELETE FROM constat_choice WHERE code ~ '^T[0-9A-F]{6}$'")
+    instance.sql("DELETE FROM constat_choice WHERE code ~ '^T[0-9A-F]{6,8}$'")
     instance.sql("DELETE FROM constat_question WHERE code ~ '^T[0-9A-F]{6}$'")
 
 
@@ -30,7 +30,7 @@ def _questions(client, admin):
 
 
 def _code():
-    return f"T{secrets.token_hex(3)}".upper()
+    return f"T{secrets.token_hex(4)}".upper()
 
 
 def _nouveau_choix(client, admin, question_id, **extra):
@@ -95,7 +95,7 @@ def test_ecriture_refusee_hors_resp_et_admin(client, make_user, role, method, pa
 )
 def test_ecriture_refusee_a_une_cle_mcp(client, admin, method, path, body):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     r = client.request(method, path, headers={"X-API-Key": cle.json()["secret"]}, json=body)
     assert r.status_code == 403, r.text

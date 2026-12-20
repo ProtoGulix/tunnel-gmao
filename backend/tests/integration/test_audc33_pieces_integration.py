@@ -22,7 +22,7 @@ def _data(resp):
 
 @pytest.fixture
 def piece(instance):
-    code = f"F{secrets.token_hex(3)}"
+    code = f"F{secrets.token_hex(6)}"
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'Famille AUDC-33')", (code,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, 'S', 'Sous-famille')",
@@ -40,7 +40,7 @@ def _ajoute_ref(client, admin, piece, preferred=False):
         headers=admin.headers,
         json={
             "manufacturer_name": "Fab",
-            "manufacturer_ref": secrets.token_hex(3),
+            "manufacturer_ref": secrets.token_hex(6),
             "is_preferred": preferred,
         },
     )
@@ -67,7 +67,7 @@ def test_suppression_reference_fabricant_trace_les_references_fournisseur(
     ref = _ajoute_ref(client, admin, piece)
     fournisseur = instance.sql(
         "INSERT INTO supplier (name) VALUES (%s) RETURNING id::text",
-        (f"Fourn AUDC-33 {secrets.token_hex(3)}",),
+        (f"Fourn AUDC-33 {secrets.token_hex(6)}",),
     )[0][0]
     resp = client.post(
         f"/parts/manufacturer-refs/{ref}/supplier-refs",
@@ -94,13 +94,13 @@ def test_suppression_reference_fabricant_trace_les_references_fournisseur(
 def test_remplacement_des_etapes_d_un_plan_est_trace(instance, client, admin):
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe AUDC-33') RETURNING id::text",
-        (f"C33-{secrets.token_hex(3)}",),
+        (f"C33-{secrets.token_hex(6)}",),
     )[0][0]
     resp = client.post(
         "/preventive-plans",
         headers=admin.headers,
         json={
-            "code": f"P33-{secrets.token_hex(3)}",
+            "code": f"P33-{secrets.token_hex(6)}",
             "label": "Plan",
             "equipement_class_id": classe,
             "trigger_type": "periodicity",

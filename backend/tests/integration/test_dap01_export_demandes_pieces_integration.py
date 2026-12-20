@@ -14,7 +14,7 @@ pytestmark = pytest.mark.integration
 
 def _piece_avec_references(instance):
     """Crée une pièce avec deux références fabricant, la préférée portant un fournisseur préféré."""
-    famille = f"D{secrets.token_hex(3)}".upper()
+    famille = f"D{secrets.token_hex(6)}".upper()
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'Essai')", (famille,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, %s, 'Essai')",
@@ -38,7 +38,7 @@ def _piece_avec_references(instance):
     )[0][0]
     supplier_id = instance.sql(
         "INSERT INTO supplier (name, code) VALUES (%s, %s) RETURNING id",
-        (f"Fournisseur {secrets.token_hex(3)}", f"F{secrets.token_hex(3)}"),
+        (f"Fournisseur {secrets.token_hex(6)}", f"F{secrets.token_hex(6)}"),
     )[0][0]
     instance.sql(
         "INSERT INTO part_supplier_ref "
@@ -55,7 +55,7 @@ def test_export_demande_liee_a_une_piece(instance, client):
     part_id, internal_ref = _piece_avec_references(instance)
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse export') RETURNING id",
-        (f"EXP{secrets.token_hex(3)}".upper(),),
+        (f"EXP{secrets.token_hex(6)}".upper(),),
     )[0][0]
     inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, type_inter, machine_id, tech_initials) "

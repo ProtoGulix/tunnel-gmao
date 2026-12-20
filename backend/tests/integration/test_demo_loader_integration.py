@@ -47,7 +47,7 @@ def _create_database(name_suffix):
     """Base neuve « demo » + bootstrap ; rend (dbname, owner_url, app_url)."""
     if not OWNER_URL:
         pytest.skip("TEST_DATABASE_URL_OWNER absent")
-    dbname = f"tunnel_it_demo_{name_suffix}_{secrets.token_hex(3)}"
+    dbname = f"tunnel_it_demo_{name_suffix}_{secrets.token_hex(6)}"
     app_password = secrets.token_hex(12)
     admin = psycopg2.connect(OWNER_URL)
     admin.autocommit = True

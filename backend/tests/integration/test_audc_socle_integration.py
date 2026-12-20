@@ -29,7 +29,7 @@ def intervention(instance, make_user):
     pilote = make_user("TECH")
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse socle') RETURNING id",
-        (f"SO-{secrets.token_hex(3)}",),
+        (f"SO-{secrets.token_hex(6)}",),
     )[0][0]
     # Sans demande, comme avant le module des demandes : la suppression n'a pas d'issue à choisir.
     inter_id = instance.sql_without_request_check(
@@ -174,7 +174,7 @@ def test_creation_dintervention_ecrit_une_ligne_created_avec_lid_cree(
 @pytest.fixture
 def commande(client, admin):
     fournisseur = client.post(
-        "/suppliers", headers=admin.headers, json={"name": f"Fourn {secrets.token_hex(3)}"}
+        "/suppliers", headers=admin.headers, json={"name": f"Fourn {secrets.token_hex(6)}"}
     )
     assert fournisseur.status_code in (200, 201), fournisseur.text
     resp = client.post(
@@ -273,7 +273,7 @@ def test_import_csv_de_demandes_dachat_nest_pas_casse_par_le_middleware(
 @contextmanager
 def _audit_refuse_pour(instance, entity_id):
     """Trigger sur la base jetable : toute insertion d'audit pour cette entité échoue."""
-    nom = f"audc_refuse_{secrets.token_hex(3)}"
+    nom = f"audc_refuse_{secrets.token_hex(6)}"
     instance.sql(
         f"CREATE FUNCTION {nom}() RETURNS trigger LANGUAGE plpgsql AS "
         "$$ BEGIN RAISE EXCEPTION 'audit refusé par le test'; END $$"
@@ -344,7 +344,7 @@ def route_rollback_avale():
 def test_rollback_de_repo_dans_une_route_2xx_annule_toute_la_requete(
     instance, client, admin, route_rollback_avale
 ):
-    code = f"RB-{secrets.token_hex(3)}"
+    code = f"RB-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/rollback-avale?code={code}", headers=admin.headers)
     nb = instance.sql("SELECT count(*) FROM machine WHERE code = %s", (code,))[0][0]
     etat = f"code {resp.status_code}, machine présente : {nb}"

@@ -26,7 +26,7 @@ def _machine(instance, parent=None):
         instance.sql(
             "INSERT INTO machine (code, name, equipement_mere) VALUES (%s, 'Presse TDB', %s) "
             "RETURNING id",
-            (f"TDB-{secrets.token_hex(3)}", parent),
+            (f"TDB-{secrets.token_hex(6)}", parent),
         )[0][0]
     )
 
@@ -37,7 +37,7 @@ def _intervention(instance, machine, type_inter, reported, status, printed=False
         instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "status_actual, reported_date) VALUES ('TDB', %s, %s, %s, %s, %s) RETURNING id",
-            (machine, type_inter, secrets.token_hex(3).upper(), status, reported),
+            (machine, type_inter, secrets.token_hex(6).upper(), status, reported),
         )[0][0]
     )
     if printed:
@@ -238,7 +238,7 @@ def test_dashboard_droits_par_role(client, admin, make_user, grant, instance):
 
 def test_dashboard_lisible_par_une_cle_mcp(client, admin, instance):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     assert cle.status_code == 201, cle.text
     url = f"/equipements/{_machine(instance)}/dashboard"
@@ -315,7 +315,7 @@ def _demande_achat(instance, machine, article, commande_statut=None, selectionne
         commande = instance.sql(
             "INSERT INTO supplier_order (order_number, supplier_id, status) "
             "VALUES (%s, %s, %s) RETURNING id",
-            (f"CMD-CPT-{secrets.token_hex(3)}", fournisseur, commande_statut),
+            (f"CMD-CPT-{secrets.token_hex(6)}", fournisseur, commande_statut),
         )[0][0]
         ligne = instance.sql(
             "INSERT INTO supplier_order_line (supplier_order_id, stock_item_id, quantity, "
@@ -347,7 +347,7 @@ def test_sante_compte_les_demandes_d_achat_ouvertes_sur_le_statut_derive(client,
     article = instance.sql(
         "INSERT INTO stock_item (name, family_code, sub_family_code, dimension) "
         "VALUES ('Joint CPT', 'F', 'SF', %s) RETURNING id",
-        (f"cpt-{secrets.token_hex(3)}",),
+        (f"cpt-{secrets.token_hex(6)}",),
     )[0][0]
     # Une référence fournisseur est requise : sans elle le statut dérivé reste NO_SUPPLIER_REF.
     fournisseur = instance.sql(

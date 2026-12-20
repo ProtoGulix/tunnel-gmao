@@ -209,7 +209,7 @@ def test_lancement_ouvert_a_resp_ferme_a_tech_acheteur_et_mcp(
         compte = make_user(role)
         assert _lancer(client, compte, plan, machine).status_code == 403, role
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"PV14-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"PV14-{secrets.token_hex(6)}"}
     ).json()
     resp = client.post(
         ANTICIPATE,

@@ -18,7 +18,7 @@ def test_statut_ecrit_par_trigger_expose_les_initiales_de_son_auteur(instance, m
     instance.sql("UPDATE tunnel_user SET initial = 'ZQ' WHERE id = %s", (auteur.id,))
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse fiche') RETURNING id",
-        (f"FI-{secrets.token_hex(3)}",),
+        (f"FI-{secrets.token_hex(6)}",),
     )[0][0]
     inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
@@ -40,7 +40,7 @@ def test_la_note_du_changement_de_statut_est_exposee(instance, make_user):
     auteur = make_user("TECH")
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse note') RETURNING id",
-        (f"FN-{secrets.token_hex(3)}",),
+        (f"FN-{secrets.token_hex(6)}",),
     )[0][0]
     inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
@@ -62,7 +62,7 @@ def test_historique_des_statuts_en_libelles_sans_note_automatique(instance, make
     auteur = make_user("TECH")
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse libellés') RETURNING id",
-        (f"FL-{secrets.token_hex(3)}",),
+        (f"FL-{secrets.token_hex(6)}",),
     )[0][0]
     inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "

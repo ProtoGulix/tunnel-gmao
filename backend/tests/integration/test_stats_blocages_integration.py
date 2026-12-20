@@ -160,7 +160,7 @@ def test_compteurs_de_demandes_d_achat(client, admin, instance):
         pr = instance.sql(
             "INSERT INTO purchase_request (item_label, quantity, code) "
             "VALUES (%s, 1, %s) RETURNING id::text",
-            (libelle, f"DA-{secrets.token_hex(3)}"),
+            (libelle, f"DA-{secrets.token_hex(6)}"),
         )[0][0]
         instance.sql(
             "INSERT INTO intervention_action_purchase_request "
@@ -215,7 +215,7 @@ def test_droits_par_role(client, admin, make_user, grant, instance):
 
 def test_lisible_par_une_cle_mcp(client, admin):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     assert cle.status_code == 201, cle.text
     assert client.get(URL, headers={"X-API-Key": cle.json()["secret"]}).status_code == 200

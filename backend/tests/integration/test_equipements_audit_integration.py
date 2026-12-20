@@ -14,7 +14,7 @@ pytestmark = pytest.mark.integration
 def _machine(instance, nom, mere=None):
     return instance.sql(
         "INSERT INTO machine (code, name, equipement_mere) VALUES (%s, %s, %s) RETURNING id::text",
-        (f"AU-{secrets.token_hex(3)}", nom, mere),
+        (f"AU-{secrets.token_hex(6)}", nom, mere),
     )[0][0]
 
 

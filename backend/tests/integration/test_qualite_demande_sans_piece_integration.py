@@ -22,13 +22,13 @@ def _demande(instance, part_id=None):
         instance.sql(
             "INSERT INTO purchase_request (item_label, quantity, part_id) "
             "VALUES (%s, 1, %s) RETURNING id",
-            (f"Essai {secrets.token_hex(3)}", part_id),
+            (f"Essai {secrets.token_hex(6)}", part_id),
         )[0][0]
     )
 
 
 def _piece(instance):
-    famille = f"Q{secrets.token_hex(3)}".upper()
+    famille = f"Q{secrets.token_hex(6)}".upper()
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'Essai')", (famille,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, %s, 'Essai')",

@@ -60,7 +60,7 @@ def _supprime(client, admin, chemin, existe, instance, entity_id, status=200):
 
 @pytest.fixture
 def famille(instance):
-    code = f"F{secrets.token_hex(3)}"
+    code = f"F{secrets.token_hex(6)}"
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'Famille AUDC-31')", (code,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, 'S', 'Sous-famille')",
@@ -72,7 +72,7 @@ def famille(instance):
 def _fournisseur(instance):
     return instance.sql(
         "INSERT INTO supplier (name) VALUES (%s) RETURNING id::text",
-        (f"Fourn AUDC-31 {secrets.token_hex(3)}",),
+        (f"Fourn AUDC-31 {secrets.token_hex(6)}",),
     )[0][0]
 
 
@@ -82,13 +82,13 @@ def _fournisseur(instance):
 def test_plan_preventif_cree_modifie_supprime_est_trace(instance, client, admin):
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe AUDC-31') RETURNING id::text",
-        (f"C31-{secrets.token_hex(3)}",),
+        (f"C31-{secrets.token_hex(6)}",),
     )[0][0]
     resp = client.post(
         "/preventive-plans",
         headers=admin.headers,
         json={
-            "code": f"P31-{secrets.token_hex(3)}",
+            "code": f"P31-{secrets.token_hex(6)}",
             "label": "Graissage",
             "equipement_class_id": classe,
             "trigger_type": "periodicity",
@@ -142,7 +142,7 @@ def test_reference_fabricant_supprimee_exige_un_motif(instance, client, admin, f
         "INSERT INTO part (family_code, sub_family_code) VALUES (%s, 'S') RETURNING id::text",
         (famille,),
     )[0][0]
-    reference = secrets.token_hex(3)
+    reference = secrets.token_hex(6)
     resp = client.post(
         f"/parts/{part}/manufacturer-refs",
         headers=admin.headers,
@@ -174,7 +174,7 @@ def _article(client, admin, famille, nom=None):
         "/stock-items",
         headers=admin.headers,
         json={
-            "name": nom or f"Roulement {secrets.token_hex(3)}",
+            "name": nom or f"Roulement {secrets.token_hex(6)}",
             "family_code": famille,
             "sub_family_code": "S",
             "quantity": 5,

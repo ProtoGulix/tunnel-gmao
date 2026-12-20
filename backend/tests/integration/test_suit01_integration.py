@@ -36,7 +36,7 @@ def _post(client, admin, domain, allowed=True):
 
 
 def test_regle_excluant_l_auteur_refusee_sans_ecriture(instance, client, admin, domaines):
-    autre = f"autre-{secrets.token_hex(3)}.example.org"
+    autre = f"autre-{secrets.token_hex(6)}.example.org"
     resp = _post(client, admin, autre)
     assert resp.status_code == 409, resp.text
     assert "connecter" in resp.json()["detail"]
@@ -45,7 +45,7 @@ def test_regle_excluant_l_auteur_refusee_sans_ecriture(instance, client, admin, 
 
 def test_regle_couvrant_l_auteur_acceptee(instance, client, admin, domaines):
     assert _post(client, admin, domaines).status_code == 201
-    autre = f"autre-{secrets.token_hex(3)}.example.org"
+    autre = f"autre-{secrets.token_hex(6)}.example.org"
     assert _post(client, admin, autre).status_code == 201
     assert _regles(instance) == {domaines: True, autre: True}
 
@@ -60,7 +60,7 @@ def test_modification_interdisant_le_domaine_de_l_auteur_refusee(instance, clien
 def test_suppression_de_la_regle_de_l_auteur_refusee_si_il_en_reste_une_autre(
     instance, client, admin, domaines
 ):
-    autre = f"autre-{secrets.token_hex(3)}.example.org"
+    autre = f"autre-{secrets.token_hex(6)}.example.org"
     assert _post(client, admin, domaines).status_code == 201
     assert _post(client, admin, autre).status_code == 201
     regle_id = instance.sql("SELECT id FROM email_domain_rule WHERE domain = %s", (domaines,))[0][0]
@@ -92,7 +92,7 @@ def test_catalogue_retire_les_endpoints_disparus_du_code(instance, client):
     from api.app import app
     from api.db import get_connection, release_connection
 
-    code = f"zz-disparu:ancienne_route_{secrets.token_hex(3)}"
+    code = f"zz-disparu:ancienne_route_{secrets.token_hex(6)}"
     instance.sql(
         "INSERT INTO tunnel_endpoint (code, method, path, description, module, is_sensitive) "
         "VALUES (%s, 'GET', '/zz-disparu', 'test', 'zz', false)",

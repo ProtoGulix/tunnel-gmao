@@ -23,7 +23,7 @@ def _sans_limiteur(monkeypatch):
 
 
 def _equipement(client, admin, parent_id=None):
-    body = {"name": f"Eq demandes {secrets.token_hex(3)}"}
+    body = {"name": f"Eq demandes {secrets.token_hex(6)}"}
     if parent_id:
         body["parent_id"] = parent_id
     r = client.post("/equipements", json=body, headers=admin.headers)
@@ -225,7 +225,7 @@ def test_droits_par_role(client, admin, make_user, grant, instance):
 
 def test_lisible_par_une_cle_mcp(client, admin):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     assert cle.status_code == 201, cle.text
     assert client.get(URL, headers={"X-API-Key": cle.json()["secret"]}).status_code == 200

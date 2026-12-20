@@ -39,7 +39,7 @@ def intervention(instance, make_user):
     pilote = make_user("TECH")
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse middleware') RETURNING id",
-        (f"MW-{secrets.token_hex(3)}",),
+        (f"MW-{secrets.token_hex(6)}",),
     )[0][0]
     return str(
         instance.insert_intervention(
@@ -208,7 +208,7 @@ def test_route_de_creation_declaree_sans_id_depose_annule_la_requete(
     instance, client, admin, monter
 ):
     """Une création validée sans trace est pire qu'une erreur : la requête est annulée."""
-    code = f"OUB-{secrets.token_hex(3)}"
+    code = f"OUB-{secrets.token_hex(6)}"
 
     def cree_sans_declarer(request: Request):
         _insere_machine(code)
@@ -226,7 +226,7 @@ def test_route_de_creation_declaree_sans_id_depose_annule_la_requete(
 def test_route_de_creation_declaree_ecrit_created_avec_l_etat_apres(
     instance, client, admin, monter
 ):
-    code = f"CRE-{secrets.token_hex(3)}"
+    code = f"CRE-{secrets.token_hex(6)}"
     cree = {}
 
     def cree_et_declare(request: Request):

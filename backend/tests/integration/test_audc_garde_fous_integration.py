@@ -17,7 +17,7 @@ pytestmark = pytest.mark.integration
 def _creer_classe_et_machines(instance, n=2):
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe AUDC-15') RETURNING id",
-        (f"CL-{secrets.token_hex(3)}",),
+        (f"CL-{secrets.token_hex(6)}",),
     )[0][0]
     machines = []
     for _ in range(n):
@@ -25,7 +25,7 @@ def _creer_classe_et_machines(instance, n=2):
             instance.sql(
                 "INSERT INTO machine (code, name, equipement_class_id) "
                 "VALUES (%s, 'Machine AUDC-15', %s) RETURNING id",
-                (f"M-{secrets.token_hex(3)}", classe),
+                (f"M-{secrets.token_hex(6)}", classe),
             )[0][0]
         )
     return classe, machines
@@ -37,7 +37,7 @@ def test_generation_avec_conflit_garde_le_succes_partiel(instance, client, admin
     plan = instance.sql(
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days) VALUES (%s, 'Plan AUDC-15', %s, 'periodicity', 30) RETURNING id",
-        (f"PL-{secrets.token_hex(3)}", classe),
+        (f"PL-{secrets.token_hex(6)}", classe),
     )[0][0]
     # Occurrence au statut hors liste « active » mais à la date du jour : l'INSERT de la
     # génération rencontre la contrainte d'unicité (plan, machine, date) → conflit.
@@ -73,7 +73,7 @@ def test_import_csv_avec_ligne_fautive_n_ecrit_rien(instance, client, admin):
     (AUDC-13), la route jetable de l'étape AUDC-15 n'est plus nécessaire. Un import rejeté
     répond 422 avec le rapport complet.
     """
-    suffixe = secrets.token_hex(3)
+    suffixe = secrets.token_hex(6)
     csv = (f"ref;qte\nOK1-{suffixe};2\nKO-{suffixe};99999999999\nOK2-{suffixe};3\n").encode()
 
     resp = client.post(
@@ -124,7 +124,7 @@ def test_changement_de_statut_apres_un_passage_qui_regle_le_journal_est_journali
     """
     machine = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Machine AUDC-15') RETURNING id",
-        (f"M-{secrets.token_hex(3)}",),
+        (f"M-{secrets.token_hex(6)}",),
     )[0][0]
     demande = instance.sql(
         "INSERT INTO intervention_request (machine_id, demandeur_nom, description, code, statut) "

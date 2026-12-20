@@ -37,7 +37,7 @@ mobile/CHANGELOG.md.
 - Installation : le mot de passe du premier administrateur est choisi pendant `install.sh` et n'apparaît plus dans les journaux.
 
 ### [interne]
-- Tests d'intégration : code machine aléatoire de l'aide commune allongé (collision rare sur 6 caractères).
+- Tests d'intégration : codes et noms aléatoires allongés (collision rare sur 6 caractères).
 - `GET /interventions` : paramètre `group`, facette `facets.groupe` et champ `list_group` par item ; règle des groupes dans `api/interventions/groups.py` (WHERE partagé entre liste, comptage et facettes).
 - Migration 0032 : la base refuse une intervention créée sans demande, ou qui perd sa dernière demande ; les anciennes interventions sans demande restent valides (ADR 0049).
 - Migration 0031 : index sur `intervention_action.intervention_id`.

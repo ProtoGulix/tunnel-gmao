@@ -60,7 +60,7 @@ def _nb_status_log(instance, request_id) -> int:
 @contextlib.contextmanager
 def _panne(instance, operation: str, condition: str = "TRUE"):
     """Fait échouer toute écriture `operation` (UPDATE ou DELETE) sur intervention_request."""
-    nom = f"it_panne_{secrets.token_hex(3)}"
+    nom = f"it_panne_{secrets.token_hex(6)}"
     instance.sql(
         f"CREATE FUNCTION {nom}() RETURNS trigger LANGUAGE plpgsql AS $$ "
         "BEGIN RAISE EXCEPTION 'panne simulée' USING ERRCODE = 'XX000'; END $$"
@@ -82,7 +82,7 @@ def _panne(instance, operation: str, condition: str = "TRUE"):
 def test_creer_une_intervention_sans_request_id_est_refuse_et_rien_n_est_ecrit(
     client, admin, instance
 ):
-    titre = f"Sans demande {secrets.token_hex(3)}"
+    titre = f"Sans demande {secrets.token_hex(6)}"
     resp = client.post(
         "/interventions",
         headers=admin.headers,

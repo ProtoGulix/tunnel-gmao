@@ -76,7 +76,7 @@ def test_tech_ne_lit_pas_la_liste_des_utilisateurs(client, make_user):
 
 @pytest.fixture
 def cle_mcp(client, admin):
-    r = client.post("/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"})
+    r = client.post("/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"})
     assert r.status_code == 201, r.text
     return {"X-API-Key": r.json()["secret"]}
 

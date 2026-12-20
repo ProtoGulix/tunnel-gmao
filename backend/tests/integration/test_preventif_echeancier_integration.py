@@ -13,12 +13,12 @@ URL = "/preventive-occurrences/schedule"
 def _classe_et_machine(instance):
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe PREV-01') RETURNING id",
-        (f"PV1-{secrets.token_hex(3)}",),
+        (f"PV1-{secrets.token_hex(6)}",),
     )[0][0]
     machine = instance.sql(
         "INSERT INTO machine (code, name, equipement_class_id) VALUES (%s, 'Presse PV1', %s) "
         "RETURNING id",
-        (f"PV1-M-{secrets.token_hex(3)}", classe),
+        (f"PV1-M-{secrets.token_hex(6)}", classe),
     )[0][0]
     return classe, machine
 
@@ -28,7 +28,7 @@ def _plan(instance, classe, trigger="periodicity", jours=30):
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days, hours_threshold) VALUES (%s, 'Plan PV1', %s, %s, %s, %s) RETURNING id",
         (
-            f"PL-{secrets.token_hex(3)}",
+            f"PL-{secrets.token_hex(6)}",
             classe,
             trigger,
             jours if trigger == "periodicity" else None,
@@ -41,7 +41,7 @@ def _demande(instance, machine, cloturee_le=None):
     di = instance.sql(
         "INSERT INTO intervention_request (code, machine_id, demandeur_nom, description, statut) "
         "VALUES (%s, %s, 'Systeme', 'DI PV1', 'acceptee') RETURNING id",
-        (f"DI-PV1-{secrets.token_hex(3)}", machine),
+        (f"DI-PV1-{secrets.token_hex(6)}", machine),
     )[0][0]
     if cloturee_le:
         # Les triggers écrivent eux-mêmes la ligne de clôture (à l'instant présent) : on la date.

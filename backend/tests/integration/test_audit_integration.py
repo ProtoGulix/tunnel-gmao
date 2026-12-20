@@ -13,7 +13,7 @@ def intervention(instance, make_user):
     pilote = make_user("TECH")
     machine_id = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse IT') RETURNING id",
-        (f"IT-{secrets.token_hex(3)}",),
+        (f"IT-{secrets.token_hex(6)}",),
     )[0][0]
     inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
@@ -84,7 +84,7 @@ def test_export_csv_commande_neutralise_une_formule(instance, client, make_user,
     )[0][0]
     commande = instance.sql(
         "INSERT INTO supplier_order (order_number, supplier_id) VALUES (%s, %s) RETURNING id",
-        (f"CMD-IT-{secrets.token_hex(3)}", fournisseur),
+        (f"CMD-IT-{secrets.token_hex(6)}", fournisseur),
     )[0][0]
     instance.sql(
         "INSERT INTO supplier_order_line (supplier_order_id, stock_item_id, quantity, is_selected) "
