@@ -9,7 +9,7 @@ mobile/CHANGELOG.md.
 ## Non publié
 
 ### Ajouté
-- Listes paginées (interventions, demandes, stock, pièces) : choix du nombre par page (25, 50, 100, 200) dans le pied de colonne.
+- Listes paginées (interventions, demandes, stock, pièces, équipements à plat) : choix du nombre par page (25, 50, 100, 200) dans le pied de colonne.
 - Changer la priorité d'une intervention demande un motif (impact sur la production, situation aggravée ou allégée, erreur de saisie, autre).
 - Historique et fiche PDF : l'auteur et le motif de chaque changement de statut.
 - Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
