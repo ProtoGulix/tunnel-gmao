@@ -46,7 +46,7 @@ def _ids(instance, libelle):
 def test_import_avec_lignes_invalides_n_ecrit_rien_et_rapporte_toutes_les_erreurs(
     instance, client, admin
 ):
-    s = secrets.token_hex(3)
+    s = secrets.token_hex(6)
     csv = (
         "ref;qte\n"
         f"OK1-{s};2\n"
@@ -71,7 +71,7 @@ def test_import_avec_lignes_invalides_n_ecrit_rien_et_rapporte_toutes_les_erreur
 def test_import_valide_cree_chaque_demande_avec_sa_ligne_created_au_nom_du_jeton(
     instance, client, admin
 ):
-    s = secrets.token_hex(3)
+    s = secrets.token_hex(6)
 
     resp = _import(client, admin, f"ref;qte\nA-{s};2\nB-{s};5\n")
 
@@ -85,7 +85,7 @@ def test_import_valide_cree_chaque_demande_avec_sa_ligne_created_au_nom_du_jeton
 
 
 def test_apercu_dry_run_n_ecrit_rien(instance, client, admin):
-    s = secrets.token_hex(3)
+    s = secrets.token_hex(6)
     resp = _import(client, admin, f"ref;qte\nA-{s};2\n", dry_run=True)
     assert resp.status_code == 201, resp.text
     assert _ids(instance, f"A-{s}") == []
@@ -96,7 +96,7 @@ def test_apercu_dry_run_n_ecrit_rien(instance, client, admin):
 
 @pytest.fixture
 def famille(instance):
-    code = f"F{secrets.token_hex(3)}"
+    code = f"F{secrets.token_hex(6)}"
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'Famille AUDC-25')", (code,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, 'S', 'Sous-famille')",
@@ -108,7 +108,7 @@ def famille(instance):
 def _fournisseur(instance):
     return instance.sql(
         "INSERT INTO supplier (name) VALUES (%s) RETURNING id::text",
-        (f"Fourn AUDC-25 {secrets.token_hex(3)}",),
+        (f"Fourn AUDC-25 {secrets.token_hex(6)}",),
     )[0][0]
 
 
@@ -122,12 +122,12 @@ def _piece(instance, famille, fournisseur=None):
         mfr = instance.sql(
             "INSERT INTO part_manufacturer_ref (part_id, manufacturer_name, manufacturer_ref) "
             "VALUES (%s, 'Fab', %s) RETURNING id",
-            (part, secrets.token_hex(3)),
+            (part, secrets.token_hex(6)),
         )[0][0]
         instance.sql(
             "INSERT INTO part_supplier_ref (part_manufacturer_ref_id, supplier_id, supplier_ref) "
             "VALUES (%s, %s, %s)",
-            (mfr, fournisseur, secrets.token_hex(3)),
+            (mfr, fournisseur, secrets.token_hex(6)),
         )
     return part
 
@@ -138,7 +138,7 @@ def _demande_a_repartir(client, admin, part_id):
         headers=admin.headers,
         json={
             "part_id": part_id,
-            "item_label": f"Pièce {secrets.token_hex(3)}",
+            "item_label": f"Pièce {secrets.token_hex(6)}",
             "quantity": 2,
             "reason_code": MOTIF,
         },
@@ -289,7 +289,7 @@ def test_commande_fournisseur_creee_modifiee_supprimee_est_tracee_sans_doublon(
 
 
 def test_equipement_cree_modifie_supprime_est_trace_sans_doublon(instance, client, admin):
-    code = f"AU25-{secrets.token_hex(3)}"
+    code = f"AU25-{secrets.token_hex(6)}"
     resp = client.post("/equipements", headers=admin.headers, json={"code": code, "name": "Four"})
     assert resp.status_code == 201, resp.text
     equipement = _data(resp)["id"]

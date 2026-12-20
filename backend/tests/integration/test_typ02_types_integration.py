@@ -16,7 +16,7 @@ def _data(r):
 
 
 def _nouveau_type(client, admin, **extra) -> tuple[int, str]:
-    code = f"T{secrets.token_hex(3)}".upper()
+    code = f"T{secrets.token_hex(4)}".upper()
     r = client.post(
         "/admin/intervention-types",
         headers=admin.headers,

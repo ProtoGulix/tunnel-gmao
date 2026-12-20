@@ -99,7 +99,7 @@ def test_masquer_les_lues_garde_les_non_lues_puis_tout_masquer(instance, client,
 
 
 def test_cle_mcp_ne_peut_pas_masquer(client, admin):
-    r = client.post("/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"})
+    r = client.post("/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"})
     assert r.status_code == 201, r.text
     cle = {"X-API-Key": r.json()["secret"]}
     # Route personnelle : la clé n'a pas d'utilisateur, la route la refuse (401, comme read-all).

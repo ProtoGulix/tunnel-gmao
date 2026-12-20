@@ -17,7 +17,7 @@ def _machine(instance):
     return str(
         instance.sql(
             "INSERT INTO machine (code, name) VALUES (%s, 'Presse repo') RETURNING id",
-            (f"RP-{secrets.token_hex(3)}",),
+            (f"RP-{secrets.token_hex(6)}",),
         )[0][0]
     )
 

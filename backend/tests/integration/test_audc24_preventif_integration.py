@@ -36,20 +36,20 @@ def _classe_machines_plan(instance, n_machines=2, auto_accept=False):
     """Classe isolée avec ses machines et un plan périodique (une étape de gamme)."""
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe AUDC-24') RETURNING id",
-        (f"CL-{secrets.token_hex(3)}",),
+        (f"CL-{secrets.token_hex(6)}",),
     )[0][0]
     machines = [
         instance.sql(
             "INSERT INTO machine (code, name, equipement_class_id) "
             "VALUES (%s, 'Machine AUDC-24', %s) RETURNING id",
-            (f"M-{secrets.token_hex(3)}", classe),
+            (f"M-{secrets.token_hex(6)}", classe),
         )[0][0]
         for _ in range(n_machines)
     ]
     plan = instance.sql(
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days, auto_accept) VALUES (%s, %s, %s, 'periodicity', 30, %s) RETURNING id",
-        (f"PL-{secrets.token_hex(3)}", f"Plan AUDC-24 {secrets.token_hex(3)}", classe, auto_accept),
+        (f"PL-{secrets.token_hex(6)}", f"Plan AUDC-24 {secrets.token_hex(6)}", classe, auto_accept),
     )[0][0]
     instance.sql(
         "INSERT INTO preventive_plan_gamme_step (plan_id, label, sort_order) "

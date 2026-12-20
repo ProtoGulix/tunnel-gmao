@@ -37,13 +37,13 @@ def actions_2036(instance, make_user):
     tech = make_user("TECH").id
     machine = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse SVC') RETURNING id",
-        (f"SVC-{secrets.token_hex(3)}",),
+        (f"SVC-{secrets.token_hex(6)}",),
     )[0][0]
     iid = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, status_actual, "
         "reported_date, priority) VALUES ('SVC', %s, 'CUR', %s, 'ouvert', '2036-01-05', 'normal') "
         "RETURNING id",
-        (machine, secrets.token_hex(3).upper()),
+        (machine, secrets.token_hex(6).upper()),
     )[0][0]
     frag, pilot = _sous_categorie(instance, 23), _sous_categorie(instance, 21)
     for jour, heures, sous_cat in (

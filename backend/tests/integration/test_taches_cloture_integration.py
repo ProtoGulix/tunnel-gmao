@@ -61,7 +61,7 @@ def _plan(instance):
     return instance.sql(
         "INSERT INTO preventive_plan (code, label, trigger_type, periodicity_days) "
         "VALUES (%s, 'Plan test clôture', 'periodicity', 30) RETURNING id::text",
-        (f"CLO-{secrets.token_hex(3)}",),
+        (f"CLO-{secrets.token_hex(6)}",),
     )[0][0]
 
 
@@ -218,7 +218,7 @@ def test_motif_hors_liste_du_bouton_est_refuse(client, admin, instance, make_use
 
 
 def test_motif_dune_autre_entite_est_refuse(client, admin, instance, make_user):
-    code = f"REQ_ONLY_{secrets.token_hex(3).upper()}"
+    code = f"REQ_ONLY_{secrets.token_hex(6).upper()}"
     instance.sql(
         "INSERT INTO audit_reason_code (id, code, label, category, entity_types, is_active) "
         "SELECT COALESCE(MAX(id), 0) + 1, %s, 'Motif demande', 'user', '{request}', true "
@@ -242,7 +242,7 @@ def test_tech_ne_peut_pas_cloturer_une_tache_sans_action(client, admin, instance
 def test_cle_mcp_ne_peut_pas_cloturer_une_tache(client, admin, instance):
     task_id = _tache(instance, _intervention(client, admin, instance))
     cle = client.post(
-        "/api-keys", json={"name": f"it-{secrets.token_hex(3)}"}, headers=admin.headers
+        "/api-keys", json={"name": f"it-{secrets.token_hex(6)}"}, headers=admin.headers
     )
     assert cle.status_code == 201, cle.text
     r = _cloturer(client, {"X-API-Key": cle.json()["secret"]}, task_id)

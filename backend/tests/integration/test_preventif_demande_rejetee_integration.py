@@ -123,7 +123,7 @@ def test_rejet_d_une_demande_non_preventive_inchange(instance, client, admin):
     di = instance.sql(
         "INSERT INTO intervention_request (code, machine_id, demandeur_nom, description, statut) "
         "VALUES (%s, %s, 'Test', 'DI corrective', 'nouvelle') RETURNING id",
-        (f"DI-PV8-{secrets.token_hex(3)}", machine),
+        (f"DI-PV8-{secrets.token_hex(6)}", machine),
     )[0][0]
     assert _rejeter(client, admin, di).status_code == 200
     assert instance.sql("SELECT statut FROM intervention_request WHERE id = %s", (di,)) == [

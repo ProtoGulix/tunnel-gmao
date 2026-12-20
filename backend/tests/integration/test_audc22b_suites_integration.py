@@ -42,12 +42,12 @@ def _occurrence_liee(instance, intervention_id, request_id) -> str:
     # sur ce plan (un plan sans classe fait échouer le chargement de ses machines).
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe AUDC-22b') RETURNING id",
-        (f"CL-{secrets.token_hex(3)}",),
+        (f"CL-{secrets.token_hex(6)}",),
     )[0][0]
     plan = instance.sql(
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days) VALUES (%s, 'Plan AUDC-22b', %s, 'periodicity', 30) RETURNING id",
-        (f"PL-{secrets.token_hex(3)}", classe),
+        (f"PL-{secrets.token_hex(6)}", classe),
     )[0][0]
     return str(
         instance.sql(

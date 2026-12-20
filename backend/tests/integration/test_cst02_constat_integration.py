@@ -151,7 +151,7 @@ def test_acheteur_et_cle_mcp_refuses(client, admin, make_user):
     acheteur = make_user("ACHETEUR")
     assert _constat(client, acheteur, intervention_id, CHOIX_PRE).status_code == 403
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     r = client.post(
         f"/interventions/{intervention_id}/constats",

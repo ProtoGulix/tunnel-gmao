@@ -77,7 +77,7 @@ def jeu(instance, make_user):
     a, b, c = (make_user("TECH").id for _ in range(3))
     m = instance.sql(
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse SYN') RETURNING id",
-        (f"SYN-{secrets.token_hex(3)}",),
+        (f"SYN-{secrets.token_hex(6)}",),
     )[0][0]
     iid = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
@@ -284,7 +284,7 @@ def test_droits_par_role(client, make_user, grant, instance):
 
 def test_lisible_par_une_cle_mcp(client, admin):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     assert cle.status_code == 201, cle.text
     assert client.get(URL, headers={"X-API-Key": cle.json()["secret"]}).status_code == 200

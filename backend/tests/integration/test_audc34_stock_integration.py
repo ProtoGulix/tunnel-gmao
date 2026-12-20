@@ -35,7 +35,7 @@ def test_migration_0011_regle_routiniere_famille(instance):
 
 
 def test_famille_creee_et_renommee_sous_uuid_du_code(instance, client, admin):
-    code = f"FAM{secrets.token_hex(3)}".upper()
+    code = f"FAM{secrets.token_hex(6)}".upper()
     resp = client.post(
         "/stock-families", headers=admin.headers, json={"code": code, "label": "Famille"}
     )
@@ -56,8 +56,8 @@ def test_famille_creee_et_renommee_sous_uuid_du_code(instance, client, admin):
 
 
 def test_famille_renommee_garde_l_ancien_code_comme_identifiant(instance, client, admin):
-    ancien = f"AN{secrets.token_hex(3)}".upper()
-    nouveau = f"NV{secrets.token_hex(3)}".upper()
+    ancien = f"AN{secrets.token_hex(6)}".upper()
+    nouveau = f"NV{secrets.token_hex(6)}".upper()
     client.post("/stock-families", headers=admin.headers, json={"code": ancien, "label": "L"})
     resp = client.patch(
         f"/stock-families/{ancien}", headers=admin.headers, json={"code": nouveau, "label": "L"}
@@ -69,7 +69,7 @@ def test_famille_renommee_garde_l_ancien_code_comme_identifiant(instance, client
 
 
 def test_famille_refusee_ne_laisse_aucune_trace(instance, client, admin):
-    code = f"DB{secrets.token_hex(3)}".upper()
+    code = f"DB{secrets.token_hex(6)}".upper()
     client.post("/stock-families", headers=admin.headers, json={"code": code, "label": "L"})
     resp = client.post("/stock-families", headers=admin.headers, json={"code": code, "label": "L"})
     assert resp.status_code >= 400
@@ -77,7 +77,7 @@ def test_famille_refusee_ne_laisse_aucune_trace(instance, client, admin):
 
 
 def test_sous_famille_creee_et_modifiee_sous_son_uuid(instance, client, admin):
-    code = f"SF{secrets.token_hex(3)}".upper()
+    code = f"SF{secrets.token_hex(6)}".upper()
     client.post("/stock-families", headers=admin.headers, json={"code": code, "label": "L"})
     resp = client.post(
         f"/stock-sub-families/{code}", headers=admin.headers, json={"code": "S1", "label": "Un"}
@@ -96,7 +96,7 @@ def test_sous_famille_creee_et_modifiee_sous_son_uuid(instance, client, admin):
 
 
 def _article_et_fournisseurs(instance, client, admin):
-    famille = f"F{secrets.token_hex(3)}"
+    famille = f"F{secrets.token_hex(6)}"
     instance.sql("INSERT INTO stock_family (code, label) VALUES (%s, 'F')", (famille,))
     instance.sql(
         "INSERT INTO stock_sub_family (family_code, code, label) VALUES (%s, 'S', 'S')", (famille,)
@@ -106,7 +106,7 @@ def _article_et_fournisseurs(instance, client, admin):
             "/stock-items",
             headers=admin.headers,
             json={
-                "name": f"Art {secrets.token_hex(3)}",
+                "name": f"Art {secrets.token_hex(6)}",
                 "family_code": famille,
                 "sub_family_code": "S",
                 "quantity": 1,
@@ -116,7 +116,7 @@ def _article_et_fournisseurs(instance, client, admin):
     )["id"]
     fournisseur = _data(
         client.post(
-            "/suppliers", headers=admin.headers, json={"name": f"Fo {secrets.token_hex(3)}"}
+            "/suppliers", headers=admin.headers, json={"name": f"Fo {secrets.token_hex(6)}"}
         )
     )["id"]
     return article, fournisseur
@@ -129,7 +129,7 @@ def _lien(client, admin, article, fournisseur, preferred=False):
         json={
             "stock_item_id": article,
             "supplier_id": fournisseur,
-            "supplier_ref": f"REF{secrets.token_hex(3)}",
+            "supplier_ref": f"REF{secrets.token_hex(6)}",
             "is_preferred": preferred,
         },
     )
@@ -142,7 +142,7 @@ def test_lien_article_fournisseur_cree_prefere_supprime(instance, client, admin)
     premier = _lien(client, admin, article, fournisseur, preferred=True)
     autre = _data(
         client.post(
-            "/suppliers", headers=admin.headers, json={"name": f"Fo {secrets.token_hex(3)}"}
+            "/suppliers", headers=admin.headers, json={"name": f"Fo {secrets.token_hex(6)}"}
         )
     )["id"]
     second = _lien(client, admin, article, autre)

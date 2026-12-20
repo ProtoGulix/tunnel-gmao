@@ -148,7 +148,7 @@ def test_imprimees_exclues_par_defaut_et_ordre_par_equipement_puis_fermeture(
     a_tot, _ = intervention_liee(client, admin, instance)
     b, _ = intervention_liee(client, admin, instance)
     imprimee, _ = intervention_liee(client, admin, instance)
-    suffixe = secrets.token_hex(3)
+    suffixe = secrets.token_hex(6)
     machine_a = instance.sql("SELECT machine_id FROM intervention WHERE id = %s", (a_tard,))[0][0]
     instance.sql("UPDATE machine SET code = %s WHERE id = %s", (f"EXA-{suffixe}", machine_a))
     instance.sql(

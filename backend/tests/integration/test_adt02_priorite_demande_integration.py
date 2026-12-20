@@ -18,7 +18,7 @@ def _sans_limiteur(monkeypatch):
 @pytest.fixture(scope="module")
 def site(client, admin):
     r = client.post(
-        "/equipements", json={"name": f"Eq urgence {secrets.token_hex(3)}"}, headers=admin.headers
+        "/equipements", json={"name": f"Eq urgence {secrets.token_hex(6)}"}, headers=admin.headers
     )
     assert r.status_code in (200, 201), r.text
     return _data(r)["id"]
@@ -98,7 +98,7 @@ def test_changement_d_urgence_refuse_aux_autres_roles(client, admin, make_user, 
 def test_changement_d_urgence_refuse_a_une_cle_mcp(client, admin, make_user, site):
     demande = _id(_creer(client, admin, site))
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     secret = cle.json()["secret"]
     r = client.patch(
@@ -130,7 +130,7 @@ def test_demande_inconnue_en_404(client, admin):
 
 def test_tri_par_urgence_puis_anciennete(client, admin, instance):
     racine = client.post(
-        "/equipements", json={"name": f"Eq tri {secrets.token_hex(3)}"}, headers=admin.headers
+        "/equipements", json={"name": f"Eq tri {secrets.token_hex(6)}"}, headers=admin.headers
     )
     machine = _data(racine)["id"]
     ids = {}

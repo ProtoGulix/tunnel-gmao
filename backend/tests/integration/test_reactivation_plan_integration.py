@@ -19,13 +19,13 @@ def plan_inactif(instance):
     classe = instance.sql(
         "INSERT INTO equipement_class (code, label) VALUES (%s, 'Classe réactivation') "
         "RETURNING id",
-        (f"CR-{secrets.token_hex(3)}",),
+        (f"CR-{secrets.token_hex(6)}",),
     )[0][0]
     return instance.sql(
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days, active) VALUES (%s, 'Plan inactif', %s, 'periodicity', 30, false) "
         "RETURNING id::text",
-        (f"PR-{secrets.token_hex(3)}", classe),
+        (f"PR-{secrets.token_hex(6)}", classe),
     )[0][0]
 
 

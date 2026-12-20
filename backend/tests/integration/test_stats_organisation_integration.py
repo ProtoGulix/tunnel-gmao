@@ -28,7 +28,7 @@ def _machine(instance):
     return str(
         instance.sql(
             "INSERT INTO machine (code, name) VALUES (%s, 'Presse ORG') RETURNING id",
-            (f"ORG-{secrets.token_hex(3)}",),
+            (f"ORG-{secrets.token_hex(6)}",),
         )[0][0]
     )
 
@@ -39,7 +39,7 @@ def _intervention(instance, machine, type_inter, reported, priority="normal", st
             "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, "
             "status_actual, reported_date, priority) VALUES ('ORG', %s, %s, %s, %s, %s, %s) "
             "RETURNING id",
-            (machine, type_inter, secrets.token_hex(3).upper(), status, reported, priority),
+            (machine, type_inter, secrets.token_hex(6).upper(), status, reported, priority),
         )[0][0]
     )
 
@@ -204,7 +204,7 @@ def etat_actuel(instance):
     def _creer():
         m = _machine(instance)
         creations["machines"].append(m)
-        suffixe = secrets.token_hex(3)
+        suffixe = secrets.token_hex(6)
         for i, actif in enumerate((True, False)):
             creations["plans"].append(
                 str(
@@ -326,7 +326,7 @@ def test_organisation_droits_par_role(client, make_user, grant, instance):
 
 def test_organisation_lisible_par_une_cle_mcp(client, admin):
     cle = client.post(
-        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(3)}"}
+        "/api-keys", headers=admin.headers, json={"name": f"it-{secrets.token_hex(6)}"}
     )
     assert cle.status_code == 201, cle.text
     assert client.get(URL, headers={"X-API-Key": cle.json()["secret"]}).status_code == 200

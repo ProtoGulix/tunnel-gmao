@@ -63,7 +63,7 @@ def test_transaction_en_erreur_sans_rollback_nest_jamais_validee(instance, clien
         return {"ok": True}
 
     monter("/test-audc/erreur-avalee", erreur_avalee)
-    code = f"TE-{secrets.token_hex(3)}"
+    code = f"TE-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/erreur-avalee?code={code}", headers=admin.headers)
     assert resp.status_code == 500, resp.text
     assert resp.json()["error_type"] == "InternalServerError"
@@ -79,7 +79,7 @@ def test_requete_saine_est_validee_et_la_connexion_est_rendue(instance, client, 
         return {"ok": True}
 
     monter("/test-audc/saine", saine)
-    code = f"OK-{secrets.token_hex(3)}"
+    code = f"OK-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/saine?code={code}", headers=admin.headers)
     assert resp.status_code == 200, resp.text
     assert _nb_machines(instance, code) == 1
@@ -94,7 +94,7 @@ def test_reponse_4xx_annule_les_ecritures(instance, client, admin, monter):
         raise HTTPException(status_code=409, detail="conflit")
 
     monter("/test-audc/refuse", refuse)
-    code = f"CF-{secrets.token_hex(3)}"
+    code = f"CF-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/refuse?code={code}", headers=admin.headers)
     assert resp.status_code == 409
     assert _nb_machines(instance, code) == 0
@@ -119,7 +119,7 @@ def test_get_nouvre_pas_de_transaction_de_requete(client, admin, monter):
 def test_echec_de_connexion_reste_enregistre_hors_transaction(instance, client, admin):
     """/auth/login est exclu de la transaction de requête : la tentative survit au 401."""
     instance.sql("DELETE FROM auth_attempt")
-    email = f"inconnu-{secrets.token_hex(3)}@example.org"
+    email = f"inconnu-{secrets.token_hex(6)}@example.org"
     resp = client.post("/auth/login", json={"email": email, "password": "mauvais-mot-de-passe"})
     assert resp.status_code == 401, resp.text
     rows = instance.sql("SELECT success FROM auth_attempt WHERE email = %s", (email,))
@@ -153,7 +153,7 @@ def test_taches_de_fond_demarrent_apres_la_validation_avec_leur_connexion(
         return {"ok": True}
 
     monter("/test-audc/avec-tache", avec_tache)
-    code = f"BG-{secrets.token_hex(3)}"
+    code = f"BG-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/avec-tache?code={code}", headers=admin.headers)
     assert resp.status_code == 200, resp.text
     assert vu == {"enveloppee": False, "mutation_visible": True}
@@ -173,7 +173,7 @@ def test_tache_de_fond_dune_requete_annulee_ne_sexecute_pas(instance, client, ad
         return {"ok": True}
 
     monter("/test-audc/tache-annulee", avec_tache_et_erreur)
-    code = f"BA-{secrets.token_hex(3)}"
+    code = f"BA-{secrets.token_hex(6)}"
     resp = client.post(f"/test-audc/tache-annulee?code={code}", headers=admin.headers)
     assert resp.status_code == 500, resp.text
     assert _nb_machines(instance, code) == 0

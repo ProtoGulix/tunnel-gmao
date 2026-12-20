@@ -45,7 +45,7 @@ def test_mot_de_passe_verrouille_mais_lectures_et_connexion_permises(demo, insta
 
 
 def test_ecriture_metier_permise(demo, client, admin):
-    code = f"DM{secrets.token_hex(3)}".upper()
+    code = f"DM{secrets.token_hex(6)}".upper()
     r = client.post("/stock-families", headers=admin.headers, json={"code": code, "label": "L"})
     assert r.status_code in (200, 201), r.text
 

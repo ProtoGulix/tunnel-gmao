@@ -15,7 +15,7 @@ def _data(r):
 
 
 def _classe(client, admin, types=None) -> str:
-    code = f"TP{secrets.token_hex(3)}".upper()
+    code = f"TP{secrets.token_hex(4)}".upper()
     r = client.post(
         "/equipement-class",
         headers=admin.headers,
@@ -41,7 +41,7 @@ def _machine(instance, class_id=None) -> str:
         instance.sql(
             "INSERT INTO machine (code, name, equipement_class_id) "
             "VALUES (%s, 'Machine TPE-02', %s) RETURNING id",
-            (f"TP-{secrets.token_hex(3)}", class_id),
+            (f"TP-{secrets.token_hex(6)}", class_id),
         )[0][0]
     )
 
@@ -239,7 +239,7 @@ def test_lecture_des_types_filtree_par_equipement(client, admin, instance):
 
 
 def test_lecture_filtree_n_expose_pas_les_types_inactifs(client, admin, instance):
-    code = f"T{secrets.token_hex(3)}".upper()
+    code = f"T{secrets.token_hex(4)}".upper()
     cree = client.post(
         "/admin/intervention-types", headers=admin.headers, json={"code": code, "label": code}
     )
@@ -344,8 +344,8 @@ def _plan_sur_classe_cur(client, admin, instance, auto_accept):
         "INSERT INTO preventive_plan (code, label, equipement_class_id, trigger_type, "
         "periodicity_days, auto_accept) VALUES (%s, %s, %s, 'periodicity', 30, %s) RETURNING id",
         (
-            f"PL-{secrets.token_hex(3)}",
-            f"Plan TPE-02 {secrets.token_hex(3)}",
+            f"PL-{secrets.token_hex(6)}",
+            f"Plan TPE-02 {secrets.token_hex(6)}",
             class_id,
             auto_accept,
         ),
