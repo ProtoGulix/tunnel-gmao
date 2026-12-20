@@ -51,9 +51,12 @@ function RequestRow({ req, isSelected, onToggle }) {
             </Tooltip>
           )}
         </Flex>
-        <Text size="1" color="gray" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
-          {req.description}
-        </Text>
+        {/* Demande issue d'un constat : le détail est dans l'étape Constat, le badge suffit ici */}
+        {!req.source_intervention_id && (
+          <Text size="1" color="gray" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
+            {req.description}
+          </Text>
+        )}
         {req.suggested_type_inter && (
           <Flex align="center" gap="1">
             <Text size="1" color="gray">Type suggéré :</Text>
