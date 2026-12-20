@@ -33,7 +33,7 @@ export default function InterventionCreator({ onCreated, onCancel }) {
     : null;
 
   return (
-    <Box style={{ display: 'grid', gridTemplateColumns: '45fr 55fr', gap: 'var(--space-5)', alignItems: 'start' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 45fr) minmax(0, 55fr)', gap: 'var(--space-5)', alignItems: 'start' }}>
       <Flex direction="column" gap="3">
         <EquipementSearch value={equipement} onChange={handleEquipementChange} placeholder="Rechercher un équipement…" />
         {equipement && (

@@ -48,7 +48,7 @@ function RequestRow({ req, isSelected, onToggle }) {
             </Tooltip>
           )}
         </Flex>
-        <Text size="1" color="gray" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <Text size="1" color="gray" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
           {req.description}
         </Text>
         {req.suggested_type_inter && (
