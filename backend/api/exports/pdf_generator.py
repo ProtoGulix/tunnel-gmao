@@ -37,15 +37,16 @@ class PDFGenerator:
                 f"{settings.EXPORT_TEMPLATE_VERSION} ({settings.EXPORT_TEMPLATE_DATE})"
             )
 
-            # Add logo as base64 for WeasyPrint compatibility
-            logo_path = Path(settings.EXPORT_TEMPLATE_DIR) / "logo.png"
-            if logo_path.exists():
-                with open(logo_path, 'rb') as f:
-                    logo_base64 = base64.b64encode(f.read()).decode('utf-8')
+            # Logo en base64 (WeasyPrint) : celui de l'entreprise (logo.png, hors dépôt),
+            # sinon le logo Tunnel livré avec l'application.
+            template_dir = Path(settings.EXPORT_TEMPLATE_DIR)
+            data['logo_path'] = ""
+            for name in ("logo.png", "logo.default.png"):
+                logo_path = template_dir / name
+                if logo_path.exists():
+                    logo_base64 = base64.b64encode(logo_path.read_bytes()).decode('utf-8')
                     data['logo_path'] = f"data:image/png;base64,{logo_base64}"
-            else:
-                # Fallback to empty if logo doesn't exist
-                data['logo_path'] = ""
+                    break
             return template.render(**data)
         except Exception as e:
             raise RenderError(f"Erreur rendu template: {str(e)}") from e

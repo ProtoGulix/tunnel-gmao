@@ -94,3 +94,4 @@ def test_historique_des_statuts_en_libelles_sans_note_automatique(instance, make
     assert "N/A" not in historique
     assert "Accès refusé" in historique
     assert "automatique" not in historique
+    assert 'class="logo" src="data:image/png;base64,' in html  # logo présent
