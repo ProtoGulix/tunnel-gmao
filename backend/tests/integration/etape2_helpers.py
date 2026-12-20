@@ -13,7 +13,7 @@ def machine(instance) -> str:
     return str(
         instance.sql(
             "INSERT INTO machine (code, name) VALUES (%s, 'Presse étape 2') RETURNING id",
-            (f"E2-{secrets.token_hex(3)}",),
+            (f"E2-{secrets.token_hex(6)}",),
         )[0][0]
     )
 
