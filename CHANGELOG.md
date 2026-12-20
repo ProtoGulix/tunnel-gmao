@@ -8,6 +8,9 @@ mobile/CHANGELOG.md.
 
 ## Non publié
 
+### Ajouté
+- Liste des demandes d'intervention (web) : filtre par statut avec compteurs.
+
 ### Corrigé
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 

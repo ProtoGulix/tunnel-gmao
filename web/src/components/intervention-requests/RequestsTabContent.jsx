@@ -11,10 +11,15 @@ import ErrorState from '@/components/ui/ErrorState';
 import InterventionRequestListItem from '@/components/intervention-requests/InterventionRequestListItem';
 import InterventionRequestDetail from '@/components/intervention-requests/InterventionRequestDetail';
 import { useInterventionRequests } from '@/hooks/intervention-requests/useInterventionRequests';
-import { Box, Flex, Switch, Text } from '@radix-ui/themes';
+import { Box, Flex, Select, Switch, Text } from '@radix-ui/themes';
+
+const ALL = '__all__';
 
 export default function RequestsTabContent({ selectedId, onSelect, onDeselect }) {
-  const { items, loading, error, search, setSearch, showOnlyCloturees, setShowOnlyCloturees, total, refresh } = useInterventionRequests();
+  const {
+    items, loading, error, search, setSearch, statut, setStatut, facets,
+    showOnlyCloturees, setShowOnlyCloturees, total, refresh,
+  } = useInterventionRequests();
 
   const masterList = useMemo(
     () => items.map((req) => (
@@ -44,11 +49,29 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
           loading,
           children: masterList,
           headerExtra: (
-            <Flex align="center" gap="2" asChild>
-              <Text as="label" size="1" color="gray">
-                <Switch size="1" checked={showOnlyCloturees} onCheckedChange={setShowOnlyCloturees} />
-                Voir les archivées (clôturées)
-              </Text>
+            <Flex direction="column" gap="2">
+              {facets.statut?.length > 0 && (
+                <Select.Root
+                  value={statut || ALL}
+                  onValueChange={(v) => setStatut(v === ALL ? '' : v)}
+                >
+                  <Select.Trigger size="1" aria-label="Statut" />
+                  <Select.Content>
+                    <Select.Item value={ALL}>Tous les statuts</Select.Item>
+                    {facets.statut.map((f) => (
+                      <Select.Item key={f.code} value={f.code}>
+                        {f.label} ({f.count})
+                      </Select.Item>
+                    ))}
+                  </Select.Content>
+                </Select.Root>
+              )}
+              <Flex align="center" gap="2" asChild>
+                <Text as="label" size="1" color="gray">
+                  <Switch size="1" checked={showOnlyCloturees} onCheckedChange={setShowOnlyCloturees} />
+                  Voir les archivées (clôturées)
+                </Text>
+              </Flex>
             </Flex>
           ),
         }}
