@@ -16,7 +16,7 @@ mobile/CHANGELOG.md.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
-- Liste des interventions (web) : les groupes (À faire, Bloqué, Projets, À archiver), la recherche et les compteurs viennent de l'API ; la liste n'est plus limitée aux 1000 premières interventions et se charge par pages de 50 (« Afficher la suite »).
+- Liste des interventions (web) : les groupes (À faire, Bloqué, Projets, À archiver), la recherche et les compteurs viennent de l'API ; la liste n'est plus limitée aux 1000 premières interventions et se parcourt par pages de 50, avec la pagination en bas de colonne.
 - Fiche PDF : le logo s'affiche de nouveau ; sans `logo.png` propre à l'entreprise (hors dépôt), c'est le logo Tunnel.
 - Fiche PDF d'intervention : les initiales de l'auteur d'un changement de statut s'affichent de nouveau.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.

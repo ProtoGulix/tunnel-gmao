@@ -6,7 +6,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import FacetSelect from '@/components/ui/FacetSelect';
-import { Box, Button, Flex, Text } from '@radix-ui/themes';
+import { Box, Flex, Text } from '@radix-ui/themes';
 import { Wrench } from 'lucide-react';
 import MasterDetailLayout from '@/components/ui/MasterDetailLayout';
 import ErrorState from '@/components/ui/ErrorState';
@@ -38,7 +38,7 @@ const GROUP_STYLE = {
 export default function InterventionsTabContent({ selectedId, onSelect, onCreate, refreshToken }) {
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState('actionnable');
-  const { items, groupFacets, total, loading, loadingMore, error, hasMore, loadMore, refetch } =
+  const { items, groupFacets, total, page, totalPages, setPage, loading, error, refetch } =
     useInterventionsList({ search, group });
 
   // Relance la liste quand la page change refreshToken (marquage de masse), sauf au montage
@@ -71,17 +71,8 @@ export default function InterventionsTabContent({ selectedId, onSelect, onCreate
         />
       );
     });
-    if (hasMore) {
-      rows.push(
-        <Flex key="more" justify="center" py="2">
-          <Button size="1" variant="soft" color="gray" loading={loadingMore} onClick={loadMore}>
-            Afficher la suite ({total - items.length})
-          </Button>
-        </Flex>
-      );
-    }
     return rows;
-  }, [items, groupFacets, group, selectedId, hasMore, loadingMore, total]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [items, groupFacets, group, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <ErrorState error={error} onRetry={refetch} />;
 
@@ -98,6 +89,7 @@ export default function InterventionsTabContent({ selectedId, onSelect, onCreate
           onSearchChange: setSearch,
           loading,
           children: masterList,
+          pagination: totalPages > 1 ? { currentPage: page, totalPages, onPageChange: setPage } : undefined,
           headerExtra: (
             <FacetSelect
               value={group}
