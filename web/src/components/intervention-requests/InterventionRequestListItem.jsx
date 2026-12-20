@@ -6,6 +6,7 @@
 import PropTypes from 'prop-types';
 import { Badge, Box, Flex, Text } from '@radix-ui/themes';
 import { Bot, User } from 'lucide-react';
+import RequestPriorityBadge from '@/components/intervention-requests/RequestPriorityBadge';
 
 function formatDay(iso) {
   if (!iso) return '—';
@@ -25,13 +26,16 @@ function RequestHeaderRow({ request }) {
           </Badge>
         )}
       </Flex>
-      <Badge
-        size="1"
-        variant="soft"
-        style={{ backgroundColor: (request.statut_color || '#888') + '22', color: request.statut_color || '#888', flexShrink: 0 }}
-      >
-        {request.statut_label}
-      </Badge>
+      <Flex align="center" gap="1" style={{ flexShrink: 0 }}>
+        <RequestPriorityBadge priorite={request.priorite} />
+        <Badge
+          size="1"
+          variant="soft"
+          style={{ backgroundColor: (request.statut_color || '#888') + '22', color: request.statut_color || '#888', flexShrink: 0 }}
+        >
+          {request.statut_label}
+        </Badge>
+      </Flex>
     </Flex>
   );
 }
@@ -101,6 +105,7 @@ InterventionRequestListItem.propTypes = {
     description: PropTypes.string,
     created_at: PropTypes.string,
     is_system: PropTypes.bool,
+    priorite: PropTypes.string,
     equipement: PropTypes.shape({ code: PropTypes.string, name: PropTypes.string }),
   }).isRequired,
   isSelected: PropTypes.bool,

@@ -5,6 +5,7 @@ import { Bot, ClipboardList } from 'lucide-react';
 import { fetchInterventionRequests } from '@/api/intervention-requests';
 import InterventionTypeLabel from '@/components/shared/InterventionTypeLabel';
 import EntitySelectorCard from '@/components/ui/EntitySelectorCard';
+import RequestPriorityBadge from '@/components/intervention-requests/RequestPriorityBadge';
 
 function formatDay(iso) {
   if (!iso) return '';
@@ -56,11 +57,14 @@ function RequestFooter({ req }) {
         {req.demandeur_nom}{service ? ` — ${service}` : ''}
         {req.created_at ? ` · ${formatDay(req.created_at)}` : ''}
       </Text>
-      {req.suggested_type_inter && (
-        <Badge color="blue" variant="soft" size="1" style={{ flexShrink: 0 }}>
-          <InterventionTypeLabel code={req.suggested_type_inter} />
-        </Badge>
-      )}
+      <Flex align="center" gap="1" style={{ flexShrink: 0 }}>
+        <RequestPriorityBadge priorite={req.priorite} />
+        {req.suggested_type_inter && (
+          <Badge color="blue" variant="soft" size="1" style={{ flexShrink: 0 }}>
+            <InterventionTypeLabel code={req.suggested_type_inter} />
+          </Badge>
+        )}
+      </Flex>
     </Flex>
   );
 }
