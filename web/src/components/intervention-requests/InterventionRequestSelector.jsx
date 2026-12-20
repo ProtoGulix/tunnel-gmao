@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, Flex, Text, Tooltip } from '@radix-ui/themes';
-import { Bot, ClipboardList } from 'lucide-react';
+import { Bot, ClipboardList, Flag } from 'lucide-react';
 import { fetchInterventionRequests } from '@/api/intervention-requests';
 import InterventionTypeLabel from '@/components/shared/InterventionTypeLabel';
 import EntitySelectorCard from '@/components/ui/EntitySelectorCard';
@@ -27,7 +27,11 @@ function RequestHeader({ req }) {
         <Text size="1" weight="bold" style={{ fontFamily: 'monospace', color: 'var(--accent-11)', flexShrink: 0 }}>
           {req.code}
         </Text>
-        {req.source_intervention_id && <Badge size="1" variant="soft" color="gray">Constat</Badge>}
+        {req.source_intervention_id && (
+          <Badge size="1" variant="soft" color="gray" style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+            <Flag size={10} />Constat
+          </Badge>
+        )}
         {req.is_system && (
           <Tooltip content="Demande générée automatiquement par le moteur préventif">
             <Badge color="gray" variant="soft" size="1" style={{ cursor: 'default', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
