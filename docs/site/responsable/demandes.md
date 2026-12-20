@@ -121,7 +121,7 @@ de l'intervention d'origine (lien) ; dans le cadre, les réponses par question �
 texte brut. L'historique donne l'auteur de chaque changement. Une telle demande ne se supprime
 pas.
 
-Dans les listes, la demande porte un résumé court : **Constat · levier principal · code de l'intervention**. À la création d'une intervention, la liste de gauche la marque d'un badge **Constat**, et une carte **Constat** (réponses détaillées, lien vers l'intervention d'origine) s'affiche au-dessus de la demande sélectionnée. Les demandes déjà créées gardent leur ancien texte.
+Dans les listes, la demande porte un résumé court : **Constat · levier principal · code de l'intervention**. À la création d'une intervention, la liste de gauche la marque d'un badge **Constat**, et la frise du formulaire commence par une étape **Constat** (réponses détaillées, lien vers l'intervention d'origine), avant la demande sélectionnée. Les demandes déjà créées gardent leur ancien texte.
 
 ![Demande issue d'un constat : lien vers l'intervention d'origine, réponses du constat par question, type suggéré Préventif, bouton Rejeter](/captures/web-direction-demande-constat.webp)
 
