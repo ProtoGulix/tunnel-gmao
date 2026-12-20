@@ -5,9 +5,13 @@
 
 import { api } from '@/lib/api/client';
 
-export async function fetchPreventivePlans({ active_only = true } = {}) {
-  const res = await api.get('/preventive-plans', { params: { active_only } });
-  return Array.isArray(res.data) ? res.data : [];
+/** Plans (page) : { items, pagination }. Sans skip/limit : jusqu'à 1000 plans. */
+export async function fetchPreventivePlans({ active_only = true, skip = 0, limit = 1000, search = '' } = {}) {
+  const params = { active_only, skip, limit };
+  if (search?.trim()) params.search = search.trim();
+  const res = await api.get('/preventive-plans', { params });
+  const { items = [], pagination = null } = res.data ?? {};
+  return { items, pagination };
 }
 
 export async function fetchPreventivePlan(id) {

@@ -8,13 +8,16 @@ Gestion des gammes de maintenance préventive. Chaque plan définit un déclench
 
 ## `GET /preventive-plans`
 
-Liste tous les plans de maintenance préventive.
+Liste les plans de maintenance préventive, paginée : `{ items, pagination }` (`items` : les plans de l'exemple ci-dessous).
 
 ### Query params
 
 | Param         | Type | Défaut | Description                                |
 | ------------- | ---- | ------ | ------------------------------------------ |
 | `active_only` | bool | `true` | `false` pour inclure les plans désactivés  |
+| `skip`        | int  | 0      | Offset de pagination                       |
+| `limit`       | int  | 1000   | Max : 1000                                 |
+| `search`      | string | —    | Recherche sur le code et le libellé        |
 
 ### Réponse `200`
 

@@ -83,6 +83,7 @@ Liste les commandes avec filtres, pagination et facets.
 | `status`      | string | —      | `OPEN`, `SENT`, `ACK`, `RECEIVED`, `CLOSED`, `CANCELLED` |
 | `supplier_id` | uuid   | —      | Filtrer par fournisseur                                  |
 | `search`      | string | —      | Recherche texte sur `order_number` et nom du fournisseur (`ILIKE`) |
+| `exclude_statuses` | string | —  | Statuts à exclure, séparés par virgule (ex : `CLOSED,CANCELLED`, la vue « Actifs ») |
 
 ### Réponse `200` — SupplierOrderListResponse
 

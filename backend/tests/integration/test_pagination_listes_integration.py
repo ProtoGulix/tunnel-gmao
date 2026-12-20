@@ -1,4 +1,4 @@
-"""Liste des demandes d'achat : pagination, total et tri faits par l'API."""
+"""Listes paginées par l'API : demandes d'achat, commandes fournisseur, plans préventifs."""
 
 import secrets
 
@@ -58,4 +58,44 @@ def test_pagination_total_et_tri(client, admin):
             "/purchase-requests/list", params={"sort": "n_importe_quoi"}, headers=admin.headers
         ).status_code
         == 400
+    )
+
+
+def test_commandes_fournisseur_exclusion_de_statuts_cote_api(client, admin):
+    r = client.get(
+        "/supplier-orders",
+        params={"exclude_statuses": "CLOSED,CANCELLED", "limit": 1000},
+        headers=admin.headers,
+    )
+    assert r.status_code == 200, r.text
+    corps = r.json()
+    assert all(i["status"] not in ("CLOSED", "CANCELLED") for i in corps["items"])
+    assert corps["pagination"]["total"] == len(corps["items"])
+
+
+def test_plans_preventifs_pages_total_et_recherche(client, admin, instance):
+    marque = secrets.token_hex(5)
+    for n in range(3):
+        instance.sql(
+            "INSERT INTO preventive_plan (code, label, trigger_type, periodicity_days) "
+            "VALUES (%s, %s, 'periodicity', 30)",
+            (f"PG-{marque}-{n}", f"Plan pagination {marque} {n}"),
+        )
+    r = client.get(
+        "/preventive-plans", params={"search": marque, "limit": 2}, headers=admin.headers
+    )
+    assert r.status_code == 200, r.text
+    p1 = r.json()
+    assert p1["pagination"]["total"] == 3 and len(p1["items"]) == 2
+    p2 = client.get(
+        "/preventive-plans", params={"search": marque, "limit": 2, "skip": 2}, headers=admin.headers
+    ).json()
+    assert len(p2["items"]) == 1
+    codes = [i["code"] for i in p1["items"] + p2["items"]]
+    assert codes == sorted(codes) and len(set(codes)) == 3
+    assert (
+        client.get(
+            "/preventive-plans", params={"search": "introuvable-" + marque}, headers=admin.headers
+        ).json()["pagination"]["total"]
+        == 0
     )

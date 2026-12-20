@@ -64,11 +64,22 @@ def list_supplier_orders(
     search: Optional[str] = Query(
         None, description="Recherche texte (numéro de commande, nom fournisseur)"
     ),
+    exclude_statuses: Optional[str] = Query(
+        None, description="Statuts à exclure, séparés par virgule. Ex: CLOSED,CANCELLED"
+    ),
 ):
     """Liste les commandes fournisseur avec pagination et facets par statut"""
     repo = SupplierOrderRepository()
+    excluded = (
+        [s.strip() for s in exclude_statuses.split(",") if s.strip()] if exclude_statuses else None
+    )
     result = repo.get_all(
-        limit=limit, offset=skip, status=status, supplier_id=supplier_id, search=search
+        limit=limit,
+        offset=skip,
+        status=status,
+        supplier_id=supplier_id,
+        search=search,
+        exclude_statuses=excluded,
     )
     return paginated(
         result["items"], total=result["total"], offset=skip, limit=limit, facets=result["facets"]

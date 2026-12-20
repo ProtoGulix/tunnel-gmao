@@ -35,7 +35,7 @@ Le champ `audit` est identique en liste et en détail — le front le charge une
 
 ## `GET /purchase-requests` · `GET /purchase-requests/list`
 
-Ces deux routes sont **strictement identiques** : même logique, mêmes paramètres, même réponse. `/list` est conservé pour compatibilité ; préférer `/purchase-requests` dans les nouveaux appels.
+Ces deux routes sont **strictement identiques** : même logique, mêmes paramètres, même réponse paginée. `/list` est conservé pour compatibilité ; préférer `/purchase-requests` dans les nouveaux appels.
 
 Retourne une liste légère (`PurchaseRequestListItem`) — pas d'objets imbriqués, statut calculé en SQL. Payload ~95% plus léger que le détail complet.
 
@@ -49,10 +49,14 @@ Retourne une liste légère (`PurchaseRequestListItem`) — pas d'objets imbriqu
 | `exclude_statuses` | string | —      | Statuts à exclure, séparés par virgule (ex : `RECEIVED,REJECTED,PARTIAL`)|
 | `intervention_id`  | uuid   | —      | Filtrer par intervention                                                 |
 | `urgency`          | string | —      | `normal`, `high`, `critical`                                             |
+| `search`           | string | —      | Recherche texte (code, article, référence)                               |
+| `sort`             | string | plus récent d'abord | `age_desc` (plus ancien d'abord), `age_asc`, `urgency_desc`, `urgency_asc` ; autre valeur : `400` |
 
 > `status` et `exclude_statuses` sont mutuellement redondants — utiliser l'un ou l'autre.
 
-### Réponse `200` — `List[PurchaseRequestListItem]`
+### Réponse `200` — liste paginée
+
+`{ items, pagination, audit }` : `items` est la liste de `PurchaseRequestListItem` (l'exemple ci-dessous est un élément), `pagination.total` le nombre de demandes qui correspondent aux filtres. Le tri porte sur toute la liste, pas seulement sur la page.
 
 ```json
 [

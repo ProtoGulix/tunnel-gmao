@@ -241,6 +241,7 @@ class SupplierOrderRepository:
         status: Optional[str] = None,
         supplier_id: Optional[str] = None,
         search: Optional[str] = None,
+        exclude_statuses: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """Récupère toutes les commandes avec filtres, pagination et facets par statut"""
         limit = min(limit, 1000)
@@ -255,6 +256,11 @@ class SupplierOrderRepository:
             if status:
                 where_clauses.append("so.status = %s")
                 params.append(status)
+
+            if exclude_statuses:
+                placeholders = ",".join(["%s"] * len(exclude_statuses))
+                where_clauses.append(f"so.status NOT IN ({placeholders})")
+                params.extend(exclude_statuses)
 
             if supplier_id:
                 where_clauses.append("so.supplier_id = %s")
