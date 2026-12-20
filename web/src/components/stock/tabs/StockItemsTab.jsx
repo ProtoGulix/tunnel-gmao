@@ -5,6 +5,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
+import FacetSelect from '@/components/ui/FacetSelect';
 import { Badge, Box, Button, Flex, Select, Text } from '@radix-ui/themes';
 import { Factory, Package, Plus } from 'lucide-react';
 import ErrorState from '@/components/ui/ErrorState';
@@ -26,15 +27,15 @@ function FamilyFilters({ facets, familyCode, onFamilyChange, subFamilyCode, onSu
 
   return (
     <Flex gap="2" wrap="wrap">
-      <Select.Root value={familyCode || ALL} onValueChange={(v) => onFamilyChange(v === ALL ? '' : v)} size="1">
-        <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} />
-        <Select.Content>
-          <Select.Item value={ALL}>Toutes les familles</Select.Item>
-          {facets.families.map((f) => (
-            <Select.Item key={f.code} value={f.code}>{f.code}{f.label ? ` — ${f.label}` : ''}</Select.Item>
-          ))}
-        </Select.Content>
-      </Select.Root>
+      <FacetSelect
+        value={familyCode}
+        onChange={onFamilyChange}
+        options={facets.families.map((f) => ({ code: f.code, label: `${f.code}${f.label ? ` — ${f.label}` : ''}` }))}
+        allLabel="Toutes les familles"
+        ariaLabel="Famille"
+        size="1"
+        variant={familyCode ? 'soft' : 'surface'}
+      />
 
       <Select.Root value={subFamilyCode || ALL} onValueChange={(v) => onSubFamilyChange(v === ALL ? '' : v)} disabled={subFamilies.length === 0} size="1">
         <Select.Trigger placeholder="Sous-famille" variant={subFamilyCode ? 'soft' : 'surface'} color={subFamilyCode ? 'indigo' : undefined} />

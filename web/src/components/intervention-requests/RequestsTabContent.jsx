@@ -11,10 +11,14 @@ import ErrorState from '@/components/ui/ErrorState';
 import InterventionRequestListItem from '@/components/intervention-requests/InterventionRequestListItem';
 import InterventionRequestDetail from '@/components/intervention-requests/InterventionRequestDetail';
 import { useInterventionRequests } from '@/hooks/intervention-requests/useInterventionRequests';
+import FacetSelect from '@/components/ui/FacetSelect';
 import { Box, Flex, Switch, Text } from '@radix-ui/themes';
 
 export default function RequestsTabContent({ selectedId, onSelect, onDeselect }) {
-  const { items, loading, error, search, setSearch, showOnlyCloturees, setShowOnlyCloturees, total, refresh } = useInterventionRequests();
+  const {
+    items, loading, error, search, setSearch, statut, setStatut, facets,
+    showOnlyCloturees, setShowOnlyCloturees, total, refresh,
+  } = useInterventionRequests();
 
   const masterList = useMemo(
     () => items.map((req) => (
@@ -44,11 +48,20 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
           loading,
           children: masterList,
           headerExtra: (
-            <Flex align="center" gap="2" asChild>
-              <Text as="label" size="1" color="gray">
-                <Switch size="1" checked={showOnlyCloturees} onCheckedChange={setShowOnlyCloturees} />
-                Voir les archivées (clôturées)
-              </Text>
+            <Flex align="center" justify="between" gap="3" wrap="wrap">
+              <FacetSelect
+                value={statut}
+                onChange={setStatut}
+                options={facets.statut ?? []}
+                allLabel="Tous les statuts"
+                ariaLabel="Statut des demandes"
+              />
+              <Flex align="center" gap="2" asChild>
+                <Text as="label" size="1" color="gray">
+                  <Switch size="1" checked={showOnlyCloturees} onCheckedChange={setShowOnlyCloturees} />
+                  Voir les archivées (clôturées)
+                </Text>
+              </Flex>
             </Flex>
           ),
         }}

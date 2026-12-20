@@ -5,7 +5,8 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Flex, Select, Text } from '@radix-ui/themes';
+import FacetSelect from '@/components/ui/FacetSelect';
+import { Box, Flex, Text } from '@radix-ui/themes';
 import { Wrench } from 'lucide-react';
 import MasterDetailLayout from '@/components/ui/MasterDetailLayout';
 import ErrorState from '@/components/ui/ErrorState';
@@ -38,17 +39,14 @@ const ALL = 'tout';
 // Liste déroulante plutôt que segments : cinq libellés ne tiennent pas dans le panneau.
 function GroupSelector({ value, onChange, blocks }) {
   return (
-    <Select.Root size="2" value={value} onValueChange={onChange}>
-      <Select.Trigger aria-label="Groupe d'interventions" />
-      <Select.Content>
-        {GROUPS.map((g) => (
-          <Select.Item key={g.key} value={g.key}>
-            {g.short} ({blocks[g.key].length})
-          </Select.Item>
-        ))}
-        <Select.Item value={ALL}>Tout</Select.Item>
-      </Select.Content>
-    </Select.Root>
+    <FacetSelect
+      value={value === ALL ? '' : value}
+      onChange={(v) => onChange(v || ALL)}
+      options={GROUPS.map((g) => ({ code: g.key, label: g.short, count: blocks[g.key].length }))}
+      allLabel="Tout"
+      ariaLabel="Groupe d'interventions"
+      allLast
+    />
   );
 }
 GroupSelector.propTypes = { value: PropTypes.string.isRequired, onChange: PropTypes.func.isRequired, blocks: PropTypes.object.isRequired };
