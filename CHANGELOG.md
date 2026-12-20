@@ -17,6 +17,7 @@ mobile/CHANGELOG.md.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
+- Fenêtre « Nouvelle intervention » et panneau du planning : le contenu ne déborde plus en largeur (barre de défilement horizontale, badge « DI » coupé) ; la description d'une demande longue passe à la ligne, sur trois lignes au plus.
 - Liste des demandes d'intervention (web) : la pagination en bas de colonne s'affiche ; au-delà de 50 demandes, les suivantes n'étaient pas atteignables sans la recherche.
 - Liste des interventions (web) : les groupes (À faire, Bloqué, Projets, À archiver), la recherche et les compteurs viennent de l'API ; la liste n'est plus limitée aux 1000 premières interventions et se parcourt par pages de 50, avec la pagination en bas de colonne.
 - Fiche PDF : le logo s'affiche de nouveau ; sans `logo.png` propre à l'entreprise (hors dépôt), c'est le logo Tunnel.
