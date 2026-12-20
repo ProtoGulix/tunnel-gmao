@@ -95,13 +95,16 @@ class ConstatValidator:
 
     @staticmethod
     def build_description(intervention_code: str, selected: List[Dict[str, Any]]) -> str:
-        """Texte de la demande issue du constat : uniquement les libellés des choix cochés."""
-        lines = [f"Constat après l'intervention {intervention_code}"]
-        grouped: Dict[str, List[str]] = {}
-        for item in selected:
-            grouped.setdefault(item["question"]["label"], []).append(item["choice"]["label"])
-        lines += [f"{label} : {', '.join(labels)}" for label, labels in grouped.items()]
-        return "\n".join(lines)
+        """Résumé court de la demande issue du constat : levier principal et intervention d'origine.
+
+        Libellés des choix de la première question seulement (le levier) ; les réponses
+        détaillées restent dans le constat, affiché à part. Le code de l'intervention porte
+        déjà celui de la machine.
+        """
+        first = selected[0]["question"]["code"] if selected else None
+        levers = [i["choice"]["label"] for i in selected if i["question"]["code"] == first]
+        parts = ["Constat", ", ".join(levers), intervention_code]
+        return " · ".join(p for p in parts if p)
 
     @staticmethod
     def ensure_intervention_open_to_constat(printed_fiche: Optional[bool]) -> None:

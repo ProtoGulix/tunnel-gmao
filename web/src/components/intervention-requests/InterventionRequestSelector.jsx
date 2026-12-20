@@ -1,10 +1,78 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, Flex, Text, Tooltip } from '@radix-ui/themes';
-import { Bot, ClipboardList } from 'lucide-react';
+import { Bot, ClipboardList, Flag } from 'lucide-react';
 import { fetchInterventionRequests } from '@/api/intervention-requests';
 import InterventionTypeLabel from '@/components/shared/InterventionTypeLabel';
 import EntitySelectorCard from '@/components/ui/EntitySelectorCard';
+import RequestPriorityBadge from '@/components/intervention-requests/RequestPriorityBadge';
+
+function formatDay(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+// Corps de la carte : la description, ou l'origine pour une demande issue d'un constat
+// (son détail est dans l'étape Constat de la frise)
+function requestBody(req) {
+  if (!req.source_intervention_id) return req.description;
+  const origin = `Constat suite à ${req.source_intervention_code ?? "l'intervention"}`;
+  return req.source_intervention_title ? `${origin} · ${req.source_intervention_title}` : origin;
+}
+
+function RequestHeader({ req }) {
+  return (
+    <Flex align="center" justify="between" gap="2">
+      <Flex align="center" gap="2" style={{ minWidth: 0, overflow: 'hidden' }}>
+        <Text size="1" weight="bold" style={{ fontFamily: 'monospace', color: 'var(--accent-11)', flexShrink: 0 }}>
+          {req.code}
+        </Text>
+        {req.source_intervention_id && (
+          <Badge size="1" variant="soft" color="gray" style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+            <Flag size={10} />Constat
+          </Badge>
+        )}
+        {req.is_system && (
+          <Tooltip content="Demande générée automatiquement par le moteur préventif">
+            <Badge color="gray" variant="soft" size="1" style={{ cursor: 'default', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+              <Bot size={10} />Système
+            </Badge>
+          </Tooltip>
+        )}
+        {req.equipement?.code && (
+          <Badge variant="solid" color="gray" size="1" style={{ fontFamily: 'monospace', flexShrink: 0 }}>
+            {req.equipement.code}
+          </Badge>
+        )}
+      </Flex>
+      <Badge size="1" variant="soft" style={{ backgroundColor: req.statut_color + '22', color: req.statut_color, flexShrink: 0 }}>
+        {req.statut_label}
+      </Badge>
+    </Flex>
+  );
+}
+RequestHeader.propTypes = { req: PropTypes.object.isRequired };
+
+function RequestFooter({ req }) {
+  const service = req.service?.label ?? req.demandeur_service;
+  return (
+    <Flex align="center" justify="between" gap="2">
+      <Text size="1" color="gray" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+        {req.demandeur_nom}{service ? ` — ${service}` : ''}
+        {req.created_at ? ` · ${formatDay(req.created_at)}` : ''}
+      </Text>
+      <Flex align="center" gap="1" style={{ flexShrink: 0 }}>
+        <RequestPriorityBadge priorite={req.priorite} />
+        {req.suggested_type_inter && (
+          <Badge color="blue" variant="soft" size="1" style={{ flexShrink: 0 }}>
+            <InterventionTypeLabel code={req.suggested_type_inter} />
+          </Badge>
+        )}
+      </Flex>
+    </Flex>
+  );
+}
+RequestFooter.propTypes = { req: PropTypes.object.isRequired };
 
 function RequestRow({ req, isSelected, onToggle }) {
   const [hovered, setHovered] = useState(false);
@@ -22,43 +90,12 @@ function RequestRow({ req, isSelected, onToggle }) {
         transition: 'background-color 0.15s',
       }}
     >
-      <Flex direction="column" gap="1">
-        <Flex align="center" justify="between" gap="2">
-          <Text size="1" weight="bold" style={{ fontFamily: 'monospace', color: 'var(--accent-11)' }}>
-            {req.code}
-          </Text>
-          <Badge size="1" variant="soft" style={{ backgroundColor: req.statut_color + '22', color: req.statut_color }}>
-            {req.statut_label}
-          </Badge>
-        </Flex>
-        <Flex align="center" gap="2">
-          {req.equipement?.code && <Badge color="gray" variant="soft" size="1">{req.equipement.code}</Badge>}
-          <Text size="2" weight="medium">{req.equipement?.name ?? '—'}</Text>
-        </Flex>
-        <Flex align="center" gap="2" wrap="wrap">
-          <Text size="1" color="gray">
-            {req.demandeur_nom}
-            {req.demandeur_service ? ` — ${req.demandeur_service}` : ''}
-          </Text>
-          {req.is_system && (
-            <Tooltip content="Demande générée automatiquement par le moteur préventif">
-              <Badge color="gray" variant="soft" size="1" style={{ cursor: 'default', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                <Bot size={10} />Système
-              </Badge>
-            </Tooltip>
-          )}
-        </Flex>
-        <Text size="1" color="gray" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
-          {req.description}
+      <Flex direction="column" gap="1" style={{ minWidth: 0 }}>
+        <RequestHeader req={req} />
+        <Text size="2" weight="bold" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
+          {requestBody(req)}
         </Text>
-        {req.suggested_type_inter && (
-          <Flex align="center" gap="1">
-            <Text size="1" color="gray">Type suggéré :</Text>
-            <Badge color="blue" variant="soft" size="1">
-              <InterventionTypeLabel code={req.suggested_type_inter} />
-            </Badge>
-          </Flex>
-        )}
+        <RequestFooter req={req} />
       </Flex>
     </Box>
   );

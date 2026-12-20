@@ -17,6 +17,7 @@ import { initialPriority } from '@/lib/acceptRequest';
 import InterventionCreateForm from '@/components/interventions/InterventionCreateForm';
 import { TimelineIcon } from '@/components/interventions/InterventionFormFields';
 import { DiSummaryBlock } from '@/components/interventions/DiSummaryBlock';
+import ConstatStep from '@/components/constats/ConstatStep';
 
 const getDefaultDateTimeLocal = () => {
   const now = new Date();
@@ -29,6 +30,7 @@ function DiSection({ selectedRequest, onClearDi, demandeurNom, serviceId, descri
   if (selectedRequest) {
     return (
       <Flex direction="column" gap="1">
+        <ConstatStep request={selectedRequest} />
         <DiSummaryBlock diDetail={selectedRequest} />
         {onClearDi && (
           <Button size="1" variant="ghost" color="gray" type="button" onClick={onClearDi} style={{ alignSelf: 'flex-start' }}>

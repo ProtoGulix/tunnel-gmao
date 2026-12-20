@@ -398,6 +398,7 @@ class InterventionRequestRepository:
                     ir.intervention_id,
                     ir.is_system, ir.suggested_type_inter, ir.source_intervention_id, ir.priorite,
                     src.code AS source_intervention_code,
+                    src.title AS source_intervention_title,
                     ct.constat_id,
                     ir.created_at, ir.updated_at,
                     {_EQUIPEMENT_COLS},
@@ -415,7 +416,7 @@ class InterventionRequestRepository:
                 LEFT JOIN intervention src ON src.id = ir.source_intervention_id
                 {_EQUIPEMENT_JOINS}
                 WHERE ir.id = ANY(%s::uuid[])
-                GROUP BY ir.id, rs.label, rs.color, src.code, ct.constat_id, m.id, pm.id, pm.code, pm.name, ec.id, s.id,
+                GROUP BY ir.id, rs.label, rs.color, src.code, src.title, ct.constat_id, m.id, pm.id, pm.code, pm.name, ec.id, s.id,
                          iv.id, ivs.label, ivs.color,
                          iv_stats.action_count, iv_stats.total_time, iv_stats.avg_complexity, iv_stats.purchase_count,
                          di_tasks.tasks_json::text
@@ -578,6 +579,7 @@ class InterventionRequestRepository:
                     ir.intervention_id,
                     ir.is_system, ir.suggested_type_inter, ir.source_intervention_id, ir.priorite,
                     src.code AS source_intervention_code,
+                    src.title AS source_intervention_title,
                     ir.created_at, ir.updated_at,
                     {_EQUIPEMENT_COLS},
                     {_SERVICE_COLS},
@@ -588,7 +590,7 @@ class InterventionRequestRepository:
                 LEFT JOIN intervention src ON src.id = ir.source_intervention_id
                 {_EQUIPEMENT_JOINS}
                 WHERE ir.id = %s
-                GROUP BY ir.id, rs.label, rs.color, src.code, m.id, pm.id, pm.code, pm.name, ec.id, s.id,
+                GROUP BY ir.id, rs.label, rs.color, src.code, src.title, m.id, pm.id, pm.code, pm.name, ec.id, s.id,
                          iv.id, ivs.label, ivs.color,
                          iv_stats.action_count, iv_stats.total_time, iv_stats.avg_complexity, iv_stats.purchase_count,
                          di_tasks.tasks_json::text

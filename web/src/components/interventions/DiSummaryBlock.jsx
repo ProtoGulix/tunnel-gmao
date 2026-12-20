@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { Badge, Flex, Text } from '@radix-ui/themes';
 import { Bot, Link as LinkIcon, MapPin, User } from 'lucide-react';
+import RequestPriorityBadge from '@/components/intervention-requests/RequestPriorityBadge';
 
 function normalize(d) {
   const eq = d.equipement ?? null;
@@ -8,7 +9,9 @@ function normalize(d) {
     code:        d.code,
     statutLabel: d.statut_label ?? null,
     statutColor: d.statut_color ?? 'var(--green-7)',
-    description: d.description ?? null,
+    priorite:    d.priorite ?? null,
+    // Demande issue d'un constat : son détail est dans la carte Constat, pas dans la demande
+    description: d.source_intervention_id ? null : (d.description ?? null),
     eqCode:      eq?.code ?? d.machine_code ?? null,
     eqName:      eq?.name ?? d.machine_name ?? null,
     demandeur:   d.demandeur_nom ?? null,
@@ -51,6 +54,7 @@ export function DiSummaryBlock({ diDetail }) {
               {n.statutLabel}
             </Badge>
           )}
+          <RequestPriorityBadge priorite={n.priorite} />
           {(n.eqCode || n.eqName) && (
             <>
               <div style={{ flex: 1 }} />

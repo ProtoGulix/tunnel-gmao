@@ -25,6 +25,9 @@ mobile/CHANGELOG.md.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 
 ### Modifié
+- Urgence de la demande (Urgent, Important, Faible) affichée dans la liste des demandes, la création d'intervention et la carte de la demande ; « Normale », valeur par défaut, n'est pas répétée.
+- Création d'intervention : les demandes ouvertes sont des cartes à trois niveaux (code, badges Constat ou Système, machine et statut ; description en gras ; demandeur, date et type suggéré).
+- Demande issue d'un constat : résumé court (« Constat · levier principal · code de l'intervention ») au lieu des questions et réponses mises bout à bout ; badge « Constat » dans la liste de création d'intervention et étape « Constat » (réponses détaillées, lien vers l'origine) en tête de la frise, avant la demande sélectionnée. Dans la liste de création, une demande de constat affiche « Constat suite à *code* · *titre de l'intervention* » à la place de sa description. Les demandes déjà créées gardent leur texte.
 - Liste des demandes d'intervention : chargement environ 13 fois plus rapide (1,4 s à 0,1 s sur 300 demandes).
 - Fiche PDF : historique des statuts plus lisible (date et heure, libellé du statut, motif, initiales) ; plus de « None », de code brut ni de « N/A ».
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».

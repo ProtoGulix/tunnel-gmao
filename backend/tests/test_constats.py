@@ -151,11 +151,22 @@ def test_sous_question_refusee_si_le_parent_n_est_pas_coche(form):
         _prepare(["TRAINING", "DOM_E", "FREQ_W", "SIGNAL_NONE", "PART_PLC"], form)
 
 
-def test_description_construite_depuis_les_libelles_seulement(form):
+def test_description_courte_levier_et_intervention_d_origine(form):
     selected = _prepare(["TASK", "FREQ_M", "SIGNAL_NONE", "PART_PLC"], form)["selected"]
     text = ConstatValidator.build_description("INT-1", selected)
-    assert text.splitlines()[0] == "Constat après l'intervention INT-1"
-    assert "Q LEVER : Task" in text and "Q FREQUENCY : Freq_M" in text
+    assert text == "Constat · Task · INT-1"  # libellés de la base, sans les autres réponses
+    assert "\n" not in text and "FREQUENCY" not in text and "Freq_M" not in text
+
+
+def test_description_avec_plusieurs_leviers():
+    selected = [
+        {"question": {"code": "LEVER"}, "choice": {"label": "Formation"}},
+        {"question": {"code": "LEVER"}, "choice": {"label": "Surveillance"}},
+        {"question": {"code": "SIGNAL"}, "choice": {"label": "Aucun"}},
+    ]
+    assert ConstatValidator.build_description("L8-CUR-1", selected) == (
+        "Constat · Formation, Surveillance · L8-CUR-1"
+    )
 
 
 def test_intervention_archivee_refuse_le_constat():
