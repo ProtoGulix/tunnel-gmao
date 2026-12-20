@@ -17,7 +17,7 @@ export function useBuyerPurchaseRequests() {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchPurchaseRequests({
+      const { items: data } = await fetchPurchaseRequests({
         limit: PAGE_SIZE,
       });
       setItems(data);

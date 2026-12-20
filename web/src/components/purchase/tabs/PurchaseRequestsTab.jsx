@@ -3,7 +3,7 @@
  * @module components/purchase/tabs/PurchaseRequestsTab
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box } from '@radix-ui/themes';
 import PropTypes from 'prop-types';
 import ErrorState from '@/components/ui/ErrorState';
@@ -13,7 +13,6 @@ import { usePurchaseRequests } from '@/hooks/purchase/usePurchaseRequests';
 import { useSelectedIdParam } from '@/hooks/shared/useSelectedIdParam';
 import { useUnsavedChangesGuard } from '@/hooks/shared/useUnsavedChangesGuard';
 import { fetchPurchaseRequestDetail, updatePurchaseRequest } from '@/api/purchaseRequests';
-import { sortItems } from './PurchaseRequestsTabParts';
 import { UnsavedChangesDialog, BulkDeleteDialog } from './PurchaseRequestsTabDialogs';
 import PurchaseRequestsListView from './PurchaseRequestsListView';
 
@@ -28,14 +27,18 @@ export default function PurchaseRequestsTab({ refreshSignal, onDispatchStateChan
     (s) => ({ code: s.status, label: s.label, color: s.color, count: s.count })
   );
 
+  // Le tri est fait par l'API : il vaut pour toute la liste, pas seulement pour la page
+  const [sort, setSort] = useState('age_desc');
+
   const {
     items, loading, error,
     search, setSearch,
     status, setStatus,
     urgency, setUrgency,
+    page, setPage, pageSize, changePageSize, total,
     refresh, removeItem, removeItems,
     dispatching, dispatchResult, dispatch,
-  } = usePurchaseRequests({ initialStatus: 'TO_QUALIFY' });
+  } = usePurchaseRequests({ initialStatus: 'TO_QUALIFY', sort });
 
   useEffect(() => { if (refreshSignal) refresh(); }, [refreshSignal, refresh]);
 
@@ -48,12 +51,9 @@ export default function PurchaseRequestsTab({ refreshSignal, onDispatchStateChan
   const [detailLoading, setDetailLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [isEditDirty, setIsEditDirty] = useState(false);
-  const [sort, setSort] = useState('age_desc');
   const [checkedIds, setCheckedIds] = useState(new Set());
   const [bulkDeleteConfirm, setBulkDeleteConfirm] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
-
-  const sortedItems = useMemo(() => sortItems(items, sort), [items, sort]);
 
   const toggleCheck = (id) => {
     setCheckedIds((prev) => {
@@ -174,7 +174,9 @@ export default function PurchaseRequestsTab({ refreshSignal, onDispatchStateChan
   return (
     <Box pt="3" style={{ height: '100%', minHeight: 400, display: 'flex', flexDirection: 'column' }}>
       <PurchaseRequestsListView
-        items={sortedItems}
+        items={items}
+        total={total}
+        pagination={{ currentPage: page, totalPages: Math.max(1, Math.ceil(total / pageSize)), onPageChange: setPage, pageSize, onPageSizeChange: changePageSize }}
         loading={loading}
         search={search}
         setSearch={setSearch}

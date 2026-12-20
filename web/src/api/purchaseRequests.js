@@ -17,7 +17,8 @@ import { api } from '@/lib/api/client';
  */
 export async function fetchPurchaseRequests(params = {}) {
   const response = await api.get('/purchase-requests/list', { params });
-  return response.data ?? [];
+  const { items = [], pagination = null } = response.data ?? {};
+  return { items, pagination };
 }
 
 /**

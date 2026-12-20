@@ -23,6 +23,19 @@ from api.utils.search import build_search_clause
 logger = logging.getLogger(__name__)
 
 
+# Tris de la liste (liste blanche). `age_desc` : le plus ancien d'abord, comme l'écran.
+_URGENCY_RANK_SQL = (
+    "CASE prd.urgency WHEN 'critical' THEN 3 WHEN 'high' THEN 2 WHEN 'normal' THEN 1 ELSE 0 END"
+)
+_LIST_ORDER_BY = {
+    "default": "prd.created_at DESC",
+    "age_desc": "prd.created_at ASC",
+    "age_asc": "prd.created_at DESC",
+    "urgency_desc": f"{_URGENCY_RANK_SQL} DESC, prd.created_at ASC",
+    "urgency_asc": f"{_URGENCY_RANK_SQL} ASC, prd.created_at ASC",
+}
+
+
 class PurchaseRequestRepository:
     """Requêtes pour le domaine purchase_request"""
 
@@ -363,6 +376,72 @@ class PurchaseRequestRepository:
             total_received=total_received,
         )
 
+    @staticmethod
+    def _list_filters(
+        status: Optional[str],
+        intervention_id: Optional[str],
+        urgency: Optional[str],
+        ids: Optional[List[str]],
+        exclude_statuses: Optional[List[str]],
+        search: Optional[str],
+    ) -> tuple[str, List[Any]]:
+        """Clause WHERE et paramètres de la liste, partagés par la page et le total."""
+        where_clauses = ["1=1"]
+        params: List[Any] = []
+
+        if intervention_id:
+            where_clauses.append("""EXISTS (
+                SELECT 1
+                FROM intervention_action_purchase_request iapr_filter
+                JOIN intervention_action ia_filter ON ia_filter.id = iapr_filter.intervention_action_id
+                WHERE iapr_filter.purchase_request_id = prd.id
+                AND ia_filter.intervention_id = %s
+            )""")
+            params.append(intervention_id)
+
+        if urgency:
+            where_clauses.append("prd.urgency = %s")
+            params.append(urgency)
+
+        if ids:
+            placeholders = ','.join(['%s'] * len(ids))
+            where_clauses.append(f"prd.id IN ({placeholders})")
+            params.extend(ids)
+
+        if search:
+            clause, search_params = build_search_clause(
+                search,
+                [
+                    "prd.code ILIKE %s",
+                    "prd.item_label ILIKE %s",
+                    "si.ref ILIKE %s",
+                    "si.name ILIKE %s",
+                    "pt.internal_ref ILIKE %s",
+                ],
+            )
+            where_clauses.append(clause)
+            params.extend(search_params)
+
+        # Filtre par statut dérivé — DOIT être en SQL (pas après coup en Python) car
+        # la requête est bornée par LIMIT/OFFSET : filtrer après tronquerait le
+        # résultat avant même d'appliquer le filtre (statuts récents "consommant"
+        # la page alors que ceux recherchés existent plus loin, hors de la page).
+        if status == 'DONE':
+            placeholders = ','.join(['%s'] * len(DONE_PR_STATUSES))
+            where_clauses.append(f"prd.derived_status IN ({placeholders})")
+            params.extend(DONE_PR_STATUSES)
+        elif status:
+            where_clauses.append("prd.derived_status = %s")
+            params.append(status)
+
+        if exclude_statuses:
+            placeholders = ','.join(['%s'] * len(exclude_statuses))
+            where_clauses.append(f"prd.derived_status NOT IN ({placeholders})")
+            params.extend(exclude_statuses)
+
+        where_sql = " AND ".join(where_clauses)
+        return where_sql, params
+
     def get_list(
         self,
         limit: int = 100,
@@ -373,72 +452,24 @@ class PurchaseRequestRepository:
         ids: Optional[List[str]] = None,
         exclude_statuses: Optional[List[str]] = None,
         search: Optional[str] = None,
+        sort: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Liste optimisée avec statut dérivé et compteurs agrégés.
         Retourne PurchaseRequestListItem.
         """
         limit = min(limit, 1000)
+        # Clé hors liste blanche : KeyError, jamais de SQL libre
+        order_sql = _LIST_ORDER_BY[sort or "default"]
         logger.debug("Fetching purchase request list: limit=%s, offset=%s", limit, offset)
 
         conn = self._get_connection()
         try:
             cur = conn.cursor()
 
-            where_clauses = ["1=1"]
-            params: List[Any] = []
-
-            if intervention_id:
-                where_clauses.append("""EXISTS (
-                    SELECT 1
-                    FROM intervention_action_purchase_request iapr_filter
-                    JOIN intervention_action ia_filter ON ia_filter.id = iapr_filter.intervention_action_id
-                    WHERE iapr_filter.purchase_request_id = prd.id
-                    AND ia_filter.intervention_id = %s
-                )""")
-                params.append(intervention_id)
-
-            if urgency:
-                where_clauses.append("prd.urgency = %s")
-                params.append(urgency)
-
-            if ids:
-                placeholders = ','.join(['%s'] * len(ids))
-                where_clauses.append(f"prd.id IN ({placeholders})")
-                params.extend(ids)
-
-            if search:
-                clause, search_params = build_search_clause(
-                    search,
-                    [
-                        "prd.code ILIKE %s",
-                        "prd.item_label ILIKE %s",
-                        "si.ref ILIKE %s",
-                        "si.name ILIKE %s",
-                        "pt.internal_ref ILIKE %s",
-                    ],
-                )
-                where_clauses.append(clause)
-                params.extend(search_params)
-
-            # Filtre par statut dérivé — DOIT être en SQL (pas après coup en Python) car
-            # la requête est bornée par LIMIT/OFFSET : filtrer après tronquerait le
-            # résultat avant même d'appliquer le filtre (statuts récents "consommant"
-            # la page alors que ceux recherchés existent plus loin, hors de la page).
-            if status == 'DONE':
-                placeholders = ','.join(['%s'] * len(DONE_PR_STATUSES))
-                where_clauses.append(f"prd.derived_status IN ({placeholders})")
-                params.extend(DONE_PR_STATUSES)
-            elif status:
-                where_clauses.append("prd.derived_status = %s")
-                params.append(status)
-
-            if exclude_statuses:
-                placeholders = ','.join(['%s'] * len(exclude_statuses))
-                where_clauses.append(f"prd.derived_status NOT IN ({placeholders})")
-                params.extend(exclude_statuses)
-
-            where_sql = " AND ".join(where_clauses)
+            where_sql, params = self._list_filters(
+                status, intervention_id, urgency, ids, exclude_statuses, search
+            )
 
             query = f"""
                 SELECT
@@ -501,7 +532,7 @@ class PurchaseRequestRepository:
                          prd.created_at, prd.updated_at,
                          si.ref, si.name, pt.internal_ref, pt_pref.label, pr_intervention.code
 
-                ORDER BY prd.created_at DESC
+                ORDER BY {order_sql}, prd.id
                 LIMIT %s OFFSET %s
             """
 
@@ -525,6 +556,40 @@ class PurchaseRequestRepository:
             raise
         except Exception as e:
             logger.error("Error fetching purchase request list: %s", str(e))
+            raise_db_error(e, "opération")
+        finally:
+            release_connection(conn)
+
+    def count_list(
+        self,
+        status: Optional[str] = None,
+        intervention_id: Optional[str] = None,
+        urgency: Optional[str] = None,
+        ids: Optional[List[str]] = None,
+        exclude_statuses: Optional[List[str]] = None,
+        search: Optional[str] = None,
+    ) -> int:
+        """Nombre de demandes de la liste, mêmes filtres que get_list."""
+        where_sql, params = self._list_filters(
+            status, intervention_id, urgency, ids, exclude_statuses, search
+        )
+        conn = self._get_connection()
+        try:
+            cur = conn.cursor()
+            cur.execute(
+                f"""
+                SELECT COUNT(*)
+                FROM purchase_request_derived_status prd
+                JOIN purchase_request pr_base ON pr_base.id = prd.id
+                LEFT JOIN stock_item si ON si.id = prd.stock_item_id
+                LEFT JOIN part pt ON pt.id = pr_base.part_id
+                WHERE {where_sql}
+                """,
+                params,
+            )
+            return cur.fetchone()[0]
+        except Exception as e:
+            logger.error("Error counting purchase requests: %s", str(e))
             raise_db_error(e, "opération")
         finally:
             release_connection(conn)

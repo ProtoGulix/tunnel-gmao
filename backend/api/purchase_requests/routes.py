@@ -20,13 +20,14 @@ from api.purchase_requests.schemas import (
     PurchaseRequestIn,
     PurchaseRequestListItem,
 )
-from api.utils.response import single
+from api.utils.response import paginated, single
 
 logger = logging.getLogger(__name__)
 
 # DONE est un filtre virtuel (regroupe RECEIVED + REJECTED), pas un vrai statut dérivé —
 # accepté par /status/{status} et /statuses au même titre que les statuts réels.
 VALID_STATUSES = tuple(DERIVED_STATUS_CONFIG.keys()) + ('DONE',)
+_SORTS = ('age_desc', 'age_asc', 'urgency_desc', 'urgency_asc')
 
 
 router = APIRouter(
@@ -109,6 +110,10 @@ def list_purchase_requests_optimized(
     search: Optional[str] = Query(
         None, description="Recherche texte (article, référence, intervention)"
     ),
+    sort: Optional[str] = Query(
+        None,
+        description="Tri : age_desc (plus ancien d'abord), age_asc, urgency_desc, urgency_asc. Défaut : plus récent d'abord",
+    ),
 ) -> Dict[str, Any]:
     """
     [v1.2.0] Liste optimisée légère pour tableaux.
@@ -121,16 +126,18 @@ def list_purchase_requests_optimized(
         [s.strip() for s in exclude_statuses.split(",") if s.strip()] if exclude_statuses else None
     )
     repo = PurchaseRequestRepository()
-    data = repo.get_list(
-        limit=limit,
-        offset=skip,
+    if sort is not None and sort not in _SORTS:
+        raise ValidationError(f"Tri invalide '{sort}'. Valeurs acceptées : {', '.join(_SORTS)}")
+    filters = dict(
         status=status,
         intervention_id=intervention_id,
         urgency=urgency,
         exclude_statuses=exclude_list,
         search=search,
     )
-    return single(data, audit_entity="purchase_request")
+    items = repo.get_list(limit=limit, offset=skip, sort=sort, **filters)
+    total = repo.count_list(**filters)
+    return paginated(items, total=total, offset=skip, limit=limit, audit_entity="purchase_request")
 
 
 @router.get("/detail/{request_id}")
@@ -342,21 +349,13 @@ def list_purchase_requests(
     ),
     intervention_id: Optional[str] = Query(None, description="Filtrer par intervention"),
     urgency: Optional[str] = Query(None, description="Filtrer par urgence"),
+    search: Optional[str] = Query(None, description="Recherche texte"),
+    sort: Optional[str] = Query(None, description="Tri, voir /list"),
 ) -> Dict[str, Any]:
-    """Liste toutes les demandes d'achat. Alias de /list."""
-    exclude_list = (
-        [s.strip() for s in exclude_statuses.split(",") if s.strip()] if exclude_statuses else None
+    """Liste toutes les demandes d'achat. Alias de /list (même réponse paginée)."""
+    return list_purchase_requests_optimized(
+        skip, limit, status, exclude_statuses, intervention_id, urgency, search, sort
     )
-    repo = PurchaseRequestRepository()
-    data = repo.get_list(
-        limit=limit,
-        offset=skip,
-        status=status,
-        intervention_id=intervention_id,
-        urgency=urgency,
-        exclude_statuses=exclude_list,
-    )
-    return single(data, audit_entity="purchase_request")
 
 
 @router.get("/intervention/{intervention_id}", response_model=List[PurchaseRequestListItem])
