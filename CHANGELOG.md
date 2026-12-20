@@ -14,6 +14,7 @@ mobile/CHANGELOG.md.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
+- Fiche PDF d'intervention : les initiales de l'auteur d'un changement de statut s'affichent de nouveau.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 
 ### Modifié

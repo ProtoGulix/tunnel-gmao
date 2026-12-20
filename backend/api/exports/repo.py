@@ -352,7 +352,7 @@ class ExportRepository:
                     sl.date, sl.status_from, sl.status_to,
                     u.first_name, u.last_name, u.initial
                 FROM intervention_status_log sl
-                LEFT JOIN tunnel_user u ON u.id = sl.technician_id
+                LEFT JOIN tunnel_user u ON u.id = COALESCE(sl.technician_id, sl.changed_by)
                 WHERE sl.intervention_id = %s
                 ORDER BY sl.date ASC
             """,
