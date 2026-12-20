@@ -94,6 +94,7 @@ function mapStatusLog(log) {
     date: log.date,
     status_from_detail: log.status_from_detail ? { id: log.status_from_detail.id || '', label: log.status_from_detail.label || '' } : null,
     status_to_detail: log.status_to_detail ? { id: log.status_to_detail.id || '', label: log.status_to_detail.label || '' } : null,
+    notes: log.notes || null,
     technician: log.technician
       ? { id: log.technician.id?.toString() || '', firstName: log.technician.first_name || '', lastName: log.technician.last_name || '' }
       : null,

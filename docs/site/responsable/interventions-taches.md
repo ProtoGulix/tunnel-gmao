@@ -168,6 +168,8 @@ motif est demandé.
 Dans l'en-tête du détail, ouvrez la liste **Statut** et choisissez **Fermé**. Les
 statuts proposés sont : Ouvert, Attente pièces, Attente production et Fermé.
 
+Changer la **priorité** (liste voisine) demande un motif. La frise de l'onglet Historique et la fiche PDF indiquent l'auteur de chaque changement de statut et, s'il y en a un, son motif.
+
 ![Liste Statut ouverte dans l'en-tête d'une intervention](/captures/web-direction-intervention-statut.webp)
 
 - **Les tâches obligatoires doivent être réglées.** Tant qu'une tâche non facultative est

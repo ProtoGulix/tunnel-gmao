@@ -35,6 +35,7 @@ def test_other_couvre_toutes_entites_et_deleted(instance):
                 "request_rejected",
                 "task_reopened",
                 "intervention_awaiting_production",
+                "intervention_priority_changed",
             ],
         )
     ]

@@ -57,7 +57,7 @@ def test_la_mise_a_jour_accepte_une_priorite_valide(client, admin, instance):
     resp = client.put(
         f"/interventions/{intervention_id}",
         headers=admin.headers,
-        json={"priority": "urgent", "reason_code": MOTIF},
+        json={"priority": "urgent", "reason_code": "PRIORITY_WORSENED"},
     )
     assert resp.status_code == 200, resp.text
 

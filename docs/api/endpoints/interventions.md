@@ -563,6 +563,8 @@ Met à jour une intervention. Même body que POST, tous les champs sont optionne
 
 > **Motif** : routinier, aucun `reason_code` requis (`ROUTINE` injecté) — voir [Audit Log](audit-log.md#règle-commune--motif-selon-la-règle-daudit).
 
+> **Priorité** : changer `priority` exige un `reason_code` explicite (décision `intervention_priority_changed`) ; `400` avec les motifs dans `audit` sinon. Une priorité inchangée n'en demande pas.
+
 > **Clôture automatique de la demande liée** : si `status_actual` est mis à jour vers le code `ferme` et qu'une demande d'intervention est liée (`request` non null), cette demande passe automatiquement à `cloturee`. En cas d'échec de la cascade (demande restée en `acceptee`), utiliser `POST /interventions/{id}/force-close-request`.
 
 > **Attente production** : un `status_actual` à `attente_prod` exige un `reason_code` explicite (décision `intervention_awaiting_production`, voir [Status Logs](intervention-status-log.md)), repris en note du journal de statut.

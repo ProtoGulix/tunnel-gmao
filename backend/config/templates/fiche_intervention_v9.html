@@ -568,6 +568,9 @@
                     {{ s.status_from | default('—') }}
                     <span style="color: #1e3a8a; font-weight: bold"> → </span>
                     {{ s.status_to }}
+                    {% if s.notes %}<br /><span style="color: #555; font-size: 0.9em"
+                      >{{ s.notes }}</span
+                    >{% endif %}
                   </td>
                   <td>
                     {% if s.technician_id is mapping and s.technician_id.initial

@@ -18,6 +18,15 @@ class StatusDetail(BaseModel):
         from_attributes = True
 
 
+class StatusAuthor(BaseModel):
+    """Auteur d'un changement de statut"""
+
+    id: UUID
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    initial: Optional[str] = None
+
+
 class InterventionStatusLogIn(BaseModel):
     """Schéma d'entrée pour créer un log de changement de statut"""
 
@@ -42,6 +51,7 @@ class InterventionStatusLogOut(BaseModel):
     status_from_detail: Optional[StatusDetail] = None
     status_to_detail: Optional[StatusDetail] = None
     technician_id: Optional[UUID] = None
+    technician: Optional[StatusAuthor] = None
     date: datetime
     notes: Optional[str] = None
 

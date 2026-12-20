@@ -9,6 +9,8 @@ mobile/CHANGELOG.md.
 ## Non publié
 
 ### Ajouté
+- Changer la priorité d'une intervention demande un motif (impact sur la production, situation aggravée ou allégée, erreur de saisie, autre).
+- Historique et fiche PDF : l'auteur et le motif de chaque changement de statut.
 - Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
 - Liste des demandes d'intervention (web) : filtre par statut avec compteurs.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
