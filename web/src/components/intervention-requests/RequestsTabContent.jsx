@@ -49,7 +49,7 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
           loading,
           children: masterList,
           headerExtra: (
-            <Flex direction="column" gap="2">
+            <Flex align="center" justify="between" gap="3" wrap="wrap">
               {facets.statut?.length > 0 && (
                 <Select.Root
                   size="2"
