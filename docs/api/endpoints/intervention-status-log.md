@@ -64,6 +64,8 @@ Détail d'un log de changement de statut.
 
 Crée un changement de statut.
 
+> **Attente production** : `status_to = attente_prod` exige un `reason_code` explicite (décision `intervention_awaiting_production` : `PRODUCTION_TO_RELEASE`, `PRODUCTION_STOP_TO_PLAN`, `PRODUCTION_ACCESS_DENIED`, `OTHER` avec `reason_text`). Sans lui, `400` « reason_code obligatoire » avec ces motifs dans `audit`. `notes` reçoit le libellé du motif. Même règle sur `PUT /interventions/{id}`.
+
 ### Entrée
 
 ```json

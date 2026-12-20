@@ -20,6 +20,12 @@ clôture dans la feuille « Changer le statut ». La même confirmation s'affich
 
 ![Feuille Changer le statut sur le mobile : Attente pièces, Attente production, Fermé](/captures/mobile-technicien-cloture.webp)
 
+### Attente production
+
+Passer en **Attente production** demande un motif : « Machine à libérer par la production »,
+« Arrêt de production à planifier », « Accès refusé » ou « Autre raison » (à préciser en texte).
+Il s'affiche ensuite sur la carte « À voir avec la production » de l'accueil.
+
 ### Le motif
 
 Si les règles d'audit exigent un motif, la feuille « Pourquoi clore cette intervention ? »

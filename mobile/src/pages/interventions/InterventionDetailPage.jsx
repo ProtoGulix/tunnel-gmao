@@ -154,6 +154,8 @@ export default function InterventionDetailPage() {
   const [constatSent, setConstatSent] = useState(false)
   // Réouverture en attente de motif : { toCode, reasons } (ADR 0028)
   const [reopenAsk, setReopenAsk] = useState(null)
+  // Passage de statut en attente de motif : { toCode, reasons }
+  const [reasonAsk, setReasonAsk] = useState(null)
   const [statusError, setStatusError] = useState(null)
   const [showActionForm, setShowActionForm] = useState(false)
   const [purchaseActionId, setPurchaseActionId] = useState(null)
@@ -189,14 +191,32 @@ export default function InterventionDetailPage() {
       await submitReopen(toCode)
       return
     }
-    await changeInterventionStatus({
-      intervention_id: id,
-      status_from: statusCode,
-      status_to: toCode,  // toCode is now s.id (the backend identifier)
-      technician_id: user?.id,
-      date: new Date().toISOString(),
-    })
-    await reload()
+    await submitStatusChange(toCode)
+  }
+
+  // Passage en attente production : motif demandé par le backend, comme la réouverture
+  async function submitStatusChange(toCode, audit) {
+    setStatusError(null)
+    try {
+      await changeInterventionStatus({
+        intervention_id: id,
+        status_from: statusCode,
+        status_to: toCode,  // toCode is now s.id (the backend identifier)
+        technician_id: user?.id,
+        date: new Date().toISOString(),
+      }, audit)
+      setReasonAsk(null)
+      await reload()
+    } catch (err) {
+      const asked = getAuditReasons(err)
+      if (asked) {
+        setReasonAsk({ toCode, reasons: asked })
+        return
+      }
+      setReasonAsk(null)
+      if (!audit) throw err
+      setStatusError(getErrorMessage(err))
+    }
   }
 
   async function submitReopen(toCode, audit) {
@@ -384,6 +404,15 @@ export default function InterventionDetailPage() {
           reasons={reopenAsk.reasons}
           onConfirm={(audit) => submitReopen(reopenAsk.toCode, audit)}
           onCancel={() => setReopenAsk(null)}
+        />
+      )}
+
+      {reasonAsk && (
+        <AuditReasonSheet
+          title="Pourquoi attendre la production ?"
+          reasons={reasonAsk.reasons}
+          onConfirm={(audit) => submitStatusChange(reasonAsk.toCode, audit)}
+          onCancel={() => setReasonAsk(null)}
         />
       )}
 

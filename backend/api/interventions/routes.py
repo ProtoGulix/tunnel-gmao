@@ -30,7 +30,9 @@ from api.interventions.schemas import (
 from api.interventions.types import list_types, list_types_for_machine
 from api.interventions.validators import (
     InterventionValidator,
+    ensure_production_wait_reason,
     ensure_reopen_reason,
+    is_entering_production_wait,
     is_reopening,
 )
 from api.utils.audit import list_entity_reasons
@@ -266,19 +268,27 @@ def update_intervention(intervention_id: str, data: InterventionIn, request: Req
     exige un motif explicite (catégorie manual ou user, décision `intervention_reopened`) :
     sinon 400 « reason_code obligatoire » avec les motifs dans `audit`. La demande liée
     clôturée repasse `acceptee` dans la même transaction, avec un événement du système.
+
+    **Attente production** : passer à `attente_prod` exige de même un motif explicite (décision
+    `intervention_awaiting_production`), repris en note du journal de statut.
     """
     InterventionValidator.reject_printed_fiche(data.model_fields_set)
     InterventionValidator.validate_reported_date_not_null(data.model_fields_set, data.model_dump())
     repo = InterventionRepository()
+    status_note = None
     if data.status_actual is not None:
         current = repo.get_by_id(intervention_id, include_actions=False).get("status_actual")
+        reason_code = getattr(request.state, REASON_CODE_ATTR, None)
+        reason_text = getattr(request.state, REASON_TEXT_ATTR, None)
         if is_reopening(current, data.status_actual):
-            ensure_reopen_reason(
-                getattr(request.state, REASON_CODE_ATTR, None),
-                getattr(request.state, REASON_TEXT_ATTR, None),
-                list_entity_reasons("intervention"),
+            ensure_reopen_reason(reason_code, reason_text, list_entity_reasons("intervention"))
+        if is_entering_production_wait(current, data.status_actual):
+            status_note = ensure_production_wait_reason(
+                reason_code, reason_text, list_entity_reasons("intervention")
             )
-    return single(repo.update(intervention_id, data.model_dump(exclude_none=True)))
+    return single(
+        repo.update(intervention_id, data.model_dump(exclude_none=True), status_note=status_note)
+    )
 
 
 # events_only : le repo d'export dépose l'événement `printed_fiche_changed` (même audit que la masse).

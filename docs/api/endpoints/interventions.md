@@ -565,6 +565,8 @@ Met à jour une intervention. Même body que POST, tous les champs sont optionne
 
 > **Clôture automatique de la demande liée** : si `status_actual` est mis à jour vers le code `ferme` et qu'une demande d'intervention est liée (`request` non null), cette demande passe automatiquement à `cloturee`. En cas d'échec de la cascade (demande restée en `acceptee`), utiliser `POST /interventions/{id}/force-close-request`.
 
+> **Attente production** : un `status_actual` à `attente_prod` exige un `reason_code` explicite (décision `intervention_awaiting_production`, voir [Status Logs](intervention-status-log.md)), repris en note du journal de statut.
+>
 > **Réouverture** (ADR 0028) : un `status_actual` qui fait sortir l'intervention de `ferme` exige un `reason_code` explicite (catégorie manual ou user, décision `intervention_reopened` : `INTERVENTION_CLOSED_BY_MISTAKE`, `INTERVENTION_REWORK`, `OTHER` avec `reason_text`). Sans lui, `400` « reason_code obligatoire » avec ces motifs dans `audit`. La demande liée `cloturee` repasse `acceptee` dans la même transaction, avec un événement du système (`SYSTEM_CASCADE`) au nom du jeton ; elle se reclôt avec l'intervention. Un changement de statut qui ne sort pas de `ferme` reste routinier.
 
 > **Constat obligatoire** (ADR 0043) : si le type de l'intervention a `constat_required` (CUR par défaut), le passage à `ferme` sans constat est refusé (`400` « Impossible de fermer : un constat est obligatoire… ») : par `PUT`/`PATCH`, y compris avec un changement de type dans la même requête, et à la création (`status_actual: ferme`). Une intervention déjà fermée reste modifiable. Voir [Constats](constats.md).

@@ -40,8 +40,15 @@ export function getInterventionActions(interventionId) {
     .then((res) => res.items ?? res);
 }
 
-export function changeInterventionStatus(data) {
-  return client.post("/intervention-status-log", data);
+/**
+ * Change le statut. Vers `attente_prod`, le backend exige un motif : sans lui il répond 400
+ * avec les motifs proposés (`error.data.audit.reasons`), l'appelant renvoie avec `audit`.
+ *
+ * @param {object} data corps du journal de statut
+ * @param {{ reason_code: string, reason_text?: string }} [audit] motif choisi
+ */
+export function changeInterventionStatus(data, audit) {
+  return client.post("/intervention-status-log", { ...data, ...(audit ?? {}) });
 }
 
 /**

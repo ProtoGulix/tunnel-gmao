@@ -91,6 +91,7 @@ v5.1.0 avec ses réserves triées le 2026-11-19 (docs/backlog/README.md) ; son c
 
 | Statut | Chantier | Branche | Référence |
 | --- | --- | --- | --- |
+| fait (2026-12-19) | Motif obligatoire au passage en attente production (liste fermée de quatre motifs, décision `intervention_awaiting_production`, migration 0033 non jouée en dev, reprise en note du journal) ; facettes des demandes filtrées (PR 37) | feat/motif-attente-production | docs/api/endpoints/intervention-status-log.md |
 | fait (2026-12-19) | Intervention avec demande garantie par la base (décision de l'utilisateur) : triggers différés, migration 0032, existant laissé tel quel (194 sans demande en dev) ; à jouer au démarrage de l'API | claude/project-thread-mkc909, PR vers develop | [DIS-01](taches/DIS-01-intervention-avec-demande-en-base.md), ADR 0049 |
 | fait (2026-12-19) | Montée FastAPI 0.136.3 et Starlette 1.11.2 (accord de l'utilisateur) ; FastAPI 0.137+ écarté (routeurs inclus non mis à plat, catalogue des droits cassé) | chore/montee-fastapi, PR vers develop | [INS-05](taches/INS-05-montee-fastapi-starlette.md) |
 | fait (2026-12-19) | Montée WeasyPrint 70 (accord de l'utilisateur) : fiche PDF identique au pixel | chore/montee-weasyprint, PR vers develop | [INS-06](taches/INS-06-montee-weasyprint.md) |
