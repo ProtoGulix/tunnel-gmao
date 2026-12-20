@@ -215,8 +215,8 @@ curl -X GET "http://localhost:8000/exports/interventions/5ecf60d5-8471-4739-8ba8
 | Variable | Défaut | Description |
 |---|---|---|
 | `EXPORT_TEMPLATE_DIR` | `config/templates` | Dossier des templates HTML |
-| `EXPORT_TEMPLATE_FILE` | `fiche_intervention_v8.html` | Fichier template |
-| `EXPORT_TEMPLATE_VERSION` | `v8.0` | Version du template |
-| `EXPORT_TEMPLATE_DATE` | `2025-10-03` | Date de version du template |
+| `EXPORT_TEMPLATE_FILE` | `fiche_intervention_v9.html` | Fichier template |
+| `EXPORT_TEMPLATE_VERSION` | `9.1` | Version du template |
+| `EXPORT_TEMPLATE_DATE` | `2026-12-20` | Date de version du template |
 | `EXPORT_QR_BASE_URL` | `http://localhost:5173/interventions` | URL frontend pour QR |
 | `EXPORT_QR_LOGO_PATH` | `config/templates/logo.png` | Logo overlay QR |

@@ -565,7 +565,7 @@
                 <tr>
                   <td>{{ s.date | format_datetime }}</td>
                   <td>
-                    {{ s.status_label }}{% if s.reason %} — {{ s.reason }}{% endif %}
+                    <strong>{{ s.status_label }}</strong>{% if s.reason %} — {{ s.reason }}{% endif %}
                   </td>
                   <td>
                     {% if s.technician_id is mapping %}{{ s.technician_id.initial }}{% endif %}
