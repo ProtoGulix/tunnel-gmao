@@ -24,6 +24,7 @@ mobile/CHANGELOG.md.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 
 ### Modifié
+- Liste des demandes d'intervention : chargement environ 13 fois plus rapide (1,4 s à 0,1 s sur 300 demandes).
 - Fiche PDF : historique des statuts plus lisible (date et heure, libellé du statut, motif, initiales) ; plus de « None », de code brut ni de « N/A ».
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
