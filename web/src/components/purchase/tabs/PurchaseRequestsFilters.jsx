@@ -4,29 +4,20 @@
  */
 import { Flex, Select } from '@radix-ui/themes';
 import PropTypes from 'prop-types';
+import FacetSelect from '@/components/ui/FacetSelect';
 import { PURCHASE_URGENCY_LIST } from '@/config/purchaseConfig';
 
 export function PrFilters({ status, setStatus, statuses, urgency, setUrgency }) {
   return (
     <Flex gap="2" align="center">
-      <Select.Root
-        value={status || '__all__'}
-        onValueChange={(v) => setStatus(v === '__all__' ? '' : v)}
-      >
-        <Select.Trigger
-          placeholder="Tous les statuts"
-          aria-label="Filtrer par statut"
-          variant={status ? 'soft' : 'surface'}
-        />
-        <Select.Content>
-          <Select.Item value="__all__">Tous les statuts</Select.Item>
-          {statuses.map((s) => (
-            <Select.Item key={s.code} value={s.code}>
-              {s.label}{s.count != null ? ` (${s.count})` : ''}
-            </Select.Item>
-          ))}
-        </Select.Content>
-      </Select.Root>
+      <FacetSelect
+        value={status}
+        onChange={setStatus}
+        options={statuses}
+        allLabel="Tous les statuts"
+        ariaLabel="Filtrer par statut"
+        variant={status ? 'soft' : 'surface'}
+      />
 
       <Select.Root
         value={urgency || '__all__'}

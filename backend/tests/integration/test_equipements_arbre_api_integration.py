@@ -246,7 +246,27 @@ def test_demandes_include_descendants(client, admin, arbre):
         _data_id(client, admin, arbre["inter"]),
     }
     assert corps["pagination"]["total"] == 2
-    assert corps["facets"]["statut"]  # facettes présentes (elles ignorent machine_id)
+    assert corps["facets"]["statut"]  # facettes présentes
+
+
+def _facettes(client, admin, **params):
+    r = client.get("/intervention-requests", params=params, headers=admin.headers)
+    assert r.status_code == 200, r.text
+    return {f["code"]: f["count"] for f in r.json()["facets"]["statut"]}
+
+
+def test_facettes_demandes_suivent_machine_et_recherche(client, admin, arbre):
+    total = sum(_facettes(client, admin).values())
+    assert total >= 2
+    # machine : seule la demande du four compte
+    four = _facettes(client, admin, machine_id=arbre["four"]["id"])
+    assert sum(four.values()) == 1 and four["nouvelle"] == 1
+    # machine sans demande : tous les statuts listés, à 0
+    vide = _facettes(client, admin, machine_id=arbre["seul"]["id"])
+    assert vide and sum(vide.values()) == 0
+    # recherche sans résultat
+    rien = _facettes(client, admin, search="zzz-introuvable-zzz")
+    assert rien and sum(rien.values()) == 0
 
 
 def _data_id(client, admin, inter):

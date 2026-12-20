@@ -510,16 +510,20 @@ class InterventionRequestRepository:
                 where.append(clause)
                 params += search_params
 
-            ("WHERE " + " AND ".join(where)) if where else ""
+            where_sql = ("WHERE " + " AND ".join(where)) if where else ""
 
+            # Filtres dans une sous-requête : les statuts sans demande restent listés à 0.
             cur.execute(
                 f"""
-                SELECT rs.code, rs.label, rs.color, rs.sort_order, COUNT(ir.id) AS count
+                SELECT rs.code, rs.label, rs.color, rs.sort_order, COUNT(f.id) AS count
                 FROM request_status_ref rs
-                LEFT JOIN intervention_request ir ON ir.statut = rs.code
-                LEFT JOIN machine m ON ir.machine_id = m.id
-                LEFT JOIN service s ON ir.service_id = s.id
-                    {('AND ' + ' AND '.join(where)) if where else ''}
+                LEFT JOIN (
+                    SELECT ir.id, ir.statut
+                    FROM intervention_request ir
+                    LEFT JOIN machine m ON ir.machine_id = m.id
+                    LEFT JOIN service s ON ir.service_id = s.id
+                    {where_sql}
+                ) f ON f.statut = rs.code
                 GROUP BY rs.code, rs.label, rs.color, rs.sort_order
                 ORDER BY rs.sort_order
                 """,

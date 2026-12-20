@@ -11,7 +11,8 @@ l'intervention, ou la rejeter.
 Ouvrez **Interventions**, puis l'onglet **Demandes d'intervention**. Vous pouvez aussi
 cliquer sur « Voir toutes les demandes » depuis l'[accueil](/responsable/accueil).
 
-- À gauche, la liste, avec une recherche. Par défaut elle masque les demandes clôturées et
+- À gauche, la liste, avec une recherche et un filtre **Statut** dont chaque choix indique
+  le nombre de demandes (il suit la recherche). Par défaut elle masque les demandes clôturées et
   rejetées ; le commutateur **Voir les archivées (clôturées)** n'affiche que celles-là.
 - À droite, le détail de la demande sélectionnée : code, statut, équipement (le code mène à
   la fiche équipement), date, demandeur et service, description, type d'intervention

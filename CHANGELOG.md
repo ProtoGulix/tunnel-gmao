@@ -10,6 +10,11 @@ mobile/CHANGELOG.md.
 
 ### Ajouté
 - Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
+- Liste des demandes d'intervention (web) : filtre par statut avec compteurs.
+- Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
+
+### Corrigé
+- Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 
 ### Modifié
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
