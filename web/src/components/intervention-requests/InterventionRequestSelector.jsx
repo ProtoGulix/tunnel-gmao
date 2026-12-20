@@ -24,9 +24,12 @@ function RequestRow({ req, isSelected, onToggle }) {
     >
       <Flex direction="column" gap="1">
         <Flex align="center" justify="between" gap="2">
-          <Text size="1" weight="bold" style={{ fontFamily: 'monospace', color: 'var(--accent-11)' }}>
-            {req.code}
-          </Text>
+          <Flex align="center" gap="2">
+            <Text size="1" weight="bold" style={{ fontFamily: 'monospace', color: 'var(--accent-11)' }}>
+              {req.code}
+            </Text>
+            {req.source_intervention_id && <Badge size="1" variant="soft" color="gray">Constat</Badge>}
+          </Flex>
           <Badge size="1" variant="soft" style={{ backgroundColor: req.statut_color + '22', color: req.statut_color }}>
             {req.statut_label}
           </Badge>

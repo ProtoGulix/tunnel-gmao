@@ -100,7 +100,10 @@ def test_creation_cree_la_demande_dans_la_meme_transaction(client, admin, make_u
     )[0]
     assert di[0] == intervention_id and di[1] == tech.id and di[2] == "signalee"
     assert di[4] == "nouvelle"
-    assert "Tâche de maintenance régulière" in di[3] and "Mensuelle" in di[3]
+    # Résumé court : levier principal et intervention d'origine, sans les autres réponses
+    code = instance.sql("SELECT code FROM intervention WHERE id = %s", (intervention_id,))[0][0]
+    assert di[3] == f"Constat · Tâche de maintenance régulière · {code}"
+    assert "Mensuelle" not in di[3]
     # Auteur réel tracé dans le journal d'audit, pour le constat comme pour la demande
     auteurs = instance.sql(
         "SELECT DISTINCT changed_by::text FROM audit_log WHERE entity_id IN (%s, %s)",
