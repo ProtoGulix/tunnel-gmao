@@ -52,15 +52,19 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
             <Flex direction="column" gap="2">
               {facets.statut?.length > 0 && (
                 <Select.Root
+                  size="2"
                   value={statut || ALL}
                   onValueChange={(v) => setStatut(v === ALL ? '' : v)}
                 >
-                  <Select.Trigger size="1" aria-label="Statut" />
+                  <Select.Trigger aria-label="Statut des demandes" />
                   <Select.Content>
                     <Select.Item value={ALL}>Tous les statuts</Select.Item>
                     {facets.statut.map((f) => (
                       <Select.Item key={f.code} value={f.code}>
-                        {f.label} ({f.count})
+                        <Flex align="center" gap="2">
+                          <span style={{ width: 8, height: 8, borderRadius: '50%', background: f.color, flexShrink: 0 }} />
+                          {f.label} ({f.count})
+                        </Flex>
                       </Select.Item>
                     ))}
                   </Select.Content>
