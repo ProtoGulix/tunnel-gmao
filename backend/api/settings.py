@@ -63,8 +63,8 @@ class Settings(BaseSettings):
     # Export Configuration
     EXPORT_TEMPLATE_DIR: str = os.getenv("EXPORT_TEMPLATE_DIR", "config/templates")
     EXPORT_TEMPLATE_FILE: str = os.getenv("EXPORT_TEMPLATE_FILE", "fiche_intervention_v9.html")
-    EXPORT_TEMPLATE_VERSION: str = os.getenv("EXPORT_TEMPLATE_VERSION", "9.0")
-    EXPORT_TEMPLATE_DATE: str = os.getenv("EXPORT_TEMPLATE_DATE", "2026-05-22")
+    EXPORT_TEMPLATE_VERSION: str = os.getenv("EXPORT_TEMPLATE_VERSION", "9.1")
+    EXPORT_TEMPLATE_DATE: str = os.getenv("EXPORT_TEMPLATE_DATE", "2026-12-20")
     EXPORT_QR_BASE_URL: str = os.getenv("EXPORT_QR_BASE_URL", "http://localhost:5173/interventions")
     EXPORT_QR_LOGO_PATH: str = os.getenv("EXPORT_QR_LOGO_PATH", "config/templates/logo.png")
 

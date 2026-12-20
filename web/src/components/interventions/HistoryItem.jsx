@@ -157,8 +157,22 @@ export default function HistoryItem({ item }) {
     );
   }
 
+  const note = isAction ? null : item.data?.notes;
+  if (note) {
+    parts.push(
+      <Text key="sep4" size="2">
+        ·
+      </Text>
+    );
+    parts.push(
+      <Text key="note" size="2">
+        {note}
+      </Text>
+    );
+  }
+
   return (
-    <Flex align="center" gap="2" mb="2">
+    <Flex align="center" gap="2" mb="2" wrap="wrap">
       {parts}
     </Flex>
   );

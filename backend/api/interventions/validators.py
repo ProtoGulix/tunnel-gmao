@@ -122,6 +122,25 @@ def ensure_production_wait_reason(
     return f"{label} : {text}" if text else label
 
 
+PRIORITY_DECISION = "intervention_priority_changed"
+
+
+def is_priority_change(current: Optional[str], new: Optional[str]) -> bool:
+    """Vrai si une priorité est fournie et diffère de l'actuelle."""
+    return new is not None and (new or "").lower() != (current or "").lower()
+
+
+def ensure_priority_reason(
+    reason_code: Optional[str],
+    reason_text: Optional[str],
+    reasons: List[Dict[str, Any]],
+) -> None:
+    """Motif explicite d'un changement de priorité, même mécanisme que la réouverture."""
+    _ensure_explicit_reason(
+        PRIORITY_DECISION, reason_code, reason_text, reasons, "un changement de priorité"
+    )
+
+
 class InterventionValidator:
     """Validation des règles métier pour les interventions"""
 

@@ -2,7 +2,7 @@ from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
 from api.audits.events import record_column_changes
-from api.constants import CLOSED_STATUS_CODE
+from api.constants import CLOSED_STATUS_CODE, SYSTEM_STATUS_NOTES
 from api.db import get_connection, release_connection
 from api.errors.exceptions import NotFoundError, raise_db_error
 from api.interventions.types import get_type_labels
@@ -349,10 +349,12 @@ class ExportRepository:
             cur.execute(
                 """
                 SELECT
-                    sl.date, sl.status_from, sl.status_to,
+                    sl.date, sl.status_from, sl.status_to, sl.notes,
+                    COALESCE(st.value, sl.status_to) AS status_label,
                     u.first_name, u.last_name, u.initial
                 FROM intervention_status_log sl
-                LEFT JOIN tunnel_user u ON u.id = sl.technician_id
+                LEFT JOIN intervention_status_ref st ON st.id = sl.status_to
+                LEFT JOIN tunnel_user u ON u.id = COALESCE(sl.technician_id, sl.changed_by)
                 WHERE sl.intervention_id = %s
                 ORDER BY sl.date ASC
             """,
@@ -367,6 +369,9 @@ class ExportRepository:
                     log.pop('last_name', None),
                     log.pop('initial', None),
                 )
+                # Motif : la note, hors texte automatique de la base
+                note = (log['notes'] or '').strip()
+                log['reason'] = None if note in SYSTEM_STATUS_NOTES else note or None
                 log['technician_id'] = {
                     'first_name': fn,
                     'last_name': ln,

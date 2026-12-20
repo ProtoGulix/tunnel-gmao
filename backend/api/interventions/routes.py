@@ -30,9 +30,11 @@ from api.interventions.schemas import (
 from api.interventions.types import list_types, list_types_for_machine
 from api.interventions.validators import (
     InterventionValidator,
+    ensure_priority_reason,
     ensure_production_wait_reason,
     ensure_reopen_reason,
     is_entering_production_wait,
+    is_priority_change,
     is_reopening,
 )
 from api.utils.audit import list_entity_reasons
@@ -271,15 +273,22 @@ def update_intervention(intervention_id: str, data: InterventionIn, request: Req
 
     **Attente production** : passer à `attente_prod` exige de même un motif explicite (décision
     `intervention_awaiting_production`), repris en note du journal de statut.
+
+    **Priorité** : changer la priorité exige de même un motif explicite (décision
+    `intervention_priority_changed`).
     """
     InterventionValidator.reject_printed_fiche(data.model_fields_set)
     InterventionValidator.validate_reported_date_not_null(data.model_fields_set, data.model_dump())
     repo = InterventionRepository()
     status_note = None
+    reason_code = getattr(request.state, REASON_CODE_ATTR, None)
+    reason_text = getattr(request.state, REASON_TEXT_ATTR, None)
+    needs_current = data.status_actual is not None or data.priority is not None
+    existing = repo.get_by_id(intervention_id, include_actions=False) if needs_current else {}
+    if data.priority is not None and is_priority_change(existing.get("priority"), data.priority):
+        ensure_priority_reason(reason_code, reason_text, list_entity_reasons("intervention"))
     if data.status_actual is not None:
-        current = repo.get_by_id(intervention_id, include_actions=False).get("status_actual")
-        reason_code = getattr(request.state, REASON_CODE_ATTR, None)
-        reason_text = getattr(request.state, REASON_TEXT_ATTR, None)
+        current = existing.get("status_actual")
         if is_reopening(current, data.status_actual):
             ensure_reopen_reason(reason_code, reason_text, list_entity_reasons("intervention"))
         if is_entering_production_wait(current, data.status_actual):

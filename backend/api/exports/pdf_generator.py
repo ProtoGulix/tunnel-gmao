@@ -23,6 +23,7 @@ class PDFGenerator:
         )
         self.env.filters['format_date'] = self._format_date
         self.env.filters['format_priority'] = self._format_priority
+        self.env.filters['format_datetime'] = self._format_datetime
 
     def render_html(self, data: dict, template_file: str = None) -> str:
         """Rend le template Jinja2 avec les données"""
@@ -36,15 +37,16 @@ class PDFGenerator:
                 f"{settings.EXPORT_TEMPLATE_VERSION} ({settings.EXPORT_TEMPLATE_DATE})"
             )
 
-            # Add logo as base64 for WeasyPrint compatibility
-            logo_path = Path(settings.EXPORT_TEMPLATE_DIR) / "logo.png"
-            if logo_path.exists():
-                with open(logo_path, 'rb') as f:
-                    logo_base64 = base64.b64encode(f.read()).decode('utf-8')
+            # Logo en base64 (WeasyPrint) : celui de l'entreprise (logo.png, hors dépôt),
+            # sinon le logo Tunnel livré avec l'application.
+            template_dir = Path(settings.EXPORT_TEMPLATE_DIR)
+            data['logo_path'] = ""
+            for name in ("logo.png", "logo.default.png"):
+                logo_path = template_dir / name
+                if logo_path.exists():
+                    logo_base64 = base64.b64encode(logo_path.read_bytes()).decode('utf-8')
                     data['logo_path'] = f"data:image/png;base64,{logo_base64}"
-            else:
-                # Fallback to empty if logo doesn't exist
-                data['logo_path'] = ""
+                    break
             return template.render(**data)
         except Exception as e:
             raise RenderError(f"Erreur rendu template: {str(e)}") from e
@@ -70,6 +72,17 @@ class PDFGenerator:
         if hasattr(date_value, 'strftime'):
             return date_value.strftime('%Y-%m-%d')
         return str(date_value)
+
+    def _format_datetime(self, value) -> str:
+        """Filtre Jinja2 : date et heure à la française (JJ/MM/AAAA HH:MM)."""
+        if isinstance(value, str):
+            try:
+                value = datetime.fromisoformat(value.replace('Z', '+00:00'))
+            except ValueError:
+                return value
+        if hasattr(value, 'strftime'):
+            return value.strftime('%d/%m/%Y %H:%M')
+        return ''
 
     def _format_priority(self, priority: str) -> str:
         """Filtre Jinja2: traduit codes priorité"""

@@ -6,6 +6,7 @@ Aucune donnée par personne.
 
 from typing import Any, Dict, List, Optional
 
+from api.constants import SYSTEM_STATUS_NOTES
 from api.db import get_connection, release_connection
 from api.errors.exceptions import raise_db_error
 from api.settings import settings
@@ -13,9 +14,8 @@ from api.settings import settings
 STATUS_PARTS = "attente_pieces"
 STATUS_PRODUCTION = "attente_prod"
 
-# Notes du journal écrites par la base (déclencheurs de intervention_status_log) : ce ne sont
-# pas des notes humaines, on ne les renvoie jamais comme cause.
-SYSTEM_NOTES = ("Changement statut automatique", "Création intervention")
+# Notes du journal écrites par la base : jamais renvoyées comme cause.
+SYSTEM_NOTES = SYSTEM_STATUS_NOTES
 
 # Compteurs de demandes d'achat : clé de l'API -> statut dérivé (vue purchase_request_derived_status),
 # mêmes statuts que `stats.purchase_requests` de la liste des interventions. Valeurs fixes du

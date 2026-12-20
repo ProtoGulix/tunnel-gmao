@@ -9,14 +9,19 @@ mobile/CHANGELOG.md.
 ## Non publié
 
 ### Ajouté
+- Changer la priorité d'une intervention demande un motif (impact sur la production, situation aggravée ou allégée, erreur de saisie, autre).
+- Historique et fiche PDF : l'auteur et le motif de chaque changement de statut.
 - Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
 - Liste des demandes d'intervention (web) : filtre par statut avec compteurs.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
+- Fiche PDF : le logo s'affiche de nouveau ; sans `logo.png` propre à l'entreprise (hors dépôt), c'est le logo Tunnel.
+- Fiche PDF d'intervention : les initiales de l'auteur d'un changement de statut s'affichent de nouveau.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
 
 ### Modifié
+- Fiche PDF : historique des statuts plus lisible (date et heure, libellé du statut, motif, initiales) ; plus de « None », de code brut ni de « N/A ».
 - Priorité « Normale » en gris : seules « Urgent » et « Important » restent colorées ; « Faible » en badge au trait, pour ne pas la confondre avec « Normale ».
 - Administration, Bilan, plans préventifs et accueil acheteur : le contenu ne colle plus au menu latéral.
 - Icônes de titre, compteurs et quantités en gris ; jour courant du planning à la couleur principale.

@@ -1,5 +1,5 @@
 from contextlib import nullcontext
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
 import psycopg2
@@ -58,11 +58,14 @@ class InterventionStatusLogRepository:
                     isl.technician_id,
                     isl.date,
                     isl.notes,
+                    au.id as au_id, au.first_name as au_first_name,
+                    au.last_name as au_last_name, au.initial as au_initial,
                     sf.id as sf_id, sf.code as sf_code, sf.label as sf_label,
                     sf.color as sf_color, sf.value as sf_value,
                     st.id as st_id, st.code as st_code, st.label as st_label,
                     st.color as st_color, st.value as st_value
                 FROM intervention_status_log isl
+                LEFT JOIN tunnel_user au ON au.id = COALESCE(isl.technician_id, isl.changed_by)
                 LEFT JOIN intervention_status_ref sf ON isl.status_from = sf.id
                 LEFT JOIN intervention_status_ref st ON isl.status_to = st.id
                 {where_clause}
@@ -112,6 +115,7 @@ class InterventionStatusLogRepository:
                         if key.startswith('st_'):
                             row_dict.pop(key)
 
+                row_dict['technician'] = self._author(row_dict)
                 result.append(row_dict)
 
             return result
@@ -120,6 +124,22 @@ class InterventionStatusLogRepository:
             raise_db_error(e, "opération")
         finally:
             release_connection(conn)
+
+    @staticmethod
+    def _author(row_dict: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Auteur du changement : pilote déclaré, à défaut auteur réel (changed_by)."""
+        author_id = row_dict.pop('au_id', None)
+        first = row_dict.pop('au_first_name', None)
+        last = row_dict.pop('au_last_name', None)
+        initial = row_dict.pop('au_initial', None)
+        if not author_id:
+            return None
+        return {
+            'id': author_id,
+            'first_name': first,
+            'last_name': last,
+            'initial': initial or "".join(p[0] for p in (first, last) if p),
+        }
 
     def get_by_id(self, log_id: str) -> Dict[str, Any]:
         """Récupère un log par ID avec détails enrichis"""
