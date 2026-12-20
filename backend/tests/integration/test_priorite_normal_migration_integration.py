@@ -38,7 +38,7 @@ def _intervention(instance, priority):
         (machine_id, f"P{machine_id[:6]}"),
     )
     intervention_id = str(uuid.uuid4())
-    instance.sql(
+    instance.insert_intervention(
         "INSERT INTO intervention (id, title, machine_id, type_inter, tech_initials) "
         "VALUES (%s, 'Priorité', %s, 'CUR', 'IB')",
         (intervention_id, machine_id),

@@ -15,7 +15,7 @@ def intervention(instance, make_user):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse IT') RETURNING id",
         (f"IT-{secrets.token_hex(3)}",),
     )[0][0]
-    inter_id = instance.sql(
+    inter_id = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
         "VALUES ('Fuite huile', %s, 'CUR', %s, 'IT') RETURNING id",
         (machine_id, pilote.id),

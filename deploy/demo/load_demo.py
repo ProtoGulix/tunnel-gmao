@@ -186,6 +186,10 @@ class Loader:
 
     def set_triggers(self, enabled: bool) -> None:
         verb = "ENABLE" if enabled else "DISABLE"
+        if enabled:
+            # Les contrôles différés en attente (intervention sans demande, ADR 0049) bloquent
+            # ALTER TABLE : ils sont vérifiés ici, avant de réactiver.
+            self.cur.execute("SET CONSTRAINTS ALL IMMEDIATE")
         for table, names in DISABLED_TRIGGERS.items():
             for trigger in names:
                 self.cur.execute(f'ALTER TABLE public."{table}" {verb} TRIGGER "{trigger}"')

@@ -31,7 +31,8 @@ def intervention(instance, make_user):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse socle') RETURNING id",
         (f"SO-{secrets.token_hex(3)}",),
     )[0][0]
-    inter_id = instance.sql(
+    # Sans demande, comme avant le module des demandes : la suppression n'a pas d'issue à choisir.
+    inter_id = instance.sql_without_request_check(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
         "VALUES ('Titre initial', %s, 'CUR', %s, 'SO') RETURNING id",
         (machine_id, pilote.id),

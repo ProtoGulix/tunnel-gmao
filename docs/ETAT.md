@@ -91,6 +91,7 @@ v5.1.0 avec ses réserves triées le 2026-11-19 (docs/backlog/README.md) ; son c
 
 | Statut | Chantier | Branche | Référence |
 | --- | --- | --- | --- |
+| fait (2026-12-19) | Intervention avec demande garantie par la base (décision de l'utilisateur) : triggers différés, migration 0032, existant laissé tel quel (194 sans demande en dev) ; à jouer au démarrage de l'API | claude/project-thread-mkc909, PR vers develop | [DIS-01](taches/DIS-01-intervention-avec-demande-en-base.md), ADR 0049 |
 | fait (2026-12-19) | Montée FastAPI 0.136.3 et Starlette 1.11.2 (accord de l'utilisateur) ; FastAPI 0.137+ écarté (routeurs inclus non mis à plat, catalogue des droits cassé) | chore/montee-fastapi, PR vers develop | [INS-05](taches/INS-05-montee-fastapi-starlette.md) |
 | fait (2026-12-19) | Montée WeasyPrint 70 (accord de l'utilisateur) : fiche PDF identique au pixel | chore/montee-weasyprint, PR vers develop | [INS-06](taches/INS-06-montee-weasyprint.md) |
 | fait (2026-12-19) | Mobile : react-router 7 (accord de l'utilisateur) ; NON VÉRIFIÉ : écrans connectés dans un navigateur | chore/montee-react-router-mobile, PR vers develop | [INS-07](taches/INS-07-montee-react-router-mobile.md) |
@@ -195,6 +196,8 @@ et la base de dev ; autres bases : migration 0013 (BASC-03).
 Aucune fiche ouverte. Closes aussi : CDL-01 à CDL-05 (ADR 0045). Closes aussi : GUIDE-06, SAUV-01, SAUV-02, PRIO-01 à PRIO-04. Closes aussi : TYP-01 à TYP-04, INT-01 à INT-06, CONT-01 à CONT-03, TRI-01, TRI-02, TRI-03, TRI-04, SEC-01, EXPM-03. Closes aussi : PREV-15, PREV-13, PREV-14, PREV-16, PREV-10, PREV-11, PREV-12. Closes aussi : ORG-01, ORG-02. Closes aussi : TDB-01 à TDB-03. Closes aussi : EXPM-01, EXPM-02. Closes aussi : BASC-01 à BASC-04, SANTE-01. Closes aussi : SUIT-01 à SUIT-03. Fiches closes : AUDC-21 à AUDC-30 (étape 2), CLO-01 à CLO-06, AUD-01 à AUD-05, AUDC-00 et AUDC-10 à AUDC-15.
 
 ## Dernière décision
+
+2026-12-19 : une intervention ne peut pas être créée sans demande, imposé par la base pour toute installation ; les interventions anciennes sans demande sont normales (ADR 0049). Rattacher une demande à une intervention déjà ouverte n'a pas lieu d'exister : fiche backlog close.
 
 2026-11-30 : accent du front web en bleu industriel `#1F3A5F`, palette maison supprimée (ADR 0048).
 

@@ -173,7 +173,9 @@ def test_repair_des_occurrences_trace_chaque_correction(instance, client, admin,
 
 def test_repair_des_demandes_trace_le_lien_retabli(instance, client, admin, plans):
     _, di_id, intervention_id, _ = _generer(instance, client, admin, plans, True)
-    instance.sql("UPDATE intervention_request SET intervention_id = NULL WHERE id = %s", (di_id,))
+    instance.sql_without_request_check(
+        "UPDATE intervention_request SET intervention_id = NULL WHERE id = %s", (di_id,)
+    )
     instance.sql(
         "UPDATE intervention SET status_actual = 'ferme' WHERE id = %s", (intervention_id,)
     )

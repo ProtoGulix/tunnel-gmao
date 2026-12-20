@@ -39,7 +39,7 @@ def actions_2036(instance, make_user):
         "INSERT INTO machine (code, name) VALUES (%s, 'Presse SVC') RETURNING id",
         (f"SVC-{secrets.token_hex(3)}",),
     )[0][0]
-    iid = instance.sql(
+    iid = instance.insert_intervention(
         "INSERT INTO intervention (title, machine_id, type_inter, tech_initials, status_actual, "
         "reported_date, priority) VALUES ('SVC', %s, 'CUR', %s, 'ouvert', '2036-01-05', 'normal') "
         "RETURNING id",

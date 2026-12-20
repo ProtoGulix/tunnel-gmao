@@ -42,7 +42,7 @@ def intervention(instance, make_user):
         (f"MW-{secrets.token_hex(3)}",),
     )[0][0]
     return str(
-        instance.sql(
+        instance.insert_intervention(
             "INSERT INTO intervention (title, machine_id, type_inter, tech_id, tech_initials) "
             "VALUES ('Titre initial', %s, 'CUR', %s, 'MW') RETURNING id",
             (machine_id, pilote.id),
