@@ -51,8 +51,13 @@ function RequestRow({ req, isSelected, onToggle }) {
             </Tooltip>
           )}
         </Flex>
-        {/* Demande issue d'un constat : le détail est dans l'étape Constat, le badge suffit ici */}
-        {!req.source_intervention_id && (
+        {/* Demande issue d'un constat : l'origine seulement, le détail est dans l'étape Constat */}
+        {req.source_intervention_id ? (
+          <Text size="1" color="gray" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            Constat suite à {req.source_intervention_code ?? 'l\'intervention'}
+            {req.source_intervention_title ? ` · ${req.source_intervention_title}` : ''}
+          </Text>
+        ) : (
           <Text size="1" color="gray" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>
             {req.description}
           </Text>

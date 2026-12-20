@@ -161,3 +161,17 @@ def test_intervention_avec_constats_ne_se_supprime_pas(client, admin, make_user,
     assert r.status_code == 400, r.text
     assert _compte(instance, "intervention", intervention_id) == 1
     assert _compte(instance, "constat", constat["id"]) == 1
+
+
+def test_liste_des_demandes_expose_le_titre_de_l_intervention_d_origine(
+    client, admin, make_user, instance
+):
+    constat, intervention_id, _ = _constat_cree(client, admin, make_user)
+    titre = instance.sql("SELECT title FROM intervention WHERE id = %s", (intervention_id,))[0][0]
+    liste = client.get("/intervention-requests", params={"limit": 500}, headers=admin.headers)
+    assert liste.status_code == 200, liste.text
+    demande = next(i for i in liste.json()["items"] if i["id"] == constat["request_id"])
+    assert demande["source_intervention_title"] == titre
+    detail = client.get(f"/intervention-requests/{constat['request_id']}", headers=admin.headers)
+    corps = detail.json()
+    assert corps.get("data", corps)["source_intervention_title"] == titre
