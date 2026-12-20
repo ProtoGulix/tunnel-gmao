@@ -27,23 +27,22 @@ export default function EquipementListFilters({
           <Select.Item value="code">Tri : Code</Select.Item>
         </Select.Content>
       </Select.Root>
-      {classOptions.length > 0 && (
-        <Select.Root
-          value={classFilter || ALL_CLASSES}
-          onValueChange={(v) => onClassChange(v === ALL_CLASSES ? '' : v)}
-          size="1"
-        >
-          <Select.Trigger variant="soft" aria-label="Classe">
-            <Layers size={12} style={{ marginRight: 4 }} />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.Item value={ALL_CLASSES}>Toutes les classes</Select.Item>
-            {classOptions.map((f) => (
-              <Select.Item key={f.code} value={f.code}>{f.label ?? f.code} ({f.count})</Select.Item>
-            ))}
-          </Select.Content>
-        </Select.Root>
-      )}
+      <Select.Root
+        value={classFilter || ALL_CLASSES}
+        onValueChange={(v) => onClassChange(v === ALL_CLASSES ? '' : v)}
+        size="1"
+        disabled={classOptions.length === 0}
+      >
+        <Select.Trigger variant="soft" aria-label="Classe">
+          <Layers size={12} style={{ marginRight: 4 }} />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value={ALL_CLASSES}>Toutes les classes</Select.Item>
+          {classOptions.map((f) => (
+            <Select.Item key={f.code} value={f.code}>{f.label ?? f.code} ({f.count})</Select.Item>
+          ))}
+        </Select.Content>
+      </Select.Root>
     </Flex>
   );
 }

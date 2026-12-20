@@ -50,26 +50,25 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
           children: masterList,
           headerExtra: (
             <Flex align="center" justify="between" gap="3" wrap="wrap">
-              {facets.statut?.length > 0 && (
-                <Select.Root
-                  size="2"
-                  value={statut || ALL}
-                  onValueChange={(v) => setStatut(v === ALL ? '' : v)}
-                >
-                  <Select.Trigger aria-label="Statut des demandes" />
-                  <Select.Content>
-                    <Select.Item value={ALL}>Tous les statuts</Select.Item>
-                    {facets.statut.map((f) => (
-                      <Select.Item key={f.code} value={f.code}>
-                        <Flex align="center" gap="2">
-                          <span style={{ width: 8, height: 8, borderRadius: '50%', background: f.color, flexShrink: 0 }} />
-                          {f.label} ({f.count})
-                        </Flex>
-                      </Select.Item>
-                    ))}
-                  </Select.Content>
-                </Select.Root>
-              )}
+              <Select.Root
+                size="2"
+                disabled={!facets.statut?.length}
+                value={statut || ALL}
+                onValueChange={(v) => setStatut(v === ALL ? '' : v)}
+              >
+                <Select.Trigger aria-label="Statut des demandes" />
+                <Select.Content>
+                  <Select.Item value={ALL}>Tous les statuts</Select.Item>
+                  {(facets.statut ?? []).map((f) => (
+                    <Select.Item key={f.code} value={f.code}>
+                      <Flex align="center" gap="2">
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: f.color, flexShrink: 0 }} />
+                        {f.label} ({f.count})
+                      </Flex>
+                    </Select.Item>
+                  ))}
+                </Select.Content>
+              </Select.Root>
               <Flex align="center" gap="2" asChild>
                 <Text as="label" size="1" color="gray">
                   <Switch size="1" checked={showOnlyCloturees} onCheckedChange={setShowOnlyCloturees} />

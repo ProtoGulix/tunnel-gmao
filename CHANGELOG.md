@@ -10,6 +10,7 @@ mobile/CHANGELOG.md.
 
 ### Ajouté
 - Liste des demandes d'intervention (web) : filtre par statut avec compteurs.
+- Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.

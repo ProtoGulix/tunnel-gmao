@@ -12,6 +12,7 @@ export function PrFilters({ status, setStatus, statuses, urgency, setUrgency }) 
       <Select.Root
         value={status || '__all__'}
         onValueChange={(v) => setStatus(v === '__all__' ? '' : v)}
+        disabled={statuses.length === 0}
       >
         <Select.Trigger
           placeholder="Tous les statuts"

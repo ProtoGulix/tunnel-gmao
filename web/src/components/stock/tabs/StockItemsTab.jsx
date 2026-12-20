@@ -26,7 +26,7 @@ function FamilyFilters({ facets, familyCode, onFamilyChange, subFamilyCode, onSu
 
   return (
     <Flex gap="2" wrap="wrap">
-      <Select.Root value={familyCode || ALL} onValueChange={(v) => onFamilyChange(v === ALL ? '' : v)} size="1">
+      <Select.Root value={familyCode || ALL} disabled={facets.families.length === 0} onValueChange={(v) => onFamilyChange(v === ALL ? '' : v)} size="1">
         <Select.Trigger placeholder="Toutes les familles" variant={familyCode ? 'soft' : 'surface'} />
         <Select.Content>
           <Select.Item value={ALL}>Toutes les familles</Select.Item>
