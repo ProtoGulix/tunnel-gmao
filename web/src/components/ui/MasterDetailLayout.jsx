@@ -23,10 +23,10 @@ function MasterFooter({ pagination, count }) {
           Page {pagination.currentPage} / {pagination.totalPages}
           {count > 0 && <> · {count}</>}
         </Text>
-        {canResize && (
-          <PageSizeSelect compact value={pagination.pageSize} onChange={pagination.onPageSizeChange} />
-        )}
-        <Flex gap="1">
+        <Flex align="center" gap="1">
+          {canResize && (
+            <PageSizeSelect compact value={pagination.pageSize} onChange={pagination.onPageSizeChange} />
+          )}
           <Button size="1" variant="soft" color="gray"
             disabled={pagination.currentPage <= 1}
             onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
