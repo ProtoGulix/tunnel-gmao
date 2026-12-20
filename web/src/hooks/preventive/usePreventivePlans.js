@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import {
   fetchPreventivePlans,
   createPreventivePlan,
@@ -9,12 +9,26 @@ import {
 } from '@/api/preventivePlans';
 import { useFetchList } from '@/hooks/shared/useFetchList';
 
-export function usePreventivePlans({ active_only = true } = {}) {
-  const fetchFn = useCallback(() => fetchPreventivePlans({ active_only }), [active_only]);
+/**
+ * @param {Object} [options]
+ * @param {boolean} [options.active_only]
+ * @param {number} [options.page] - page courante (1-based) ; avec `pageSize`, la liste est paginée par l'API
+ * @param {number} [options.pageSize] - sans valeur : jusqu'à 1000 plans (vue tableau)
+ * @param {string} [options.search] - code ou libellé
+ */
+export function usePreventivePlans({ active_only = true, page = 1, pageSize = 1000, search = '' } = {}) {
+  const [total, setTotal] = useState(0);
+  const fetchFn = useCallback(async () => {
+    const { items, pagination } = await fetchPreventivePlans({
+      active_only, skip: (page - 1) * pageSize, limit: pageSize, search,
+    });
+    setTotal(pagination?.total ?? items.length);
+    return items;
+  }, [active_only, page, pageSize, search]);
   const { items: plans, setItems: setPlans, loading, error, refresh } = useFetchList(
     fetchFn,
     'Erreur lors du chargement des plans préventifs',
-    [active_only]
+    [active_only, page, pageSize, search]
   );
 
   const createPlan = useCallback(async (payload) => {
@@ -46,5 +60,5 @@ export function usePreventivePlans({ active_only = true } = {}) {
     return updated;
   }, [setPlans]);
 
-  return { plans, loading, error, refresh, createPlan, updatePlan, deactivatePlan, reactivatePlan, saveSteps };
+  return { plans, total, loading, error, refresh, createPlan, updatePlan, deactivatePlan, reactivatePlan, saveSteps };
 }

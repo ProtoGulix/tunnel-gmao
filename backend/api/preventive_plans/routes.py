@@ -1,6 +1,6 @@
-from typing import List
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 
 from api.audits.declaration import audit, declare_created_id
 from api.auth.permissions import require_authenticated
@@ -8,10 +8,9 @@ from api.preventive_plans.repo import PreventivePlanRepository
 from api.preventive_plans.schemas import (
     GammeStepIn,
     PreventivePlanIn,
-    PreventivePlanOut,
     PreventivePlanUpdate,
 )
-from api.utils.response import single
+from api.utils.response import paginated, single
 
 router = APIRouter(
     prefix="/preventive-plans",
@@ -20,11 +19,17 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[PreventivePlanOut])
-def list_preventive_plans(active_only: bool = True):
-    """Liste tous les plans de maintenance préventive"""
+@router.get("")
+def list_preventive_plans(
+    active_only: bool = True,
+    skip: int = Query(0, ge=0, description="Nombre d'éléments à sauter"),
+    limit: int = Query(1000, ge=1, le=1000, description="Nombre max d'éléments"),
+    search: Optional[str] = Query(None, description="Recherche sur le code et le libellé"),
+):
+    """Liste les plans de maintenance préventive, paginée (`items`, `pagination`)"""
     repo = PreventivePlanRepository()
-    return repo.get_list(active_only=active_only)
+    result = repo.get_list(active_only=active_only, skip=skip, limit=limit, search=search)
+    return paginated(result["items"], total=result["total"], offset=skip, limit=limit)
 
 
 @router.get("/{plan_id}")

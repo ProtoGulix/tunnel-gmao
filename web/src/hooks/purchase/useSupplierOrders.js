@@ -26,20 +26,31 @@ export const TERMINAL_SUPPLIER_ORDER_STATUSES = ['CLOSED', 'CANCELLED'];
  * @param {boolean} [options.activeOnly] - Exclut côté client les statuts terminaux (CLOSED, CANCELLED) —
  *   utilisé quand aucun statut précis n'est sélectionné, pour la vue "Actifs" par défaut.
  */
+const DEFAULT_PAGE_SIZE = 50;
+
 export function useSupplierOrders({ status = '', supplierId = '', activeOnly = false } = {}) {
   const [items, setItems] = useState([]);
   const [facets, setFacets] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearchState] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSizeState] = useState(DEFAULT_PAGE_SIZE);
+
+  const setSearch = useCallback((v) => { setSearchState(v); setPage(1); }, []);
+  const changePageSize = useCallback((size) => { setPageSizeState(size); setPage(1); }, []);
+  // Un autre filtre repart de la première page
+  useEffect(() => { setPage(1); }, [status, supplierId, activeOnly]);
 
   const loadItems = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const params = {};
+      const params = { skip: (page - 1) * pageSize, limit: pageSize };
       if (status) params.status = status;
+      // « Actifs » : les statuts terminaux sont exclus par l'API, pour que total et pages soient justes
+      if (activeOnly) params.exclude_statuses = TERMINAL_SUPPLIER_ORDER_STATUSES.join(',');
       if (supplierId) params.supplier_id = supplierId;
       if (search) params.search = search;
       const {
@@ -47,10 +58,7 @@ export function useSupplierOrders({ status = '', supplierId = '', activeOnly = f
         facets: facetData,
         pagination: paginationData,
       } = await fetchSupplierOrders(params);
-      const filtered = activeOnly
-        ? data.filter((item) => !TERMINAL_SUPPLIER_ORDER_STATUSES.includes(item.status))
-        : data;
-      setItems(filtered);
+      setItems(data);
       setFacets(facetData);
       setPagination(paginationData);
     } catch (err) {
@@ -58,7 +66,7 @@ export function useSupplierOrders({ status = '', supplierId = '', activeOnly = f
     } finally {
       setLoading(false);
     }
-  }, [status, supplierId, search, activeOnly]);
+  }, [status, supplierId, search, activeOnly, page, pageSize]);
 
   // Debounce la recherche pour éviter un appel API à chaque frappe
   useEffect(() => {
@@ -93,6 +101,10 @@ export function useSupplierOrders({ status = '', supplierId = '', activeOnly = f
     items,
     facets,
     pagination,
+    page,
+    setPage,
+    pageSize,
+    changePageSize,
     loading,
     error,
     search,

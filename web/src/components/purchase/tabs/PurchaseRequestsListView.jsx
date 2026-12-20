@@ -15,7 +15,7 @@ import { PrFilters } from './PurchaseRequestsFilters';
 import { DetailEmptyState } from './PurchaseRequestsDetailEmptyState';
 
 export default function PurchaseRequestsListView({
-  items, loading, search, setSearch,
+  items, total, pagination, loading, search, setSearch,
   status, setStatus, statuses, urgency, setUrgency,
   sort, setSort, selectedId, onSelect,
   checkedIds, onToggleCheck, onToggleCheckAll, onBulkDeleteClick,
@@ -57,7 +57,7 @@ export default function PurchaseRequestsListView({
       <MasterDetailLayout
         freeDetail
         ratio="55% 1fr"
-        masterProps={{ count: items.length, search, onSearchChange: setSearch, loading, children: masterList, headerExtra }}
+        masterProps={{ count: total ?? items.length, pagination, search, onSearchChange: setSearch, loading, children: masterList, headerExtra }}
         detailChildren={detailContent ?? <DetailEmptyState label="Aucune demande sélectionnée" />}
         detailLoading={detailLoading}
       />
@@ -67,6 +67,8 @@ export default function PurchaseRequestsListView({
 
 PurchaseRequestsListView.propTypes = {
   items: PropTypes.array.isRequired,
+  total: PropTypes.number,
+  pagination: PropTypes.object,
   loading: PropTypes.bool,
   search: PropTypes.string,
   setSearch: PropTypes.func.isRequired,

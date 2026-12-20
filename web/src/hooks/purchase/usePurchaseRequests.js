@@ -20,22 +20,35 @@ import {
  * @param {string} [options.initialUrgency]
  * @param {string} [options.initialSearch]
  */
-export function usePurchaseRequests({ initialStatus = '', initialUrgency = '', initialSearch = '', excludeStatuses = '' } = {}) {
+const DEFAULT_PAGE_SIZE = 50;
+
+export function usePurchaseRequests({ initialStatus = '', initialUrgency = '', initialSearch = '', excludeStatuses = '', sort = '' } = {}) {
   const [items, setItems] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(false);
   const [statsLoading, setStatsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const [status, setStatus] = useState(initialStatus);
-  const [urgency, setUrgency] = useState(initialUrgency);
-  const [search, setSearch] = useState(initialSearch);
+  const [status, setStatusState] = useState(initialStatus);
+  const [urgency, setUrgencyState] = useState(initialUrgency);
+  const [search, setSearchState] = useState(initialSearch);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSizeState] = useState(DEFAULT_PAGE_SIZE);
+  const [total, setTotal] = useState(0);
+
+  // Un autre filtre ou tri repart de la première page
+  const setStatus = useCallback((v) => { setStatusState(v); setPage(1); }, []);
+  const setUrgency = useCallback((v) => { setUrgencyState(v); setPage(1); }, []);
+  const setSearch = useCallback((v) => { setSearchState(v); setPage(1); }, []);
+  const changePageSize = useCallback((size) => { setPageSizeState(size); setPage(1); }, []);
+  useEffect(() => { setPage(1); }, [sort]);
 
   const [dispatching, setDispatching] = useState(false);
   const [dispatchResult, setDispatchResult] = useState(null);
 
   const buildParams = useCallback(() => {
-    const params = {};
+    const params = { skip: (page - 1) * pageSize, limit: pageSize };
+    if (sort) params.sort = sort;
     if (status) {
       params.status = status;
     } else if (excludeStatuses) {
@@ -44,14 +57,17 @@ export function usePurchaseRequests({ initialStatus = '', initialUrgency = '', i
     if (urgency) params.urgency = urgency;
     if (search) params.search = search;
     return params;
-  }, [status, urgency, search, excludeStatuses]);
+  }, [status, urgency, search, excludeStatuses, sort, page, pageSize]);
 
   const loadItems = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchPurchaseRequests(buildParams());
+      const { items: data, pagination } = await fetchPurchaseRequests(buildParams());
       setItems(data);
+      setTotal(pagination?.total ?? data.length);
+      // Dernière page vidée (suppressions) : on revient à la précédente
+      if (data.length === 0 && page > 1) setPage(page - 1);
     } catch (err) {
       setError(err?.response?.data?.detail || err?.message || 'Erreur lors du chargement');
     } finally {
@@ -159,6 +175,11 @@ export function usePurchaseRequests({ initialStatus = '', initialUrgency = '', i
     setStatus,
     urgency,
     setUrgency,
+    page,
+    setPage,
+    pageSize,
+    changePageSize,
+    total,
     refresh: loadItems,
     createItem,
     editItem,

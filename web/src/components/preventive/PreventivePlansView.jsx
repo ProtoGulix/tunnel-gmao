@@ -15,6 +15,8 @@ import PlanDeactivateDialog from '@/components/preventive/PlanDeactivateDialog';
 import StatusCallout from '@/components/ui/StatusCallout';
 import { usePlanActionError } from '@/hooks/preventive/usePlanActionError';
 import { usePreventivePlans } from '@/hooks/preventive/usePreventivePlans';
+import { useDebounce } from '@/hooks/useDebounce';
+import { fetchPreventivePlan } from '@/api/preventivePlans';
 import PreventivePlanForm from '@/components/preventive/PreventivePlanForm';
 import PreventivePlanDetail from '@/components/preventive/PreventivePlanDetail';
 import { triggerLabel } from '@/config/preventiveConfig';
@@ -49,23 +51,30 @@ function PlanItem({ plan, isSelected, onClick }) {
 export default function PreventivePlansView({ createRequest = 0, onCreateHandled }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeOnly, setActiveOnly] = useState(true);
-  const [search, setSearch] = useState('');
+  const [search, setSearchState] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSizeState] = useState(50);
+  const debouncedSearch = useDebounce(search, 400);
+  const setSearch = useCallback((v) => { setSearchState(v); setPage(1); }, []);
+  const changePageSize = useCallback((size) => { setPageSizeState(size); setPage(1); }, []);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [mode, setMode] = useState(null); // null | 'create' | 'edit'
   const [saving, setSaving] = useState(false);
   const [toDeactivate, setToDeactivate] = useState(null);
   const { actionError, setActionError, reportFailure } = usePlanActionError();
 
-  const { plans, loading, error, refresh, createPlan, updatePlan, deactivatePlan, reactivatePlan, saveSteps } =
-    usePreventivePlans({ active_only: activeOnly });
+  const { plans, total, loading, error, refresh, createPlan, updatePlan, deactivatePlan, reactivatePlan, saveSteps } =
+    usePreventivePlans({ active_only: activeOnly, page, pageSize, search: debouncedSearch });
 
   // Sélectionner le plan depuis l'URL une fois les données chargées
+  // (hors de la page affichée : lu par son identifiant)
   useEffect(() => {
-    if (loading || plans.length === 0) return;
+    if (loading) return;
     const planId = searchParams.get('plan');
-    if (!planId) return;
+    if (!planId || selectedPlan?.id === planId) return;
     const found = plans.find((p) => p.id === planId);
-    if (found && selectedPlan?.id !== found.id) setSelectedPlan(found);
+    if (found) setSelectedPlan(found);
+    else fetchPreventivePlan(planId).then((plan) => { if (plan?.id) setSelectedPlan(plan); }).catch(() => {});
   }, [plans, loading]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selectPlan = useCallback((plan) => {
@@ -135,13 +144,7 @@ export default function PreventivePlansView({ createRequest = 0, onCreateHandled
     } finally { setSaving(false); }
   }, [saveSteps, reportFailure]);
 
-  const filtered = plans.filter((p) =>
-    !search ||
-    p.label.toLowerCase().includes(search.toLowerCase()) ||
-    p.code.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const masterList = filtered.map((p) => (
+  const masterList = plans.map((p) => (
     <PlanItem
       key={p.id}
       plan={p}
@@ -188,7 +191,14 @@ export default function PreventivePlansView({ createRequest = 0, onCreateHandled
           masterProps={{
             icon: ClipboardCheck,
             title: 'Plans préventifs',
-            count: filtered.length,
+            count: total,
+            pagination: {
+              currentPage: page,
+              totalPages: Math.max(1, Math.ceil(total / pageSize)),
+              onPageChange: setPage,
+              pageSize,
+              onPageSizeChange: changePageSize,
+            },
             search,
             onSearchChange: setSearch,
             loading,
@@ -197,7 +207,7 @@ export default function PreventivePlansView({ createRequest = 0, onCreateHandled
               <Flex align="center" gap="1" mt="2">
                 <Switch
                   checked={activeOnly}
-                  onCheckedChange={(v) => { setActiveOnly(v); setSelectedPlan(null); }}
+                  onCheckedChange={(v) => { setActiveOnly(v); setPage(1); setSelectedPlan(null); }}
                   size="1"
                 />
                 <Text size="1" color="gray">Actifs seulement</Text>

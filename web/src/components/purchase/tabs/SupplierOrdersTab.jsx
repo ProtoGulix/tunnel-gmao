@@ -46,7 +46,10 @@ export default function SupplierOrdersTab() {
   const statusInfo = statusList.find((s) => s.code === activeTab);
   const selectedId = searchParams.get('order_id') || null;
 
-  const { items, loading, error, search, setSearch, refresh, removeOrder } = useSupplierOrders({
+  const {
+    items, pagination, page, setPage, pageSize, changePageSize,
+    loading, error, search, setSearch, refresh, removeOrder,
+  } = useSupplierOrders({
     status: activeTab === ACTIVE_STATUS_FILTER ? '' : activeTab,
     supplierId,
     activeOnly: activeTab === ACTIVE_STATUS_FILTER,
@@ -150,7 +153,14 @@ export default function SupplierOrdersTab() {
           freeDetail
           ratio="38% 1fr"
           masterProps={{
-            count: items.length,
+            count: pagination?.total ?? items.length,
+            pagination: {
+              currentPage: page,
+              totalPages: pagination?.total_pages ?? 1,
+              onPageChange: setPage,
+              pageSize,
+              onPageSizeChange: changePageSize,
+            },
             search,
             onSearchChange: setSearch,
             loading,

@@ -6,6 +6,7 @@ from api.audits.events import record_audit_event
 from api.db import get_connection, release_connection
 from api.errors.exceptions import ConflictError, NotFoundError, ValidationError, raise_db_error
 from api.preventive_plans.schemas import GammeStepIn, PreventivePlanIn, PreventivePlanUpdate
+from api.utils.search import build_search_clause
 
 logger = logging.getLogger(__name__)
 
@@ -125,12 +126,32 @@ class PreventivePlanRepository:
 
     # ── Lecture ──────────────────────────────────────────────────
 
-    def get_list(self, active_only: bool = True) -> List[Dict[str, Any]]:
-        """Liste tous les plans préventifs avec leur classe d'équipement et leurs steps"""
+    def get_list(
+        self,
+        active_only: bool = True,
+        skip: int = 0,
+        limit: int = 1000,
+        search: str | None = None,
+    ) -> Dict[str, Any]:
+        """Plans préventifs (page) avec classe d'équipement et gamme ; `total` = tous les plans
+        qui correspondent aux filtres. Recherche sur le code et le libellé."""
+        limit = min(limit, 1000)
         conn = self._get_connection()
         try:
             cur = conn.cursor()
-            where = "WHERE pp.active = true" if active_only else ""
+            where = []
+            params: List[Any] = []
+            if active_only:
+                where.append("pp.active = true")
+            if search:
+                clause, search_params = build_search_clause(
+                    search, ["pp.code ILIKE %s", "pp.label ILIKE %s"]
+                )
+                where.append(clause)
+                params.extend(search_params)
+            where_sql = ("WHERE " + " AND ".join(where)) if where else ""
+            cur.execute(f"SELECT COUNT(*) FROM preventive_plan pp {where_sql}", params)
+            total = cur.fetchone()[0]
             cur.execute(
                 f"""
                 SELECT
@@ -140,16 +161,18 @@ class PreventivePlanRepository:
                     pp.auto_accept, pp.active, pp.created_at, pp.updated_at
                 FROM preventive_plan pp
                 LEFT JOIN equipement_class ec ON ec.id = pp.equipement_class_id
-                {where}
+                {where_sql}
                 ORDER BY pp.code ASC
-                """
+                LIMIT %s OFFSET %s
+                """,
+                (*params, limit, skip),
             )
             rows = cur.fetchall()
             cols = [d[0] for d in cur.description]
             plans = [dict(zip(cols, row)) for row in rows]
             for plan in plans:
                 plan["steps"] = self._fetch_steps(cur, str(plan["id"]))
-            return plans
+            return {"items": plans, "total": total}
         except Exception as e:
             raise_db_error(e, "liste des plans préventifs")
         finally:
