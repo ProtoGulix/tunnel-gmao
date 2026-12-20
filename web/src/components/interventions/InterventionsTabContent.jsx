@@ -38,7 +38,7 @@ const GROUP_STYLE = {
 export default function InterventionsTabContent({ selectedId, onSelect, onCreate, refreshToken }) {
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState('actionnable');
-  const { items, groupFacets, total, page, totalPages, setPage, loading, error, refetch } =
+  const { items, groupFacets, total, page, pageSize, changePageSize, totalPages, setPage, loading, error, refetch } =
     useInterventionsList({ search, group });
 
   // Relance la liste quand la page change refreshToken (marquage de masse), sauf au montage
@@ -89,7 +89,7 @@ export default function InterventionsTabContent({ selectedId, onSelect, onCreate
           onSearchChange: setSearch,
           loading,
           children: masterList,
-          pagination: totalPages > 1 ? { currentPage: page, totalPages, onPageChange: setPage } : undefined,
+          pagination: { currentPage: page, totalPages, onPageChange: setPage, pageSize, onPageSizeChange: changePageSize },
           headerExtra: (
             <FacetSelect
               value={group}

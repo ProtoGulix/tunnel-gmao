@@ -10,7 +10,7 @@ import { fetchInterventionsGroups } from '@/api/interventions';
 import { useDebounce } from '@/hooks/useDebounce';
 import { extractApiErrorMessage } from '@/lib/api/errorMessage';
 
-const PAGE_SIZE = 50;
+const DEFAULT_PAGE_SIZE = 50;
 const REFRESH_MS = 30000;
 // Échéance, priorité, ancienneté : l'ordre de travail de la liste
 const SORT = 'next_due_date,-priority,reported_date';
@@ -19,7 +19,7 @@ const SORT = 'next_due_date,-priority,reported_date';
  * @param {Object} options
  * @param {string} [options.search] - Code intervention ou équipement, titre, nom d'équipement
  * @param {string} [options.group]  - Code du groupe ('' = tous, empilés)
- * @returns {Object} { items, groupFacets, total, page, totalPages, setPage, loading, error, refetch }
+ * @returns {Object} { items, groupFacets, total, page, pageSize, changePageSize, totalPages, setPage, loading, error, refetch }
  */
 export function useInterventionsList({ search = '', group = '' } = {}) {
   const [items, setItems] = useState([]);
@@ -27,20 +27,21 @@ export function useInterventionsList({ search = '', group = '' } = {}) {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [page, setPageState] = useState(1);
+  const [pageSize, setPageSizeState] = useState(DEFAULT_PAGE_SIZE);
   const [error, setError] = useState(null);
 
   const debouncedSearch = useDebounce(search.trim(), 400);
   const requestRef = useRef(0); // ignore une réponse dépassée par un filtre plus récent
   const filtersRef = useRef({});
-  filtersRef.current = { search: debouncedSearch, group, page };
+  filtersRef.current = { search: debouncedSearch, group, page, pageSize };
 
   const load = useCallback(async ({ silent = false } = {}) => {
     const requestId = ++requestRef.current;
     if (!silent) setLoading(true);
     try {
-      const { search: q, group: g, page: p } = filtersRef.current;
+      const { search: q, group: g, page: p, pageSize: size } = filtersRef.current;
       const result = await fetchInterventionsGroups({
-        skip: (p - 1) * PAGE_SIZE, limit: PAGE_SIZE, search: q, group: g, sort: SORT,
+        skip: (p - 1) * size, limit: size, search: q, group: g, sort: SORT,
       });
       if (requestId !== requestRef.current) return;
       setItems(result.items);
@@ -64,7 +65,7 @@ export function useInterventionsList({ search = '', group = '' } = {}) {
   // Premier chargement, puis à chaque changement de recherche, de groupe ou de page
   useEffect(() => {
     load();
-  }, [debouncedSearch, group, page, load]);
+  }, [debouncedSearch, group, page, pageSize, load]);
 
   // Auto-refresh silencieux
   useEffect(() => {
@@ -77,7 +78,9 @@ export function useInterventionsList({ search = '', group = '' } = {}) {
     groupFacets,
     total,
     page,
-    totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
+    pageSize,
+    changePageSize: (size) => { setPageSizeState(size); setPageState(1); },
+    totalPages: Math.max(1, Math.ceil(total / pageSize)),
     setPage: setPageState,
     loading,
     error,

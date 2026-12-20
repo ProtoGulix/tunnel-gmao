@@ -13,7 +13,7 @@ Ouvrez **Interventions**. L'onglet « Interventions » est en deux parties.
 - **La liste**, à gauche, avec une recherche et, dessous, une liste déroulante pour choisir
   le groupe : **À faire**, **Bloqué**, **Projets**, **À archiver**, ou **Tout**. Le nombre
   d'interventions de chaque groupe, recherche comprise, est entre parenthèses. La liste
-  s'affiche par 50 ; la pagination en bas de colonne (« Page 1 / 8 », flèches) change de page.
+  s'affiche par 50 ; la pagination en bas de colonne (« Page 1 / 8 », flèches) change de page, et un sélecteur règle le nombre par page (25, 50, 100 ou 200).
 - **Le détail**, à droite, avec en en-tête l'équipement, le code, le titre, le **Statut**,
   la **Priorité**, le type et un lien vers la demande liée. Les onglets sont **Actions**,
   **Tâches**, **Achats**, **Demande** (si une demande est liée), **Résumé**, **Fiche** et

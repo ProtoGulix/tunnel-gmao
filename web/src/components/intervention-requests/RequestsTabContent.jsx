@@ -17,7 +17,7 @@ import { Box, Flex, Switch, Text } from '@radix-ui/themes';
 export default function RequestsTabContent({ selectedId, onSelect, onDeselect }) {
   const {
     items, loading, error, search, setSearch, statut, setStatut, facets,
-    showOnlyCloturees, setShowOnlyCloturees, total, refresh, page, setPage, totalPages,
+    showOnlyCloturees, setShowOnlyCloturees, total, refresh, page, setPage, totalPages, pageSize, changePageSize,
   } = useInterventionRequests();
 
   const masterList = useMemo(
@@ -47,7 +47,7 @@ export default function RequestsTabContent({ selectedId, onSelect, onDeselect })
           onSearchChange: setSearch,
           loading,
           children: masterList,
-          pagination: totalPages > 1 ? { currentPage: page, totalPages, onPageChange: setPage } : undefined,
+          pagination: { currentPage: page, totalPages, onPageChange: setPage, pageSize, onPageSizeChange: changePageSize },
           headerExtra: (
             <Flex align="center" justify="between" gap="3" wrap="wrap">
               <FacetSelect

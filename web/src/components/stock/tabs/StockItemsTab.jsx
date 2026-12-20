@@ -248,7 +248,7 @@ export default function StockItemsTab() {
                 onSubFamilyChange={handleSubFamilyChange}
               />
             ),
-            pagination: totalPages > 1 ? { currentPage: pagination.page, totalPages, onPageChange: goToPage } : undefined,
+            pagination: { currentPage: pagination.page, totalPages, onPageChange: goToPage, pageSize: pagination.pageSize, onPageSizeChange: changePageSize },
           }}
           detailChildren={detailContent()}
           detailLoading={detailLoading}

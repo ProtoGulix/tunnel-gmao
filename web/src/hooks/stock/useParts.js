@@ -15,7 +15,7 @@ export function useParts({ initialSearch = '' } = {}) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
-  const [pageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearchState] = useState(initialSearch);
@@ -88,6 +88,7 @@ export function useParts({ initialSearch = '' } = {}) {
     facets,
     pagination: { total, page, pageSize, totalPages },
     goToPage: setPage,
+    changePageSize: (size) => { setPageSize(size); setPage(1); },
     refresh,
     createItem, editItem,
   };
