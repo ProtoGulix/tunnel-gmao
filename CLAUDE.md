@@ -116,6 +116,7 @@ Contrôle des subagents : ne crois jamais un compte rendu sur parole.
 5. Fonctions courtes qui font une chose, commentaires qui expliquent le pourquoi. Pas de print, pas de code commenté, pas de TODO sans fichier de backlog.
 6. Aucune dépendance ajoutée sans accord explicite de l'utilisateur, avec justification et alternative.
 7. Textes sobres, côté interface comme côté API : libellés, badges, aides, confirmations, messages d'erreur et documentation des routes disent l'essentiel, au plus court. Un mot plutôt qu'une phrase, une phrase plutôt que deux ; rien de ce que l'écran montre déjà. Même règle pour les commentaires et docstrings. Trop de texte tue le texte (demande de l'utilisateur du 2026-11-22).
+8. Les mots affichés sont ceux de la base : libellé de statut du référentiel, motif tel que l'audit le porte (audit_reason_code), texte saisi par l'utilisateur. Un écran, un export ou une fiche n'invente aucun libellé, ne montre aucun code brut ni valeur absente (None, N/A) et n'affiche pas les notes écrites par les déclencheurs de la base (demande de l'utilisateur du 2026-12-20).
 
 ## 9. Documentation
 

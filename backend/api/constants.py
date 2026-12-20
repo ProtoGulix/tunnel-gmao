@@ -3,6 +3,9 @@
 # Statut fermé d'une intervention (constante)
 CLOSED_STATUS_CODE = 'ferme'
 
+# Notes du journal de statut écrites par la base (déclencheurs) : pas des mots de l'utilisateur
+SYSTEM_STATUS_NOTES = ("Changement statut automatique", "Création intervention")
+
 # Capacité de l'équipe maintenance
 # Équipe : 2 techs à 39h/sem + 1 renfort 1 sem/mois à 39h (tech 3 à 35h exclu)
 # Calcul : (2 × 39 × 4.33) + 39 ≈ 377h → arrondi conservateur

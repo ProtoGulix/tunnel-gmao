@@ -556,25 +556,19 @@
               <thead>
                 <tr>
                   <th>Date</th>
-                  <th>Changement</th>
-                  <th>Modifié par</th>
+                  <th>Statut</th>
+                  <th>Par</th>
                 </tr>
               </thead>
               <tbody>
                 {% if status_logs %} {% for s in status_logs %}
                 <tr>
-                  <td>{{ s.date | format_date }}</td>
+                  <td>{{ s.date | format_datetime }}</td>
                   <td>
-                    {{ s.status_from | default('—') }}
-                    <span style="color: #1e3a8a; font-weight: bold"> → </span>
-                    {{ s.status_to }}
-                    {% if s.notes %}<br /><span style="color: #555; font-size: 0.9em"
-                      >{{ s.notes }}</span
-                    >{% endif %}
+                    {{ s.status_label }}{% if s.reason %} — {{ s.reason }}{% endif %}
                   </td>
                   <td>
-                    {% if s.technician_id is mapping and s.technician_id.initial
-                    %} {{ s.technician_id.initial }} {% else %}N/A{% endif %}
+                    {% if s.technician_id is mapping %}{{ s.technician_id.initial }}{% endif %}
                   </td>
                 </tr>
                 {% endfor %} {% else %}
