@@ -216,6 +216,7 @@ def test_route_interventions_sans_nouveaux_parametres_inchangee(monkeypatch):
 
     monkeypatch.setattr(InterventionRepository, "get_all", get_all)
     monkeypatch.setattr(InterventionRepository, "count_all", lambda self, **kw: 0)
+    monkeypatch.setattr(InterventionRepository, "get_facets", lambda self, **kw: [])
     # Le gabarit d'audit lit la base : hors sujet ici.
     monkeypatch.setattr(int_routes, "paginated", lambda items, **kw: {"data": items})
     app = FastAPI()

@@ -139,7 +139,7 @@ const PartsTab = forwardRef(function PartsTab(props, ref) {
     search, setSearch,
     familyCode, setFamilyCode,
     subFamilyCode, setSubFamilyCode,
-    facets, pagination, goToPage,
+    facets, pagination, goToPage, changePageSize,
     refresh, createItem, editItem,
   } = useParts({ initialSearch: urlSearch });
 
@@ -251,7 +251,7 @@ const PartsTab = forwardRef(function PartsTab(props, ref) {
                 onSubFamilyChange={handleSubFamilyChange}
               />
             ),
-            pagination: totalPages > 1 ? { currentPage: pagination.page, totalPages, onPageChange: goToPage } : undefined,
+            pagination: { currentPage: pagination.page, totalPages, onPageChange: goToPage, pageSize: pagination.pageSize, onPageSizeChange: changePageSize },
           }}
           detailChildren={detailContent()}
           detailLoading={detailLoading}

@@ -7,6 +7,48 @@ import PropTypes from 'prop-types';
 import { Badge, Box, Button, Flex, Text, TextField } from '@radix-ui/themes';
 import { ChevronLeft, ChevronRight, MousePointerClick, Search, X } from 'lucide-react';
 import LoadingState from '@/components/ui/LoadingState';
+import { PageSizeSelect, PAGE_SIZE_OPTIONS } from '@/components/ui/Pagination';
+
+/* Pied de colonne : page courante, choix de la taille de page, flèches.
+   Avec un choix de taille, le pied reste affiché dès que la liste dépasse la plus petite taille
+   (sinon, à 200 par page sur une seule page, on ne pourrait plus revenir en arrière). */
+function MasterFooter({ pagination, count }) {
+  const canResize = Boolean(pagination?.onPageSizeChange);
+  const visible = pagination && (pagination.totalPages > 1 || (canResize && count > PAGE_SIZE_OPTIONS[0]));
+  if (!visible) return null;
+  return (
+    <Box style={{ padding: '8px 12px', borderTop: '1px solid var(--gray-5)', background: 'var(--gray-2)', flexShrink: 0 }}>
+      <Flex align="center" justify="between" gap="2">
+        <Text size="1" color="gray">
+          Page {pagination.currentPage} / {pagination.totalPages}
+          {count > 0 && <> · {count}</>}
+        </Text>
+        <Flex align="center" gap="1">
+          {canResize && (
+            <PageSizeSelect compact value={pagination.pageSize} onChange={pagination.onPageSizeChange} />
+          )}
+          <Button size="1" variant="soft" color="gray"
+            disabled={pagination.currentPage <= 1}
+            onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
+          >
+            <ChevronLeft size={12} />
+          </Button>
+          <Button size="1" variant="soft" color="gray"
+            disabled={pagination.currentPage >= pagination.totalPages}
+            onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
+          >
+            <ChevronRight size={12} />
+          </Button>
+        </Flex>
+      </Flex>
+    </Box>
+  );
+}
+
+MasterFooter.propTypes = {
+  pagination: PropTypes.object,
+  count: PropTypes.number,
+};
 
 function MasterPanel({
   icon: Icon, title, count,
@@ -15,8 +57,6 @@ function MasterPanel({
   pagination,
   headerExtra,
 }) {
-  const hasPagination = pagination && pagination.totalPages > 1;
-
   return (
     <Box style={{
       border: '1px solid var(--gray-5)',
@@ -71,31 +111,7 @@ function MasterPanel({
         ) : children}
       </Box>
 
-      {/* Footer pagination */}
-      {hasPagination && (
-        <Box style={{ padding: '8px 12px', borderTop: '1px solid var(--gray-5)', background: 'var(--gray-2)', flexShrink: 0 }}>
-          <Flex align="center" justify="between">
-            <Text size="1" color="gray">
-              Page {pagination.currentPage} / {pagination.totalPages}
-              {count > 0 && <> · {count}</>}
-            </Text>
-            <Flex gap="1">
-              <Button size="1" variant="soft" color="gray"
-                disabled={pagination.currentPage <= 1}
-                onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
-              >
-                <ChevronLeft size={12} />
-              </Button>
-              <Button size="1" variant="soft" color="gray"
-                disabled={pagination.currentPage >= pagination.totalPages}
-                onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
-              >
-                <ChevronRight size={12} />
-              </Button>
-            </Flex>
-          </Flex>
-        </Box>
-      )}
+      <MasterFooter pagination={pagination} count={count} />
     </Box>
   );
 }
@@ -112,6 +128,8 @@ MasterPanel.propTypes = {
     currentPage: PropTypes.number,
     totalPages: PropTypes.number,
     onPageChange: PropTypes.func,
+    pageSize: PropTypes.number,
+    onPageSizeChange: PropTypes.func,
   }),
   headerExtra: PropTypes.node,
 };

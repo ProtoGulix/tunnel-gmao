@@ -13,7 +13,7 @@ import { fetchEquipements } from '@/api/equipements';
 import { useDebounce } from '@/hooks/useDebounce';
 import { extractApiErrorMessage } from '@/lib/api/errorMessage';
 
-export const FLAT_PAGE_SIZE = 50;
+export const DEFAULT_FLAT_PAGE_SIZE = 50;
 const TREE_LIMIT = 500;
 const LOAD_ERROR = 'Erreur lors du chargement des équipements';
 
@@ -35,6 +35,7 @@ export function useEquipementsBrowser({ mode, search, classFilter, sort }) {
   /* ── Mode à plat ─────────────────────────────────────────────────────── */
   const [flat, setFlat] = useState({ items: [], total: 0, loading: true, error: null });
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_FLAT_PAGE_SIZE);
   const flatRequest = useRef(0);
 
   useEffect(() => { setPage(1); }, [debouncedSearch, classFilter, sort]);
@@ -44,8 +45,8 @@ export function useEquipementsBrowser({ mode, search, classFilter, sort }) {
     setFlat((f) => ({ ...f, loading: true, error: null }));
     try {
       const r = await fetchEquipements({
-        skip: (page - 1) * FLAT_PAGE_SIZE,
-        limit: FLAT_PAGE_SIZE,
+        skip: (page - 1) * pageSize,
+        limit: pageSize,
         search: debouncedSearch,
         selectClass: classFilter || undefined,
         sort,
@@ -56,7 +57,7 @@ export function useEquipementsBrowser({ mode, search, classFilter, sort }) {
       if (requestId !== flatRequest.current) return;
       setFlat({ items: [], total: 0, loading: false, error: extractApiErrorMessage(err, LOAD_ERROR) });
     }
-  }, [page, debouncedSearch, classFilter, sort]);
+  }, [page, pageSize, debouncedSearch, classFilter, sort]);
 
   useEffect(() => {
     if (mode === 'flat') loadFlat();
@@ -160,7 +161,8 @@ export function useEquipementsBrowser({ mode, search, classFilter, sort }) {
 
   return {
     facets,
-    flat, page, setPage,
+    flat, page, setPage, pageSize,
+    changePageSize: (size) => { setPageSize(size); setPage(1); },
     roots, childrenMap, expanded, toggle, expandPath,
     refresh,
   };

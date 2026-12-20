@@ -135,8 +135,12 @@ def list_interventions(
         description="true : non fermées, sans action depuis REMINDER_INTERVAL_DAYS jours "
         "(même règle que la relance)",
     ),
+    group: Literal["actionnable", "bloque", "projet", "archive"] | None = Query(
+        None, description="Groupe de la liste ; sans valeur, tous, empilés dans l'ordre des groupes"
+    ),
 ) -> Dict[str, Any]:
-    """Liste interventions avec filtres/sort et stats optionnelles (sans actions)"""
+    """Liste interventions avec filtres/sort, stats optionnelles (sans actions) et facette `groupe`
+    (chaque item porte son `list_group`)."""
     intervention_repo = InterventionRepository()
 
     # printed ne peut pas valoir « null » dans une query string : include_printed lève le filtre
@@ -165,6 +169,7 @@ def list_interventions(
         reported_from=reported_from,
         reported_to=reported_to,
         idle=idle,
+        group=group,
     )
     total = intervention_repo.count_all(
         search=search,
@@ -178,8 +183,29 @@ def list_interventions(
         reported_from=reported_from,
         reported_to=reported_to,
         idle=idle,
+        group=group,
     )
-    return paginated(items, total=total, offset=skip, limit=limit, audit_entity="intervention")
+    facets = intervention_repo.get_facets(
+        search=search,
+        equipement_id=equipement_id,
+        statuses=statuses,
+        priorities=priorities,
+        printed=printed_filter,
+        tech_id=tech_id,
+        include_descendants=include_descendants,
+        types=types,
+        reported_from=reported_from,
+        reported_to=reported_to,
+        idle=idle,
+    )
+    return paginated(
+        items,
+        total=total,
+        offset=skip,
+        limit=limit,
+        facets={"groupe": facets},
+        audit_entity="intervention",
+    )
 
 
 @router.get("/{intervention_id}")

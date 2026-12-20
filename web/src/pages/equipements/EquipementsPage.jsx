@@ -15,7 +15,7 @@ import EquipementList from '@/components/equipements/EquipementList';
 import EquipementListFilters from '@/components/equipements/EquipementListFilters';
 import EquipementDetailPanel from '@/components/equipements/EquipementDetailPanel';
 import EquipementCreateForm from '@/components/equipements/EquipementCreateForm';
-import { useEquipementsBrowser, FLAT_PAGE_SIZE } from '@/hooks/equipements/useEquipementsBrowser';
+import { useEquipementsBrowser } from '@/hooks/equipements/useEquipementsBrowser';
 import { createEquipement } from '@/api/equipements';
 import { usePermissions } from '@/auth/usePermissions';
 import { PERM } from '@/auth/permissionCodes';
@@ -62,9 +62,12 @@ export default function EquipementsPage() {
   const classOptions = useMemo(() => browser.facets.filter((f) => f.code !== null), [browser.facets]);
 
   const isFlat = mode === 'flat';
-  const flatTotalPages = Math.max(1, Math.ceil(browser.flat.total / FLAT_PAGE_SIZE));
+  const flatTotalPages = Math.max(1, Math.ceil(browser.flat.total / browser.pageSize));
   const pagination = isFlat
-    ? { currentPage: browser.page, totalPages: flatTotalPages, onPageChange: browser.setPage }
+    ? {
+      currentPage: browser.page, totalPages: flatTotalPages, onPageChange: browser.setPage,
+      pageSize: browser.pageSize, onPageSizeChange: browser.changePageSize,
+    }
     : undefined;
   const count = isFlat ? browser.flat.total : browser.roots.items.length;
   const loading = isFlat ? browser.flat.loading : browser.roots.loading;

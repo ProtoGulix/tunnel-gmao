@@ -2,6 +2,43 @@ import { Box, Flex, Button, Text, Select } from "@radix-ui/themes";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import PropTypes from 'prop-types';
 
+export const PAGE_SIZE_OPTIONS = [25, 50, 100, 200];
+
+/**
+ * Sélecteur du nombre d'éléments par page (partagé avec le pied du MasterDetailLayout).
+ * `compact` : sans libellé, « 25 / page » dans un sélecteur de la hauteur d'un bouton size 1.
+ */
+export function PageSizeSelect({ value, options = PAGE_SIZE_OPTIONS, onChange, compact = false }) {
+  const select = (
+    <Select.Root
+      size={compact ? '1' : undefined}
+      value={String(value)}
+      onValueChange={(v) => onChange(parseInt(v, 10))}
+    >
+      <Select.Trigger variant="soft" color={compact ? 'gray' : undefined} aria-label="Éléments par page" />
+      <Select.Content>
+        {options.map((size) => (
+          <Select.Item key={size} value={String(size)}>{compact ? `${size} / page` : size}</Select.Item>
+        ))}
+      </Select.Content>
+    </Select.Root>
+  );
+  if (compact) return select;
+  return (
+    <Flex align="center" gap="2">
+      <Text size="2" color="gray">par page:</Text>
+      {select}
+    </Flex>
+  );
+}
+
+PageSizeSelect.propTypes = {
+  value: PropTypes.number.isRequired,
+  options: PropTypes.arrayOf(PropTypes.number),
+  onChange: PropTypes.func.isRequired,
+  compact: PropTypes.bool,
+};
+
 /**
  * Composant de pagination réutilisable
  * 
@@ -19,7 +56,7 @@ export default function Pagination({
   itemsPerPage = 50,
   onPageChange,
   onItemsPerPageChange,
-  pageSizeOptions = [25, 50, 100, 200]
+  pageSizeOptions = PAGE_SIZE_OPTIONS
 }) {
   const totalPages = Math.ceil(totalItems / itemsPerPage);
   const startItem = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
@@ -44,8 +81,7 @@ export default function Pagination({
     if (canGoNext) onPageChange(totalPages);
   };
 
-  const handlePageSizeChange = (value) => {
-    const newSize = parseInt(value);
+  const handlePageSizeChange = (newSize) => {
     // Calculer la nouvelle page pour garder approximativement les mêmes items visibles
     const firstItemIndex = (currentPage - 1) * itemsPerPage;
     const newPage = Math.floor(firstItemIndex / newSize) + 1;
@@ -105,20 +141,11 @@ export default function Pagination({
             {startItem}-{endItem} sur {totalItems}
           </Text>
           
-          {/* Sélecteur de taille de page */}
-          <Flex align="center" gap="2">
-            <Text size="2" color="gray">par page:</Text>
-            <Select.Root value={String(itemsPerPage)} onValueChange={handlePageSizeChange}>
-              <Select.Trigger variant="soft" />
-              <Select.Content>
-                {pageSizeOptions.map(size => (
-                  <Select.Item key={size} value={String(size)}>
-                    {size}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-          </Flex>
+          <PageSizeSelect
+            value={itemsPerPage}
+            options={pageSizeOptions}
+            onChange={handlePageSizeChange}
+          />
         </Flex>
 
         {/* Contrôles de navigation */}

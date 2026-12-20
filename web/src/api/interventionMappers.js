@@ -14,6 +14,8 @@ export function mapInterventionResponse(raw = {}) {
     priority: raw.priority || 'normal',
     reportedDate: raw.reported_date,
     printedFiche: raw.printed_fiche ?? false,
+    // Groupe de la liste, décidé par l'API
+    group: raw.list_group ?? null,
     plan_id: raw.plan_id || null,
     tech_id: raw.tech_id?.toString() || raw.tech?.id?.toString() || null,
     techInitials: raw.tech_initials || '',

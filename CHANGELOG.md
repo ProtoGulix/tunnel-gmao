@@ -9,6 +9,7 @@ mobile/CHANGELOG.md.
 ## Non publié
 
 ### Ajouté
+- Listes paginées (interventions, demandes, stock, pièces, équipements à plat) : choix du nombre par page (25, 50, 100, 200) dans le pied de colonne.
 - Changer la priorité d'une intervention demande un motif (impact sur la production, situation aggravée ou allégée, erreur de saisie, autre).
 - Historique et fiche PDF : l'auteur et le motif de chaque changement de statut.
 - Passer une intervention en « Attente production » demande un motif (machine à libérer, arrêt à planifier, accès refusé, autre) ; il s'affiche sur la carte « À voir avec la production ».
@@ -16,6 +17,8 @@ mobile/CHANGELOG.md.
 - Filtres alimentés par les facettes (demandes, équipements, stock, achats) : visibles dès l'ouverture, grisés tant que les choix ne sont pas chargés.
 
 ### Corrigé
+- Liste des demandes d'intervention (web) : la pagination en bas de colonne s'affiche ; au-delà de 50 demandes, les suivantes n'étaient pas atteignables sans la recherche.
+- Liste des interventions (web) : les groupes (À faire, Bloqué, Projets, À archiver), la recherche et les compteurs viennent de l'API ; la liste n'est plus limitée aux 1000 premières interventions et se parcourt par pages de 50, avec la pagination en bas de colonne.
 - Fiche PDF : le logo s'affiche de nouveau ; sans `logo.png` propre à l'entreprise (hors dépôt), c'est le logo Tunnel.
 - Fiche PDF d'intervention : les initiales de l'auteur d'un changement de statut s'affichent de nouveau.
 - Demandes d'intervention : les compteurs de statut tiennent compte de l'équipement et de la recherche.
@@ -33,6 +36,7 @@ mobile/CHANGELOG.md.
 - Installation : le mot de passe du premier administrateur est choisi pendant `install.sh` et n'apparaît plus dans les journaux.
 
 ### [interne]
+- `GET /interventions` : paramètre `group`, facette `facets.groupe` et champ `list_group` par item ; règle des groupes dans `api/interventions/groups.py` (WHERE partagé entre liste, comptage et facettes).
 - Migration 0032 : la base refuse une intervention créée sans demande, ou qui perd sa dernière demande ; les anciennes interventions sans demande restent valides (ADR 0049).
 - Migration 0031 : index sur `intervention_action.intervention_id`.
 - Date du jour de l'API en UTC, comme la base ; conversion des décimaux unique.

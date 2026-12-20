@@ -26,36 +26,20 @@ function GroupHeader({ label, count, color }) {
 }
 GroupHeader.propTypes = { label: PropTypes.string.isRequired, count: PropTypes.number.isRequired, color: PropTypes.string.isRequired };
 
-/* Groupes de la liste, dans l'ordre d'affichage ; « Tout » les montre empilés */
-const GROUPS = [
-  { key: 'actionnable', short: 'À faire', label: 'À faire maintenant', color: 'var(--red-9)' },
-  { key: 'bloque', short: 'Bloqué', label: 'Bloqué', color: 'var(--amber-9)' },
-  { key: 'projet', short: 'Projets', label: 'Projets / Support', color: 'var(--violet-9)' },
-  { key: 'archive', short: 'À archiver', label: 'À archiver', color: 'var(--gray-6)' },
-];
-const ALL = 'tout';
-
-/* ── Sélecteur de groupe, sous la recherche ─────────────────────────────── */
-// Liste déroulante plutôt que segments : cinq libellés ne tiennent pas dans le panneau.
-function GroupSelector({ value, onChange, blocks }) {
-  return (
-    <FacetSelect
-      value={value === ALL ? '' : value}
-      onChange={(v) => onChange(v || ALL)}
-      options={GROUPS.map((g) => ({ code: g.key, label: g.short, count: blocks[g.key].length }))}
-      allLabel="Tout"
-      ariaLabel="Groupe d'interventions"
-      allLast
-    />
-  );
-}
-GroupSelector.propTypes = { value: PropTypes.string.isRequired, onChange: PropTypes.func.isRequired, blocks: PropTypes.object.isRequired };
+/* Présentation des groupes (la règle et les effectifs viennent de l'API) ; « Tout » les empile */
+const GROUP_STYLE = {
+  actionnable: { label: 'À faire maintenant', color: 'var(--red-9)' },
+  bloque: { label: 'Bloqué', color: 'var(--amber-9)' },
+  projet: { label: 'Projets / Support', color: 'var(--violet-9)' },
+  archive: { label: 'À archiver', color: 'var(--gray-6)' },
+};
 
 /* ── Contenu de l'onglet Interventions ──────────────────────────────────── */
 export default function InterventionsTabContent({ selectedId, onSelect, onCreate, refreshToken }) {
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState('actionnable');
-  const { blocks, loading, error, refetch } = useInterventionsList(search);
+  const { items, groupFacets, total, page, pageSize, changePageSize, totalPages, setPage, loading, error, refetch } =
+    useInterventionsList({ search, group });
 
   // Relance la liste quand la page change refreshToken (marquage de masse), sauf au montage
   const lastToken = useRef(refreshToken);
@@ -65,28 +49,30 @@ export default function InterventionsTabContent({ selectedId, onSelect, onCreate
     refetch();
   }, [refreshToken]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* Liste maître : le groupe choisi seul, ou tous les groupes avec leurs séparateurs */
+  /* Liste maître : le groupe choisi seul, ou tous avec leurs séparateurs (déjà dans l'ordre de l'API) */
   const masterList = useMemo(() => {
-    const visible = group === ALL ? GROUPS : GROUPS.filter((g) => g.key === group);
-    return visible.flatMap((g) => {
-      const list = blocks[g.key];
-      if (list.length === 0) return [];
-      const rows = list.map((interv) => (
+    const counts = Object.fromEntries(groupFacets.map((g) => [g.code, g.count]));
+    const rows = [];
+    let current = null;
+    items.forEach((interv) => {
+      if (!group && interv.group !== current) {
+        current = interv.group;
+        const style = GROUP_STYLE[current];
+        if (style) {
+          rows.push(<GroupHeader key={`hdr-${current}`} label={style.label} count={counts[current] ?? 0} color={style.color} />);
+        }
+      }
+      rows.push(
         <InterventionListItem
           key={interv.id}
           interv={interv}
           isSelected={String(interv.id) === String(selectedId)}
           onClick={() => onSelect(interv)}
         />
-      ));
-      if (group !== ALL) return rows;
-      return [<GroupHeader key={`hdr-${g.key}`} label={g.label} count={list.length} color={g.color} />, ...rows];
+      );
     });
-  }, [blocks, group, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const shownCount = group === ALL
-    ? GROUPS.reduce((n, g) => n + blocks[g.key].length, 0)
-    : blocks[group].length;
+    return rows;
+  }, [items, groupFacets, group, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <ErrorState error={error} onRetry={refetch} />;
 
@@ -98,12 +84,22 @@ export default function InterventionsTabContent({ selectedId, onSelect, onCreate
         masterProps={{
           icon: Wrench,
           title: 'Interventions',
-          count: shownCount,
+          count: total,
           search,
           onSearchChange: setSearch,
           loading,
           children: masterList,
-          headerExtra: <GroupSelector value={group} onChange={setGroup} blocks={blocks} />,
+          pagination: { currentPage: page, totalPages, onPageChange: setPage, pageSize, onPageSizeChange: changePageSize },
+          headerExtra: (
+            <FacetSelect
+              value={group}
+              onChange={setGroup}
+              options={groupFacets}
+              allLabel="Tout"
+              ariaLabel="Groupe d'interventions"
+              allLast
+            />
+          ),
         }}
         detailChildren={selectedId ? (
           <InterventionDetailPanel

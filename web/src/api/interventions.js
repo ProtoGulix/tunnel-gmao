@@ -26,6 +26,7 @@ function buildListParams(filters) {
   // Historique : l'API cache par défaut les interventions archivées (fiche imprimée)
   if (filters.includePrinted) params.include_printed = true;
   if (filters.search) params.search = filters.search;
+  if (filters.group) params.group = filters.group;
   return { ...params, ...buildTypeAndDateParams(filters) };
 }
 
@@ -44,6 +45,19 @@ export async function fetchInterventionsPage(filters = {}) {
   return {
     items: (response.data.items ?? []).map(mapInterventionResponse),
     pagination: response.data.pagination,
+  };
+}
+
+/**
+ * Liste paginée avec la facette des groupes (À faire, Bloqué, Projets, À archiver).
+ * @returns {Promise<{items: Array, pagination: Object|undefined, groupFacets: Array}>}
+ */
+export async function fetchInterventionsGroups(filters = {}, config = {}) {
+  const response = await api.get('/interventions', { params: buildListParams(filters), ...config });
+  return {
+    items: (response.data.items ?? []).map(mapInterventionResponse),
+    pagination: response.data.pagination,
+    groupFacets: response.data.facets?.groupe ?? [],
   };
 }
 

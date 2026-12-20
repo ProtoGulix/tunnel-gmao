@@ -56,10 +56,13 @@ Liste les interventions avec filtres, tri et pagination.
 | `reported_from` | date   | —      | Déclarées à partir de cette date (`AAAA-MM-JJ`, incluse, sur `reported_date`) |
 | `reported_to`   | date   | —      | Déclarées jusqu'à cette date (incluse). `reported_from` > `reported_to` : `400` |
 | `idle`          | bool   | `false` | `true` : non fermées, sans action depuis `REMINDER_INTERVAL_DAYS` jours (même règle que la relance) |
+| `group`         | enum   | —      | Groupe de la liste : `actionnable` (À faire), `bloque`, `projet`, `archive`. Sans valeur : tous, empilés dans cet ordre. Autre valeur : `422` |
 | `sort`          | csv    | —      | Tri avec `-` pour DESC (ex: `-priority,-reported_date,-next_due_date`)  |
 | `include`       | csv    | —      | Données optionnelles (`stats`). Stats incluses par défaut               |
 
 > Pour lister les interventions ouvertes d'un équipement (ex: sélecteur planning) : `GET /interventions?equipement_id=<uuid>&status=ouvert,en_cours`
+
+> Groupes (règle unique côté API, premier cas vrai) : `archive` = fermée ; `bloque` = `attente_pieces` ou `attente_prod` ; `projet` = type `PRO`, `PIL` ou `MES` et priorité autre qu'`urgent` ; `actionnable` = le reste. Chaque item porte son groupe dans `list_group`. La réponse ajoute `facets.groupe` : `[{code, label, count}]` pour les quatre groupes (0 compris), comptés avec tous les filtres sauf `group`, pour alimenter un sélecteur.
 
 > Valeurs de `sort` supportées : `reported_date`, `priority`, `next_due_date`. Préfixer `-` pour DESC. `next_due_date` utilise `NULLS LAST` — les interventions sans tâche due apparaissent en dernier.
 
