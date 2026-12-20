@@ -148,11 +148,14 @@ _EQUIPEMENT_JOINS = """
             INNER JOIN intervention_action ia ON ia.id = iat.action_id
             WHERE iat.task_id = it.id
         ) tagg ON TRUE
-        WHERE
-            it.intervention_id = iv.id
-            OR it.occurrence_id IN (
-                SELECT po.id FROM preventive_occurrence po WHERE po.di_id = ir.id
-            )
+        -- Deux chemins indexables : un OR avec sous-requête forçait un balayage complet des tâches
+        WHERE it.id IN (
+            SELECT t1.id FROM intervention_task t1 WHERE t1.intervention_id = iv.id
+            UNION
+            SELECT t2.id FROM intervention_task t2
+            JOIN preventive_occurrence po ON po.id = t2.occurrence_id
+            WHERE po.di_id = ir.id
+        )
     ) di_tasks ON TRUE
 """
 
@@ -366,6 +369,25 @@ class InterventionRequestRepository:
 
             where_sql = ("WHERE " + " AND ".join(where)) if where else ""
 
+            # Étape 1, légère : les identifiants de la page (filtres, tri, pagination). Les
+            # agrégats lourds de l'étape 2 ne sont calculés que pour ces lignes, pas pour
+            # toutes les demandes (1,4 s pour 300 demandes avant ce découpage).
+            cur.execute(
+                f"""
+                SELECT ir.id
+                FROM intervention_request ir
+                LEFT JOIN machine m ON ir.machine_id = m.id
+                LEFT JOIN service s ON ir.service_id = s.id
+                {where_sql}
+                ORDER BY {order_sql}
+                LIMIT %s OFFSET %s
+                """,
+                (*params, limit, offset),
+            )
+            page_ids = [row[0] for row in cur.fetchall()]
+            if not page_ids:
+                return []
+
             cur.execute(
                 f"""
                 SELECT
@@ -392,15 +414,13 @@ class InterventionRequestRepository:
                 ) ct ON TRUE
                 LEFT JOIN intervention src ON src.id = ir.source_intervention_id
                 {_EQUIPEMENT_JOINS}
-                {where_sql}
+                WHERE ir.id = ANY(%s::uuid[])
                 GROUP BY ir.id, rs.label, rs.color, src.code, ct.constat_id, m.id, pm.id, pm.code, pm.name, ec.id, s.id,
                          iv.id, ivs.label, ivs.color,
                          iv_stats.action_count, iv_stats.total_time, iv_stats.avg_complexity, iv_stats.purchase_count,
                          di_tasks.tasks_json::text
-                ORDER BY {order_sql}
-                LIMIT %s OFFSET %s
                 """,
-                (CLOSED_STATUS_CODE, CLOSED_STATUS_CODE, *params, limit, offset),
+                (CLOSED_STATUS_CODE, CLOSED_STATUS_CODE, page_ids),
             )
             rows = cur.fetchall()
             cols = [d[0] for d in cur.description]
@@ -412,6 +432,9 @@ class InterventionRequestRepository:
                 r["intervention"] = self._build_intervention(r)
                 r["tasks"] = self._build_tasks(r)
                 result.append(r)
+            # L'ordre de la page est celui de l'étape 1
+            position = {str(i): n for n, i in enumerate(page_ids)}
+            result.sort(key=lambda item: position[str(item["id"])])
             return result
         except Exception as e:
             raise_db_error(e, "Erreur liste demandes")
